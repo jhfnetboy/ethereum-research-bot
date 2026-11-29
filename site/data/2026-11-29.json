@@ -1,0 +1,247 @@
+{
+  "date": "2026-11-29",
+  "keywords": [
+    "EIP-8037 社会规范",
+    "ACDC #193",
+    "EIP-8141 费用字段",
+    "EIP-8279 代码部署 griefing",
+    "FOCIL 受限 Frame"
+  ],
+  "summary": "Vitalik 公开表态 EIP-8037 必要但不应草率，核心开发有责任帮助被分叉破坏的应用，Glamsterdam 不应赶工。规范层面，EIP-8250 和 EIP-8369 合并对齐 EIP-8141 的单一 max_fee 费用模型，EIP-8279 被指出可用反复部署代码抬高交易 floor 的 griefing 向量。ACDC #193 定在 12 月 10 日，议程是 Glamsterdam 和 Hegotá。",
+  "items": [
+    {
+      "topic": "EIP-8037 之后：Vitalik 提出“破坏要有人负责”的规范",
+      "title": "Vitalik 的长帖",
+      "note": "（2026-11-28 14:24）：不希望以太坊变成“为防万一保留中心化升级开关”成为审慎安全建议的地方；8037 和接下来几项大的破坏性改动是让以太坊走向长期稳定状态所必需的，但这类深层改动不应该容易做。他希望形成一种社会规范：如果分叉破坏了开发者有理由认为坚如磐石的东西，核心开发至少有责任支持受影响的应用。他点名肯定 @ethereumfndn 和 @ethlabs_org 帮应用升级的工作，并说 Glamsterdam 因为有破坏性，不应赶工。",
+      "url": "https://x.com/VitalikButerin/status/2126577995205017693",
+      "date": "2026-11-28",
+      "title_en": "long post",
+      "note_en": "In a long post (2026-11-28 14:24), Vitalik said he does not want an Ethereum where keeping centralized upgrade hatches \"just in case\" becomes prudent security advice. He thinks 8037 and a couple of other large breaking changes are needed to reach a healthy long-term stable state, but deep changes like these should not be easy. He wants a social norm that, at the very least, core devs are responsible for supporting any app that breaks because a fork changed something devs had good reason to treat as rock solid. He credited @ethereumfndn and @ethlabs_org for helping app developers upgrade, and said Glamsterdam should not be rushed given how much it breaks.",
+      "topic_en": "After EIP-8037: Vitalik asks for a norm that someone owns the breakage"
+    },
+    {
+      "topic": "EIP-8037 之后：Vitalik 提出“破坏要有人负责”的规范",
+      "title": "PR #12745",
+      "note": "规范细节还在修：PR #12745（2026-11-29 00:51，tcoratger，开放中）指出 EIP-8037 协调表中两行 EIP-7702 数据在 PER_EMPTY_ACCOUNT（25,000）之上又加了 PER_AUTH_BASE（12,500），而 7702 每个授权只收 PER_EMPTY_ACCOUNT_COST，已存在的 authority 退还差额；修正后两行约为 26,616 gas（约 186 gas/byte）和约 21,300 gas（约 149 gas/byte）。",
+      "url": "https://github.com/ethereum/EIPs/pull/12745",
+      "date": "2026-11-29",
+      "title_en": "PR #12745",
+      "note_en": "The spec is still being tidied up. PR #12745 (2026-11-29 00:51, tcoratger, open) points out that the two EIP-7702 rows in EIP-8037's harmonization table add PER_AUTH_BASE (12,500) on top of PER_EMPTY_ACCOUNT (25,000), while 7702 charges only PER_EMPTY_ACCOUNT_COST per authorization and refunds the difference when the authority already exists. Corrected, the rows come to about 26,616 gas (about 186 gas/byte) and about 21,300 gas (about 149 gas/byte).",
+      "topic_en": "After EIP-8037: Vitalik asks for a norm that someone owns the breakage"
+    },
+    {
+      "topic": "EIP-8037 之后：Vitalik 提出“破坏要有人负责”的规范",
+      "title": "EIP-7623 PR #12748",
+      "note": "同一作者的 EIP-7623 PR #12748 指出 gasUsed 公式漏掉 access list 和 7702 授权列表的固有成本（例子：无 data、一个 access list 地址的调用，按公式 21,000，实际 23,400），2026-11-29 02:51 未合并关闭。EIP-7702 PR #12760（11-29 02:29，开放中）修正理由部分的 initcode 成本估算（约 400 而非“接近 500”），结论不变。",
+      "url": "https://github.com/ethereum/EIPs/pull/12748",
+      "date": "2026-11-29",
+      "title_en": "EIP-7623 PR #12748",
+      "note_en": "The same author's EIP-7623 PR #12748 noted that the gasUsed formulas leave out the intrinsic cost of access lists and 7702 authorization lists (a call with no data and one access list address comes out at 21,000 by formula but uses 23,400). It was closed without merging at 2026-11-29 02:51. EIP-7702 PR #12760 (11-29 02:29, open) fixes the initcode cost estimate in the rationale (about 400 rather than \"nearly 500\") without changing the argument.",
+      "topic_en": "After EIP-8037: Vitalik asks for a norm that someone owns the breakage"
+    },
+    {
+      "topic": "EIP-8037 之后：Vitalik 提出“破坏要有人负责”的规范",
+      "title": "EIP-7702 PR #12760",
+      "note": "同一作者的 EIP-7623 PR #12748 指出 gasUsed 公式漏掉 access list 和 7702 授权列表的固有成本（例子：无 data、一个 access list 地址的调用，按公式 21,000，实际 23,400），2026-11-29 02:51 未合并关闭。EIP-7702 PR #12760（11-29 02:29，开放中）修正理由部分的 initcode 成本估算（约 400 而非“接近 500”），结论不变。",
+      "url": "https://github.com/ethereum/EIPs/pull/12760",
+      "date": "2026-11-29",
+      "title_en": "EIP-7702 PR #12760",
+      "note_en": "The same author's EIP-7623 PR #12748 noted that the gasUsed formulas leave out the intrinsic cost of access lists and 7702 authorization lists (a call with no data and one access list address comes out at 21,000 by formula but uses 23,400). It was closed without merging at 2026-11-29 02:51. EIP-7702 PR #12760 (11-29 02:29, open) fixes the initcode cost estimate in the rationale (about 400 rather than \"nearly 500\") without changing the argument.",
+      "topic_en": "After EIP-8037: Vitalik asks for a norm that someone owns the breakage"
+    },
+    {
+      "topic": "Frame 交易（EIP-8141）的费用模型在周边 EIP 里落地",
+      "title": "EIP-8369 PR #12740",
+      "note": "（soispoke，2026-11-28 16:21 合并）：对齐 EIP-8141 的费用模型和 EIP-8250 的 keyed nonces。Profile 1 保留 EIP-1559 检查；Profile 2（Frame 交易）改用 8141 的检查 tx.fees.max_fee >= max_gas * block.base_fee_per_gas，没有每单位 gas 的费用上限，也没有按小费排序的检查。PR 说明这是由 Nethermind 的 claim replay payer 修复（nethermind#16470）引出的。",
+      "url": "https://github.com/ethereum/EIPs/pull/12740",
+      "date": "2026-11-28",
+      "title_en": "EIP-8369 PR #12740",
+      "note_en": "(soispoke, merged 2026-11-28 16:21) aligns with EIP-8141's fee model and EIP-8250's keyed nonces. Profile 1 keeps the EIP-1559 checks. Profile 2 (Frame transactions) uses 8141's check, tx.fees.max_fee >= max_gas * block.base_fee_per_gas, with no per-gas fee cap and no tip ordering check. The PR says it was prompted by Nethermind's claim replay payer fix (nethermind#16470).",
+      "topic_en": "EIP-8141 Frame transaction fees land in neighboring EIPs"
+    },
+    {
+      "topic": "Frame 交易（EIP-8141）的费用模型在周边 EIP 里落地",
+      "title": "EIP-8250 PR #12741",
+      "note": "（soispoke，2026-11-28 16:13 合并）：示例里的旧三字段费用列表改为 8141 当前的 fees = [max_fee, max_priority_fee_per_gas]。",
+      "url": "https://github.com/ethereum/EIPs/pull/12741",
+      "date": "2026-11-28",
+      "title_en": "EIP-8250 PR #12741",
+      "note_en": "(soispoke, merged 2026-11-28 16:13) replaces the old three-field fee list in its example with 8141's current fees = [max_fee, max_priority_fee_per_gas].",
+      "topic_en": "EIP-8141 Frame transaction fees land in neighboring EIPs"
+    },
+    {
+      "topic": "Gas 计量的边角：EIP-8279 代码部署 griefing",
+      "title": "jochem-brouwer 的 PR #12736",
+      "note": "（2026-11-28 08:51，开放中，文中注明借助 LLM 撰写）：EIP-8279 的 floor 计量是单调的，bal_data_bytes 和 floor_gas_used 从不回退。部署代码在 EIP-8037 下执行成本只有哈希费用（每字约 6 gas，低于 0.2 gas/byte），而 floor 扩展是 64 gas/byte，且子调用可以每轮 CREATE 一个新合约。于是子调用可以部署代码抬高整笔交易的 floor 再回滚、拿回 state gas，重复后让交易中后续任何写状态操作都 OutOfGas。修复建议只对部署的代码在回滚时回退计量，与 EIP-7928 一致（回滚的代码不进入最终 BAL），正常部署仍按 64 gas/byte 收费。",
+      "url": "https://github.com/ethereum/EIPs/pull/12736",
+      "date": "2026-11-28",
+      "title_en": "jochem-brouwer's PR #12736",
+      "note_en": "(2026-11-28 08:51, open, noted as written with LLM help) explains that EIP-8279's floor meter is monotonic: bal_data_bytes and floor_gas_used are never rewound. Under EIP-8037, deploying code costs only the hashing charge (about 6 gas per word, under 0.2 gas/byte) while the floor grows by 64 gas/byte, and a subcall can CREATE a fresh contract every round. So a subcall can deploy code to inflate the whole transaction's floor, revert to recover its state gas, and repeat until any later state write in the transaction runs out of gas. The fix rewinds only deployed code on revert, matching EIP-7928 (reverted code is not in the final BAL), while committed code still pays 64 gas/byte.",
+      "topic_en": "A corner of gas metering: code deploy griefing in EIP-8279"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Hegotá FOCIL 讨论新进展",
+      "note": "（2026-11-29 06:39，chugarchugarr）：同意有资源冲突时 PQAI 优先，主张把现有 FOCIL 实现和 Frame 强制带来的额外复杂度分开，用受限的 Frame 扩展 EIP-7805；随后在 EELS 上给出执行层候选实现（06:40），客户端执行和延迟测量尚缺。",
+      "url": "https://ethereum-magicians.org/t/thoughts-on-pqai-hegota-and-focil/30421/8",
+      "date": "2026-11-29",
+      "title_en": "New posts in the Hegotá FOCIL thread",
+      "note_en": "(2026-11-29 06:39, chugarchugarr): PQAI should win where resources conflict, but the existing FOCIL implementation should be weighed separately from the extra cost of Frame enforcement, via a restricted Frame extension to EIP-7805. A candidate execution layer implementation on EELS followed (06:40); client execution and latency numbers are still missing.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "在 EELS 上给出执行层候选实现",
+      "note": "Hegotá FOCIL 讨论新进展（2026-11-29 06:39，chugarchugarr）：同意有资源冲突时 PQAI 优先，主张把现有 FOCIL 实现和 Frame 强制带来的额外复杂度分开，用受限的 Frame 扩展 EIP-7805；随后在 EELS 上给出执行层候选实现（06:40），客户端执行和延迟测量尚缺。",
+      "url": "https://ethereum-magicians.org/t/thoughts-on-pqai-hegota-and-focil/30421/9",
+      "date": "2026-11-29",
+      "title_en": "candidate execution layer implementation on EELS",
+      "note_en": "New posts in the Hegotá FOCIL thread (2026-11-29 06:39, chugarchugarr): PQAI should win where resources conflict, but the existing FOCIL implementation should be weighed separately from the extra cost of Frame enforcement, via a restricted Frame extension to EIP-7805. A candidate execution layer implementation on EELS followed (06:40); client execution and latency numbers are still missing.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8238 Coercion-Resistant Vault 审查意见",
+      "note": "（2026-11-28 13:42，WGlynn）：待生效的 guardian 集合变更、额度提高和 timelock 缩短没有取消路径，被盗的 owner 私钥可以排队替换 guardian 后自批提款；用这类金库的团队可留意。",
+      "url": "https://ethereum-magicians.org/t/erc-8238-coercion-resistant-vault/28130/6",
+      "date": "2026-11-28",
+      "title_en": "Review of ERC-8238 Coercion-Resistant Vault",
+      "note_en": "(2026-11-28 13:42, WGlynn): pending guardian set changes, limit increases and timelock decreases have no cancel path, so a stolen owner key could queue a guardian swap and then approve its own withdrawal. Worth a look for teams using this kind of vault.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Draft ERC FHE Interaction Framework",
+      "note": "隐私：Draft ERC FHE Interaction Framework（2026-11-28 23:19）为全同态加密对象上的交互定义 scope、密钥上下文和披露视图，与具体加密方案无关，早期草案。",
+      "url": "https://github.com/ethereum/ERCs/pull/2239",
+      "date": "2026-11-28",
+      "title_en": "Draft ERC FHE Interaction Framework",
+      "note_en": "Privacy: a Draft ERC FHE Interaction Framework (2026-11-28 23:19) defines scopes, key contexts and disclosure views for interactions on fully homomorphically encrypted objects, independent of the scheme. Early draft.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Draft ERC Cryptographic Proof Attachment",
+      "note": "（2026-11-28 21:31 开帖），对应 ERCs PR #2238，早期草案。",
+      "url": "https://ethereum-magicians.org/t/draft-erc-cryptographic-proof-attachment-standard/30541",
+      "date": "2026-11-28",
+      "title_en": "Draft ERC Cryptographic Proof Attachment",
+      "note_en": "(thread opened 2026-11-28 21:31), with ERCs PR #2238. Early draft.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERCs PR #2238",
+      "note": "Draft ERC Cryptographic Proof Attachment（2026-11-28 21:31 开帖），对应 ERCs PR #2238，早期草案。",
+      "url": "https://github.com/ethereum/ERCs/pull/2238",
+      "date": "2026-11-28",
+      "title_en": "ERCs PR #2238",
+      "note_en": "Draft ERC Cryptographic Proof Attachment (thread opened 2026-11-28 21:31), with ERCs PR #2238. Early draft.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8423 ERC-721 Burn Record Extension 申请进入 Review",
+      "note": "（2026-11-28 19:40），NFT 销毁记录接口，规范已稳定。",
+      "url": "https://github.com/ethereum/ERCs/pull/2236",
+      "date": "2026-11-28",
+      "title_en": "ERC-8423 ERC-721 Burn Record Extension asks to move to Review",
+      "note_en": "(2026-11-28 19:40). A burn record interface for NFTs whose spec is now stable.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8373 Post-Quantum Anchored Key-Binding",
+      "note": "（2026-11-29 05:22）：恢复路径模型修正后 46/46 用例通过，规范文本在写。",
+      "url": "https://ethereum-magicians.org/t/erc-8373-post-quantum-anchored-key-binding/29225/36",
+      "date": "2026-11-29",
+      "title_en": "ERC-8373 Post-Quantum Anchored Key-Binding",
+      "note_en": "(2026-11-29 05:22): after a fix to the recovery path model, 46/46 cases pass, and spec text is being written.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-7935 引用 EIP-7825 的 2^24 交易 gas 上限",
+      "note": "规范清理：tcoratger 一批文字修正 PR，例如 EIP-7935 引用 EIP-7825 的 2^24 交易 gas 上限（2026-11-29 02:26，开放中），不改协议行为。",
+      "url": "https://github.com/ethereum/EIPs/pull/12754",
+      "date": "2026-11-29",
+      "title_en": "EIP-7935 citing EIP-7825's 2^24 transaction gas limit",
+      "note_en": "Spec cleanup: tcoratger opened a batch of wording fixes, such as EIP-7935 citing EIP-7825's 2^24 transaction gas limit (2026-11-29 02:26, open). No protocol behavior changes.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Vitalik 新博客 Contra Scott on SURA",
+      "note": "（2026-11-28），讨论 AI 前景与应对路线，与协议无关。",
+      "url": "https://vitalik.eth.limo/general/2026/11/28/contra_scott_on_sura.html",
+      "date": "2026-11-28",
+      "title_en": "New Vitalik post: Contra Scott on SURA",
+      "note_en": "(2026-11-28), on where AI is heading and how to respond. Not protocol related.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "kassandraETH：以太坊在后量子准备上遥遥领先",
+      "note": "（2026-11-29 03:38），归功于 Justin Drake 2024 年的 Beam Chain（现 Lean Ethereum）计划。",
+      "url": "https://x.com/kassandraETH/status/2126777688530579481",
+      "date": "2026-11-29",
+      "title_en": "kassandraETH says Ethereum is miles ahead on post-quantum readiness",
+      "note_en": "(2026-11-29 03:38), crediting Justin Drake's 2024 Beam Chain plan, now Lean Ethereum.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "dapplion 转述 Justin Drake",
+      "note": "（2026-11-28 21:17）：EF 安全投入翻倍、转向 AI 原生，自 3 月以来发现 500 个客户端 bug。",
+      "url": "https://x.com/dapplion/status/2126681866275102967",
+      "date": "2026-11-28",
+      "title_en": "dapplion relays Justin Drake",
+      "note_en": "(2026-11-28 21:17): the EF doubled its security effort, went AI native, and has found 500 client bugs since March.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "benjaminion：哈希签名上了金融时报",
+      "note": "（2026-11-28 20:41），后量子话题进入主流媒体。",
+      "url": "https://x.com/benjaminion_xyz/status/2126672830641176980",
+      "date": "2026-11-28",
+      "title_en": "benjaminion: hash-based cryptography made the Financial Times",
+      "note_en": "(2026-11-28 20:41), a sign post-quantum is going mainstream.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "binji_x：真正的 AI 与加密在融合，deep funding 一类研究在后 AI 社会更重要",
+      "note": "（2026-11-28 20:15）。",
+      "url": "https://x.com/binji_x/status/2126666254819951008",
+      "date": "2026-11-28",
+      "title_en": "binji_x: real AI and crypto are converging, and research like deep funding will matter more after AI",
+      "note_en": "(2026-11-28 20:15).",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "zooko 推进 BLAKE3 相关升级",
+      "note": "（2026-11-29 00:53），回应 AI 密码分析突破的传闻。",
+      "url": "https://x.com/zooko/status/2126736332185821492",
+      "date": "2026-11-29",
+      "title_en": "zooko is pushing BLAKE3 based upgrades",
+      "note_en": "(2026-11-29 00:53) in response to rumors of AI-driven cryptanalysis breakthroughs.",
+      "topic_en": "Community"
+    }
+  ],
+  "image": {
+    "source_url": "https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038",
+    "credit": "Ethereum Foundation Blog",
+    "local_path": "assets/2026-11-29.jpg",
+    "credit_en": "Ethereum Foundation Blog"
+  },
+  "keywords_en": [
+    "EIP-8037 social norm",
+    "ACDC #193",
+    "EIP-8141 fee fields",
+    "EIP-8279 code deploy griefing",
+    "restricted FOCIL Frames"
+  ],
+  "summary_en": "Vitalik said EIP-8037 is necessary but should not be easy, that core devs owe support to apps a fork breaks, and that Glamsterdam should not be rushed. On the spec side, EIP-8250 and EIP-8369 were aligned with EIP-8141's single max_fee budget, and a griefing vector was flagged in EIP-8279 where repeated code deployments inflate a transaction's floor. ACDC #193 is set for December 10 with Glamsterdam and Hegotá on the agenda."
+}
