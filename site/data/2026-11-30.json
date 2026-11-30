@@ -1,0 +1,287 @@
+{
+  "date": "2026-11-30",
+  "keywords": [
+    "EIP-8425 量子冻结与种子恢复",
+    "EIP-8288 签名依赖",
+    "EIP-1930 严格 gas 调用",
+    "FOCIL 与 Frame 包含条件",
+    "PQAI"
+  ],
+  "summary": "EIP-8425（量子冻结与账户恢复）合并了支持任意 BIP-32 种子和完整派生路径的更新，未迁移账户在冻结后的恢复覆盖面更广。EIP-8288 提议把签名聚合依赖从“空 Frame”改成 EIP-8141 signatures 列表里的一项。EIP-8037 讨论串里有人提议为 Hegotá 重启 EIP-1930，让 CALL 的 gas 保证不再依赖定价。",
+  "items": [
+    {
+      "topic": "后量子账户迁移：EIP-8425 恢复路径扩大，EIP-8288 依赖声明收进 8141",
+      "title": "EIP-8425 PR #12773",
+      "note": "（colinlyguo，2026-11-30 05:25 合并）：EIP-8425 标题是 Quantum Freeze and Account Recovery，依赖 EIP-2929、7702、8141 和 8298。冻结前，账户可以通过 EIP-8298 在同一地址迁移到抗量子的钱包代码；冻结后，协议拒绝携带 secp256k1 签名的交易，未迁移账户靠种子证明恢复。本次更新把恢复从 BIP-44 扩到任意 BIP-32 种子和原始派生路径（从主密钥到深度 255），同步更新参考 prover、测试向量和基准，并说明恢复后的钱包如何认证对已有存储的访问。",
+      "url": "https://github.com/ethereum/EIPs/pull/12773",
+      "date": "2026-11-30",
+      "title_en": "EIP-8425 PR #12773",
+      "note_en": "(colinlyguo, merged 2026-11-30 05:25): EIP-8425 is titled Quantum Freeze and Account Recovery and requires EIP-2929, 7702, 8141 and 8298. Before the freeze, accounts can migrate to quantum-resistant wallet code at the same address through EIP-8298. After the freeze, the protocol rejects transactions carrying secp256k1 signatures, and unmigrated accounts are recovered with a seed proof. This update extends recovery from BIP-44 to any BIP-32 seed and its original derivation path (from the master key down to depth 255), updates the reference prover, test vectors and benchmarks, and explains how recovered wallets authenticate access to existing storage.",
+      "topic_en": "Post-quantum account migration: wider recovery in EIP-8425, EIP-8288 dependencies folded into 8141"
+    },
+    {
+      "topic": "后量子账户迁移：EIP-8425 恢复路径扩大，EIP-8288 依赖声明收进 8141",
+      "title": "Magicians 讨论串",
+      "note": "作者在 Magicians 讨论串（2026-11-30 05:05）说明原因：只支持 BIP-44 会漏掉其他路径上的钱包，例如 MyEtherWallet 搭配的 Ledger 旧路径 m/44'/60'/0'/i，以及 Trezor 固件接受的三级路径 m/44'/60'/a'。他也回应了 chugarchugarr 的意见，把一条已隐含在规范里的结论写进 Security Considerations（05:01）。",
+      "url": "https://ethereum-magicians.org/t/eip-8425-quantum-freeze-and-account-recovery/29770/38",
+      "date": "2026-11-30",
+      "title_en": "Magicians thread",
+      "note_en": "The author explained why in the Magicians thread (2026-11-30 05:05): supporting only BIP-44 would miss wallets on other paths, such as the legacy Ledger path m/44'/60'/0'/i used with MyEtherWallet and the three-level path m/44'/60'/a' that Trezor firmware accepts. He also replied to chugarchugarr by writing a conclusion that already followed from the spec into Security Considerations (05:01).",
+      "topic_en": "Post-quantum account migration: wider recovery in EIP-8425, EIP-8288 dependencies folded into 8141"
+    },
+    {
+      "topic": "后量子账户迁移：EIP-8425 恢复路径扩大，EIP-8288 依赖声明收进 8141",
+      "title": "Security Considerations",
+      "note": "作者在 Magicians 讨论串（2026-11-30 05:05）说明原因：只支持 BIP-44 会漏掉其他路径上的钱包，例如 MyEtherWallet 搭配的 Ledger 旧路径 m/44'/60'/0'/i，以及 Trezor 固件接受的三级路径 m/44'/60'/a'。他也回应了 chugarchugarr 的意见，把一条已隐含在规范里的结论写进 Security Considerations（05:01）。",
+      "url": "https://ethereum-magicians.org/t/eip-8425-quantum-freeze-and-account-recovery/29770/37",
+      "date": "2026-11-30",
+      "title_en": "Security Considerations",
+      "note_en": "The author explained why in the Magicians thread (2026-11-30 05:05): supporting only BIP-44 would miss wallets on other paths, such as the legacy Ledger path m/44'/60'/0'/i used with MyEtherWallet and the three-level path m/44'/60'/a' that Trezor firmware accepts. He also replied to chugarchugarr by writing a conclusion that already followed from the spec into Security Considerations (05:01).",
+      "topic_en": "Post-quantum account migration: wider recovery in EIP-8425, EIP-8288 dependencies folded into 8141"
+    },
+    {
+      "topic": "后量子账户迁移：EIP-8425 恢复路径扩大，EIP-8288 依赖声明收进 8141",
+      "title": "EIP-8288 PR #12710",
+      "note": "（soispoke，开放中，2026-11-30 06:37 有更新）：EIP-8288（In-mempool signature and proof aggregation，作者 Vitalik 和 tcoratger）原本用一个不执行代码的 Frame 声明依赖，现在改为在 EIP-8141 signatures 列表里放一项 [LEANSPHINCS_SCHEME, 公钥, msg, 空]，空 msg 表示交易签名哈希，于是零哈希占位符和这种 Frame 的特殊规则（target、value、flags、gas limit、receipt、原子批次）都去掉。三元组、递归证明、FOCIL 和每签名 33,000 gas 的价格不变，账户用 SIGPARAM 读取这一项。PR 说明 EIP-8141 需要加一句允许其他 EIP 增加签名方案。",
+      "url": "https://github.com/ethereum/EIPs/pull/12710",
+      "date": "2026-11-30",
+      "title_en": "EIP-8288 PR #12710",
+      "note_en": "(soispoke, open, updated 2026-11-30 06:37): EIP-8288 (In-mempool signature and proof aggregation, by Vitalik and tcoratger) used a Frame that runs no code to declare a dependency. The PR replaces it with an entry in EIP-8141's signatures list, [LEANSPHINCS_SCHEME, public key, msg, empty], where an empty msg stands for the transaction's signature hash. That removes the zero-hash placeholder and the Frame's special rules (target, value, flags, gas limit, receipt, atomic batch). The triple, the recursive proof, FOCIL and the 33,000 gas per signature are unchanged, and accounts read the entry with SIGPARAM. The PR notes EIP-8141 would need one sentence allowing other EIPs to add a signature scheme.",
+      "topic_en": "Post-quantum account migration: wider recovery in EIP-8425, EIP-8288 dependencies folded into 8141"
+    },
+    {
+      "topic": "后量子账户迁移：EIP-8425 恢复路径扩大，EIP-8288 依赖声明收进 8141",
+      "title": "EIP-8215 Hash-Committed Account（PR #11480）",
+      "note": "另一条相关的账户提案 EIP-8215 Hash-Committed Account（PR #11480） 在 2026-11-30 08:19 有更新，仍等编辑审查。它提出一种地址由花费条件的 Merkle root 派生、而不是由公钥派生的新账户类型。",
+      "url": "https://github.com/ethereum/EIPs/pull/11480",
+      "date": "2026-11-30",
+      "title_en": "EIP-8215 Hash-Committed Account (PR #11480)",
+      "note_en": "A related account proposal, EIP-8215 Hash-Committed Account (PR #11480), was updated at 2026-11-30 08:19 and is still waiting on editor review. It proposes a new account type whose address comes from a Merkle root of spending conditions rather than a public key.",
+      "topic_en": "Post-quantum account migration: wider recovery in EIP-8425, EIP-8288 dependencies folded into 8141"
+    },
+    {
+      "topic": "EIP-8037 之后的调用失败模式：EIP-1930 被重新提起",
+      "title": "wighawag 的帖子",
+      "note": "（2026-11-29 21:19）：在 8037 按现有规范保留、Hoodi 定在 12 月 15 日之后，他提到 ChainSecurity 的工作和 ethereum/glamsterdam-gas-invariants 里的 HANDLING_CALL_FAILURES.md 建议（Rule D：调用前先检查 EIP-150 会让全部 gasReq 传过去）。他指出这个检查依赖 gas 表，现在采用它的合约等于写死了 Glamsterdam 的常量，下次重新定价可能又要改。EIP-1930 提出的 CALL 有严格 gas 语义：被调用方要么拿到请求的全部 gas，要么调用方 out of gas，与定价无关。它帮不了已部署合约，在 8037 下还要定义对 state gas 的保证。如果 Hegotá 有兴趣，他愿意更新这份 EIP。",
+      "url": "https://ethereum-magicians.org/t/eip-8037-state-creation-gas-cost-increase/25694/55",
+      "date": "2026-11-29",
+      "title_en": "wighawag's post",
+      "note_en": "In wighawag's post (2026-11-29 21:19), written after 8037 was kept as specified and Hoodi was set for December 15, he pointed to ChainSecurity's work and the guidance in ethereum/glamsterdam-gas-invariants (HANDLING_CALL_FAILURES.md), whose recommended fix (Rule D) checks before a call that EIP-150 will pass all of gasReq through. That check depends on the gas schedule, so contracts that adopt it now bake in Glamsterdam's constants and may need revisiting at the next repricing. EIP-1930 proposed a CALL with strict gas semantics: the callee gets exactly the gas requested or the caller runs out of gas, independent of pricing. It would not help contracts already deployed, and under 8037 it would also need to define what it guarantees for state gas. He offered to update the EIP if there is interest for Hegotá.",
+      "topic_en": "Call failure patterns after EIP-8037: EIP-1930 comes back up"
+    },
+    {
+      "topic": "EIP-8037 之后的调用失败模式：EIP-1930 被重新提起",
+      "title": "EIP-7708 PR #12623",
+      "note": "同类的规范细节：EIP-7708 PR #12623（flcl42，2026-11-30 06:48 有更新，等作者审查）修正安全考量里的数字（最便宜的带日志转账是 SELFDESTRUCT 到 warm 账户 5,000 gas，LOG3 带 32 字节金额是 1,756 gas），并补上“带 value 的合约创建交易也发转账日志”“这些日志不收 gas”两条参考实现已有但文本没写的规则。",
+      "url": "https://github.com/ethereum/EIPs/pull/12623",
+      "date": "2026-11-30",
+      "title_en": "EIP-7708 PR #12623",
+      "note_en": "A related spec detail: EIP-7708 PR #12623 (flcl42, updated 2026-11-30 06:48, waiting on author review) corrects the numbers in Security Considerations (the cheapest logging transfer is SELFDESTRUCT to a warm live beneficiary at 5,000 gas, and LOG3 with a 32-byte amount costs 1,756 gas). It also adds two rules the reference implementation already applies but the text never stated: a contract-creation transaction carrying value also emits a transfer log, and no gas is charged for these logs.",
+      "topic_en": "Call failure patterns after EIP-8037: EIP-1930 comes back up"
+    },
+    {
+      "topic": "交易与账户的基础设施：FOCIL 遇到 Frame、BAL 和重组状态保留",
+      "title": "chugarchugarr 在 EIP-7805（FOCIL）讨论串",
+      "note": "（2026-11-30 03:40）：把 FOCIL 扩展到 Frame 时，要保留“交易有效”和“payload 可追加”的区别。EIP-8369 的位置稳定条件应作用于完整的包含谓词，而不是要求每个验证依赖都不变。例如 payer 余额只用于托管要求时，只要插入边界上的最低余额仍能覆盖实际的 EIP-8141 托管，余额变化就不能当作遗漏理由。在受限执行规则下，构建者对每个 Frame 候选只尝试一次，从而避免二次方的重试成本。",
+      "url": "https://ethereum-magicians.org/t/eip-7805-committee-based-fork-choice-enforced-inclusion-lists-focil/21578/19",
+      "date": "2026-11-30",
+      "title_en": "chugarchugarr in the EIP-7805 (FOCIL) thread",
+      "note_en": "(2026-11-30 03:40): extending FOCIL to Frames has to keep the distinction between transaction validity and payload appendability. EIP-8369's position-stability condition should apply to the full inclusion predicate rather than require every validation dependency to stay unchanged. For example, when a payer's balance is used only for the escrow requirement, a balance change is not an omission excuse as long as the minimum balance across insertion boundaries still covers the actual EIP-8141 escrow. Under a restricted enforcement rule, a builder tries each admitted Frame candidate once, which avoids quadratic retry costs.",
+      "topic_en": "Transaction and account infrastructure: FOCIL meets Frames, BAL and reorg state retention"
+    },
+    {
+      "topic": "交易与账户的基础设施：FOCIL 遇到 Frame、BAL 和重组状态保留",
+      "title": "EIP-7928 PR #12711",
+      "note": "（danceratopz，2026-11-30 06:26 有更新）：起因是 go-ethereum#36216 的 BAL 值 netting 客户端 bug，PR 明确提款要放进 n+1 的 BAL 条目，并与执行后的系统调用一起 netting。",
+      "url": "https://github.com/ethereum/EIPs/pull/12711",
+      "date": "2026-11-30",
+      "title_en": "EIP-7928 PR #12711",
+      "note_en": "(danceratopz, updated 2026-11-30 06:26): prompted by a BAL value-netting client bug in go-ethereum#36216, it states explicitly that withdrawals go into the n+1 BAL entry and are netted together with the post-execution system calls.",
+      "topic_en": "Transaction and account infrastructure: FOCIL meets Frames, BAL and reorg state retention"
+    },
+    {
+      "topic": "交易与账户的基础设施：FOCIL 遇到 Frame、BAL 和重组状态保留",
+      "title": "EIP-8252 PR #12771",
+      "note": "（nerolation，2026-11-29 14:01 合并）：EL 重组状态保留窗口规范里，分叉点可以正好是 last_finalized，所以只允许丢弃严格低于 last_finalized 的状态，最终确定区块自身的 post-state 必须保留。",
+      "url": "https://github.com/ethereum/EIPs/pull/12771",
+      "date": "2026-11-29",
+      "title_en": "EIP-8252 PR #12771",
+      "note_en": "(nerolation, merged 2026-11-29 14:01): in the EL reorg state retention spec, the fork point can be exactly last_finalized, so clients may only discard state strictly below last_finalized and must keep the finalized block's own post-state.",
+      "topic_en": "Transaction and account infrastructure: FOCIL meets Frames, BAL and reorg state retention"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Vitalik 转发 Scott 对他的回应",
+      "note": "（2026-11-30 06:44），接着 11 月 28 日博客 Contra Scott on SURA 的 AI 讨论，与协议无关。",
+      "url": "https://x.com/VitalikButerin/status/2127186860334358687",
+      "date": "2026-11-30",
+      "title_en": "Vitalik shared Scott's reply to him",
+      "note_en": "(2026-11-30 06:44), continuing the AI debate from his November 28 post Contra Scott on SURA. Not protocol related.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8524 Cryptographic Proof Attachment",
+      "note": "已分配编号，讨论串到 8 帖（最新 2026-11-30 01:40），早期草案。",
+      "url": "https://ethereum-magicians.org/t/erc-8524-cryptographic-proof-attachment/30541",
+      "date": "2026-11-30",
+      "title_en": "ERC-8524 Cryptographic Proof Attachment",
+      "note_en": "Now has a number, and its thread is at 8 posts (latest 2026-11-30 01:40). Early draft.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8506",
+      "note": "AI 相关 ERC 继续密集更新：garyyang-finchip 合并了 ERC-8506（2026-11-29 17:14）、ERC-8447（15:26）和 ERC-8471（15:08）的草案修改，多为作者自行合并的 Draft 更新，对一般用户影响不大。",
+      "url": "https://github.com/ethereum/ERCs/pull/2247",
+      "date": "2026-11-29",
+      "title_en": "ERC-8506",
+      "note_en": "AI-related ERCs keep moving: garyyang-finchip merged draft changes to ERC-8506 (2026-11-29 17:14), ERC-8447 (15:26) and ERC-8471 (15:08). These are mostly author-merged Draft updates with little effect on typical users.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8447",
+      "note": "AI 相关 ERC 继续密集更新：garyyang-finchip 合并了 ERC-8506（2026-11-29 17:14）、ERC-8447（15:26）和 ERC-8471（15:08）的草案修改，多为作者自行合并的 Draft 更新，对一般用户影响不大。",
+      "url": "https://github.com/ethereum/ERCs/pull/2246",
+      "date": "2026-11-29",
+      "title_en": "ERC-8447",
+      "note_en": "AI-related ERCs keep moving: garyyang-finchip merged draft changes to ERC-8506 (2026-11-29 17:14), ERC-8447 (15:26) and ERC-8471 (15:08). These are mostly author-merged Draft updates with little effect on typical users.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8471",
+      "note": "AI 相关 ERC 继续密集更新：garyyang-finchip 合并了 ERC-8506（2026-11-29 17:14）、ERC-8447（15:26）和 ERC-8471（15:08）的草案修改，多为作者自行合并的 Draft 更新，对一般用户影响不大。",
+      "url": "https://github.com/ethereum/ERCs/pull/2245",
+      "date": "2026-11-29",
+      "title_en": "ERC-8471",
+      "note_en": "AI-related ERCs keep moving: garyyang-finchip merged draft changes to ERC-8506 (2026-11-29 17:14), ERC-8447 (15:26) and ERC-8471 (15:08). These are mostly author-merged Draft updates with little effect on typical users.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-150 对每个 call 都按 64 分之 63 封顶",
+      "note": "规范清理：tcoratger 又提交一批老 EIP 的文字修正，例如 EIP-150 对每个 call 都按 64 分之 63 封顶 和 EIP-2929 在 sender 检查之后才 warm CREATE 地址（2026-11-29 09:28 到 09:30），不改协议行为；EIP-7935 的 30M 表述 PR 经 nerolation 解释是历史记录，已关闭（14:50）。",
+      "url": "https://github.com/ethereum/EIPs/pull/12762",
+      "date": "2026-11-29",
+      "title_en": "EIP-150 capping every call at all but one 64th",
+      "note_en": "Spec cleanup: tcoratger filed another batch of wording fixes to older EIPs, such as EIP-150 capping every call at all but one 64th and EIP-2929 warming the CREATE address only after the sender checks (2026-11-29 09:28 to 09:30). None change protocol behavior. The EIP-7935 \"30M\" wording PR was closed (14:50) after nerolation explained the sentence is a historical record.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-2929 在 sender 检查之后才 warm CREATE 地址",
+      "note": "规范清理：tcoratger 又提交一批老 EIP 的文字修正，例如 EIP-150 对每个 call 都按 64 分之 63 封顶 和 EIP-2929 在 sender 检查之后才 warm CREATE 地址（2026-11-29 09:28 到 09:30），不改协议行为；EIP-7935 的 30M 表述 PR 经 nerolation 解释是历史记录，已关闭（14:50）。",
+      "url": "https://github.com/ethereum/EIPs/pull/12767",
+      "date": "2026-11-29",
+      "title_en": "EIP-2929 warming the CREATE address only after the sender checks",
+      "note_en": "Spec cleanup: tcoratger filed another batch of wording fixes to older EIPs, such as EIP-150 capping every call at all but one 64th and EIP-2929 warming the CREATE address only after the sender checks (2026-11-29 09:28 to 09:30). None change protocol behavior. The EIP-7935 \"30M\" wording PR was closed (14:50) after nerolation explained the sentence is a historical record.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-7935 的 30M 表述 PR",
+      "note": "规范清理：tcoratger 又提交一批老 EIP 的文字修正，例如 EIP-150 对每个 call 都按 64 分之 63 封顶 和 EIP-2929 在 sender 检查之后才 warm CREATE 地址（2026-11-29 09:28 到 09:30），不改协议行为；EIP-7935 的 30M 表述 PR 经 nerolation 解释是历史记录，已关闭（14:50）。",
+      "url": "https://github.com/ethereum/EIPs/pull/12754",
+      "date": "2026-11-29",
+      "title_en": "EIP-7935 \"30M\" wording PR",
+      "note_en": "Spec cleanup: tcoratger filed another batch of wording fixes to older EIPs, such as EIP-150 capping every call at all but one 64th and EIP-2929 warming the CREATE address only after the sender checks (2026-11-29 09:28 to 09:30). None change protocol behavior. The EIP-7935 \"30M\" wording PR was closed (14:50) after nerolation explained the sentence is a historical record.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ethresear.ch：Unrig 预测市场协议",
+      "note": "（2026-11-29 17:28），号称无需流动性且难以操纵，应用层研究。",
+      "url": "https://ethresear.ch/t/unrig-a-prediction-market-protocol-that-needs-no-liquidity-and-cant-be-rigged/26313",
+      "date": "2026-11-29",
+      "title_en": "ethresear.ch: Unrig, a prediction market protocol",
+      "note_en": "(2026-11-29 17:28), which claims to need no liquidity and to resist rigging. Application-layer research.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "RPC Standards #39 议程",
+      "note": "一批 execution-apis 清理，包括 7702 授权的 chainId 和 nonce 类型、engine_newPayloadV5 示例里的 blockAccessList 编码，做 RPC 和钱包的团队可留意。",
+      "url": "https://github.com/ethereum/pm/issues/2324",
+      "date": "2026-11-30",
+      "title_en": "RPC Standards #39 agenda",
+      "note_en": "A batch of execution-apis cleanups, including the types of 7702 authorization chainId and nonce and the blockAccessList encoding in the engine_newPayloadV5 example. Worth a look for RPC and wallet teams.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "adietrichs：“That's why pqai. The world is changing. Ethereum will be ready.”",
+      "note": "（2026-11-29 21:04）。",
+      "url": "https://x.com/adietrichs/status/2127041046093984050",
+      "date": "2026-11-29",
+      "title_en": "adietrichs: \"That's why pqai. The world is changing. Ethereum will be ready.\"",
+      "note_en": "(2026-11-29 21:04).",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Eli Ben-Sasson：公钥密码学是不是已经被破了而我们不知道",
+      "note": "（2026-11-29 18:55），认为目前没有听说能破解的进展；StarkWare 转述他在 FT 上为哈希签名辩护（21:01）。",
+      "url": "https://x.com/EliBenSasson/status/2127008536928665949",
+      "date": "2026-11-29",
+      "title_en": "Eli Ben-Sasson asked whether public-key cryptography is already broken without us knowing",
+      "note_en": "(2026-11-29 18:55) and said nothing he has heard of can break it yet. StarkWare highlighted his FT piece making the case for hash-based cryptography (21:01).",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "StarkWare 转述他在 FT 上为哈希签名辩护",
+      "note": "Eli Ben-Sasson：公钥密码学是不是已经被破了而我们不知道（2026-11-29 18:55），认为目前没有听说能破解的进展；StarkWare 转述他在 FT 上为哈希签名辩护（21:01）。",
+      "url": "https://x.com/StarkWareLtd/status/2127040134709379493",
+      "date": "2026-11-29",
+      "title_en": "StarkWare highlighted his FT piece making the case for hash-based cryptography",
+      "note_en": "Eli Ben-Sasson asked whether public-key cryptography is already broken without us knowing (2026-11-29 18:55) and said nothing he has heard of can break it yet. StarkWare highlighted his FT piece making the case for hash-based cryptography (21:01).",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "zooko：PyCA 的 ML-DSA 实现比对照实现更快，并带部分形式化验证",
+      "note": "（2026-11-30 01:08）。",
+      "url": "https://x.com/zooko/status/2127102394085597574",
+      "date": "2026-11-30",
+      "title_en": "zooko: PyCA's ML-DSA implementation is faster than the comparison implementation and comes with some formal verification",
+      "note_en": "(2026-11-30 01:08).",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "binji_x：去中心化的后量子与 AI 安全 vs 交出钥匙的中心化安全",
+      "note": "（2026-11-29 12:44），以及“可逆性可以建在不可逆的结算层之上”（21:58）。",
+      "url": "https://x.com/binji_x/status/2126915187978478012",
+      "date": "2026-11-29",
+      "title_en": "binji_x on decentralized post-quantum and AI security versus handing your keys to a centralized guardian",
+      "note_en": "(2026-11-29 12:44), and on how reversibility can be built on top of an irreversible settlement layer (21:58).",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "“可逆性可以建在不可逆的结算层之上”",
+      "note": "binji_x：去中心化的后量子与 AI 安全 vs 交出钥匙的中心化安全（2026-11-29 12:44），以及“可逆性可以建在不可逆的结算层之上”（21:58）。",
+      "url": "https://x.com/binji_x/status/2127054476423106913",
+      "date": "2026-11-29",
+      "title_en": "reversibility can be built on top of an irreversible settlement layer",
+      "note_en": "Binji_x on decentralized post-quantum and AI security versus handing your keys to a centralized guardian (2026-11-29 12:44), and on how reversibility can be built on top of an irreversible settlement layer (21:58).",
+      "topic_en": "Community"
+    }
+  ],
+  "image": {
+    "source_url": "https://ethereum-magicians.org/t/eip-8425-quantum-freeze-and-account-recovery/29770",
+    "credit": "Ethereum Magicians",
+    "local_path": "assets/2026-11-30.jpg",
+    "credit_en": "Ethereum Magicians"
+  },
+  "keywords_en": [
+    "EIP-8425 quantum freeze and seed recovery",
+    "EIP-8288 signature dependencies",
+    "EIP-1930 strict-gas CALL",
+    "FOCIL inclusion for Frames",
+    "PQAI"
+  ],
+  "summary_en": "EIP-8425 (Quantum Freeze and Account Recovery) merged an update that accepts any BIP-32 seed and full derivation path, so more unmigrated accounts can be recovered after a freeze. EIP-8288 proposes declaring signature aggregation dependencies as an entry in EIP-8141's signatures list instead of a codeless Frame. In the EIP-8037 thread, a developer suggested reviving EIP-1930 for Hegotá so CALL gas guarantees stop depending on pricing."
+}
