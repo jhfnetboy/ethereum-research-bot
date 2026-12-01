@@ -1,0 +1,487 @@
+{
+  "date": "2026-12-01",
+  "keywords": [
+    "Anthropic 格密码攻击",
+    "PROOF Frame",
+    "EIP-8298 SETCODEFROM",
+    "Hegotá DevNet 3",
+    "哈希签名"
+  ],
+  "summary": "Anthropic 发布针对 module LWE 的拟多项式时间量子算法，Justin Drake 称其动摇 ML-KEM/ML-DSA 的信心，并呼吁行业转向哈希签名，Vitalik 转发。ACDT #105 决定 Hegotá DevNet 3 的 Frame 交易采用 PROOF Frame 方案，lightclient 已把 PROOF 模式和 leanSPHINCS 写进 EIP-8141。EIP-8298 的 SETCODEFROM 改为延迟生效、只能由账户自身代码调用。",
+  "items": [
+    {
+      "topic": "后量子账户：Anthropic 格密码攻击把哈希签名推到台前",
+      "title": "Anthropic 论文 Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+      "note": "（2026 年 11 月）：给出若干格问题的拟多项式时间量子算法，在特定条件下可解 search Module-LWE，并能在密钥范数小于 √q 时找出 NTRU 密钥所在子模。摘要明确写道算法是“galactic”，对 ML-KEM 和 ML-DSA 的参数集不实用。",
+      "url": "https://www.alphaxiv.org/abs/2611.quantum-algorithms-module-lattices",
+      "date": "2026-12-01",
+      "title_en": "Anthropic's paper, Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+      "note_en": "(November 2026), gives quasi-polynomial quantum algorithms for several lattice problems. Under specific conditions it solves search Module-LWE, and for NTRU keys with norm below √q it finds the submodule that contains the key. The abstract states plainly that the algorithms are \"galactic\" and not practical for the ML-KEM and ML-DSA parameter sets.",
+      "topic_en": "Post-quantum accounts: Anthropic's lattice attack puts hash-based signatures front and center"
+    },
+    {
+      "topic": "后量子账户：Anthropic 格密码攻击把哈希签名推到台前",
+      "title": "Justin Drake",
+      "note": "（2026-12-01 06:02）的解读：攻击是量子的，不是经典的，常数项极大，但历史上大常数常被压缩。他建议做格签名的转向哈希签名（SPHINCS 一类），ML-KEM 加密更紧迫，可用 FrodoKEM 补强；FHE 依赖的 RLWE 结构更强，可能受挫。对链：呼吁其他链跳过格签名、围绕 leanSPHINCS 聚拢；提醒 secp256k1、BLS12-381、BN254 可能在 qday 前遭遇新型经典攻击，最早或在 2027 到 2028 年；EF 已组建椭圆曲线密码分析团队；上周 EF 在 strawmap 上把 PQAI 提前到 I*（2028 年中），若形成粗略共识可进一步加速；建议持有 1000 万美元以上的地址考虑“bunker mode”，即用新地址不暴露公钥。Vitalik 转发（06:20）。",
+      "url": "https://x.com/drakefjustin/status/2127538864520671319",
+      "date": "2026-12-01",
+      "title_en": "Justin Drake",
+      "note_en": "(2026-12-01 06:02) reads it this way: the attack is quantum, not classical, and its constants are enormous, but large constants have a history of shrinking. He tells lattice-signature teams to pivot to hash-based (SPHINCS-style) signatures, calls ML-KEM encryption the more urgent problem, suggests FrodoKEM as a supplement, and warns that FHE, which relies on the more structured RLWE, may take a hit. For chains, he urges others to skip lattice signatures and rally around leanSPHINCS, and warns that secp256k1, BLS12-381 and BN254 could face novel classical attacks before qday, possibly as early as 2027 or 2028. The EF has assembled an elliptic curve cryptanalysis team, moved PQAI forward to I* (mid-2028) on strawmap last week, and could go faster if rough consensus emerges. He also suggests addresses holding $10M+ consider \"bunker mode\": fresh addresses that keep public keys hidden. Vitalik reposted it (06:20).",
+      "topic_en": "Post-quantum accounts: Anthropic's lattice attack puts hash-based signatures front and center"
+    },
+    {
+      "topic": "后量子账户：Anthropic 格密码攻击把哈希签名推到台前",
+      "title": "Vitalik 转发",
+      "note": "Justin Drake（2026-12-01 06:02）的解读：攻击是量子的，不是经典的，常数项极大，但历史上大常数常被压缩。他建议做格签名的转向哈希签名（SPHINCS 一类），ML-KEM 加密更紧迫，可用 FrodoKEM 补强；FHE 依赖的 RLWE 结构更强，可能受挫。对链：呼吁其他链跳过格签名、围绕 leanSPHINCS 聚拢；提醒 secp256k1、BLS12-381、BN254 可能在 qday 前遭遇新型经典攻击，最早或在 2027 到 2028 年；EF 已组建椭圆曲线密码分析团队；上周 EF 在 strawmap 上把 PQAI 提前到 I*（2028 年中），若形成粗略共识可进一步加速；建议持有 1000 万美元以上的地址考虑“bunker mode”，即用新地址不暴露公钥。Vitalik 转发（06:20）。",
+      "url": "https://x.com/VitalikButerin/status/2127543299691188600",
+      "date": "2026-12-01",
+      "title_en": "Vitalik reposted it",
+      "note_en": "Justin Drake (2026-12-01 06:02) reads it this way: the attack is quantum, not classical, and its constants are enormous, but large constants have a history of shrinking. He tells lattice-signature teams to pivot to hash-based (SPHINCS-style) signatures, calls ML-KEM encryption the more urgent problem, suggests FrodoKEM as a supplement, and warns that FHE, which relies on the more structured RLWE, may take a hit. For chains, he urges others to skip lattice signatures and rally around leanSPHINCS, and warns that secp256k1, BLS12-381 and BN254 could face novel classical attacks before qday, possibly as early as 2027 or 2028. The EF has assembled an elliptic curve cryptanalysis team, moved PQAI forward to I* (mid-2028) on strawmap last week, and could go faster if rough consensus emerges. He also suggests addresses holding $10M+ consider \"bunker mode\": fresh addresses that keep public keys hidden. Vitalik reposted it (06:20).",
+      "topic_en": "Post-quantum accounts: Anthropic's lattice attack puts hash-based signatures front and center"
+    },
+    {
+      "topic": "后量子账户：Anthropic 格密码攻击把哈希签名推到台前",
+      "title": "koeppelmann",
+      "note": "社区校准：koeppelmann（2026-11-30 22:58）概括为受影响的是部分后量子方案，以太坊偏好的方案不受影响；donnoh.gwei（19:40）提醒不要把迁移到哈希密码说成“只减少假设”，迁移可能引入新假设；ETHBEAT（19:33）发文梳理拟议 PQ 栈的实际假设。",
+      "url": "https://x.com/koeppelmann/status/2127431966794613155",
+      "date": "2026-11-30",
+      "title_en": "koeppelmann",
+      "note_en": "Calibration from the community: koeppelmann (2026-11-30 22:58) sums it up as hitting a subset of post-quantum schemes, not the ones Ethereum favors. donnoh.gwei (19:40) cautions against selling the move to hashes as a pure reduction in assumptions, since migration can add new ones, and ETHBEAT (19:33) published a breakdown of what the proposed PQ stack actually assumes.",
+      "topic_en": "Post-quantum accounts: Anthropic's lattice attack puts hash-based signatures front and center"
+    },
+    {
+      "topic": "后量子账户：Anthropic 格密码攻击把哈希签名推到台前",
+      "title": "donnoh.gwei",
+      "note": "社区校准：koeppelmann（2026-11-30 22:58）概括为受影响的是部分后量子方案，以太坊偏好的方案不受影响；donnoh.gwei（19:40）提醒不要把迁移到哈希密码说成“只减少假设”，迁移可能引入新假设；ETHBEAT（19:33）发文梳理拟议 PQ 栈的实际假设。",
+      "url": "https://x.com/donnoh_eth/status/2127382270919201274",
+      "date": "2026-11-30",
+      "title_en": "donnoh.gwei",
+      "note_en": "Calibration from the community: koeppelmann (2026-11-30 22:58) sums it up as hitting a subset of post-quantum schemes, not the ones Ethereum favors. donnoh.gwei (19:40) cautions against selling the move to hashes as a pure reduction in assumptions, since migration can add new ones, and ETHBEAT (19:33) published a breakdown of what the proposed PQ stack actually assumes.",
+      "topic_en": "Post-quantum accounts: Anthropic's lattice attack puts hash-based signatures front and center"
+    },
+    {
+      "topic": "后量子账户：Anthropic 格密码攻击把哈希签名推到台前",
+      "title": "ETHBEAT",
+      "note": "社区校准：koeppelmann（2026-11-30 22:58）概括为受影响的是部分后量子方案，以太坊偏好的方案不受影响；donnoh.gwei（19:40）提醒不要把迁移到哈希密码说成“只减少假设”，迁移可能引入新假设；ETHBEAT（19:33）发文梳理拟议 PQ 栈的实际假设。",
+      "url": "https://x.com/ethbeat_org/status/2127380434191360009",
+      "date": "2026-11-30",
+      "title_en": "ETHBEAT",
+      "note_en": "Calibration from the community: koeppelmann (2026-11-30 22:58) sums it up as hitting a subset of post-quantum schemes, not the ones Ethereum favors. donnoh.gwei (19:40) cautions against selling the move to hashes as a pure reduction in assumptions, since migration can add new ones, and ETHBEAT (19:33) published a breakdown of what the proposed PQ stack actually assumes.",
+      "topic_en": "Post-quantum accounts: Anthropic's lattice attack puts hash-based signatures front and center"
+    },
+    {
+      "topic": "后量子账户：Anthropic 格密码攻击把哈希签名推到台前",
+      "title": "Benedikt Wagner 和 Eylon Yogev",
+      "note": "ethresear.ch 上 Benedikt Wagner 和 Eylon Yogev（2026-11-30 17:09）讨论：以太坊将用 SNARK 聚合哈希签名，基础签名的可证明安全级别（约 128 位）未必能直接传给聚合签名，问题出在 SNARK 本身可能被伪造，以及知识提取器运行时间带来的安全损失。",
+      "url": "https://ethresear.ch/t/should-we-account-for-the-extractor-caused-security-loss/26314",
+      "date": "2026-11-30",
+      "title_en": "Benedikt Wagner and Eylon Yogev",
+      "note_en": "On ethresear.ch, Benedikt Wagner and Eylon Yogev (2026-11-30 17:09) point out that Ethereum will aggregate hash-based signatures with SNARKs, and the proven security of the base scheme (around 128 bits) may not carry over to the aggregate, because the SNARK itself could be forged and the knowledge extractor's running time costs security.",
+      "topic_en": "Post-quantum accounts: Anthropic's lattice attack puts hash-based signatures front and center"
+    },
+    {
+      "topic": "后量子账户：Anthropic 格密码攻击把哈希签名推到台前",
+      "title": "ERC-8441 混合后量子隐身地址",
+      "note": "隐私侧：ERC-8441 混合后量子隐身地址（2026-12-01 00:20）讨论退役 KEM 套件的处理，作者同意把宽限期定义为“扫描策略而非安全边界”，KEM 被破后收款仍可发现但不再私密，钱包应把退役 meta-address 标为“不要再分享”。",
+      "url": "https://ethereum-magicians.org/t/erc-8441-hybrid-post-quantum-stealth-address-scheme/29923/20",
+      "date": "2026-12-01",
+      "title_en": "ERC-8441 hybrid post-quantum stealth address thread",
+      "note_en": "On privacy, the ERC-8441 hybrid post-quantum stealth address thread (2026-12-01 00:20) worked through retiring a KEM suite. The author agreed to describe the grace window as \"a scanning policy, not a security boundary\": once a KEM is broken, payments are still discoverable but no longer private, and wallets should label a retired meta-address \"retired, do not share\".",
+      "topic_en": "Post-quantum accounts: Anthropic's lattice attack puts hash-based signatures front and center"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "ACDT #105 会议摘要",
+      "note": "（2026-12-01 00:05）：Frame 交易信封上，团队倾向 PROOF Frame 而不是 signatures 列表或 claims 列表，segregated witness 支持仍在讨论；Hegotá DevNet 3 先做 Frame 和 setCodeFrom；提议为聚合实验另开 PQ EL DevNet 系列。EIPsInsight 笔记（01:23）给出同样结论。",
+      "url": "https://ethereum-magicians.org/t/all-core-devs-testing-acdt-105-november-30-2026/30500/4",
+      "date": "2026-12-01",
+      "title_en": "ACDT #105 summary",
+      "note_en": "(2026-12-01 00:05): for the frame transaction envelope, the group converged on PROOF frames over a signatures list or claims list, with segregated witness support still open. Hegotá DevNet 3 starts with frames and setCodeFrom, and a separate PQ EL devnet series was proposed for aggregation experiments. EIPsInsight's notes (01:23) reach the same conclusions.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "EIPsInsight 笔记",
+      "note": "ACDT #105 会议摘要（2026-12-01 00:05）：Frame 交易信封上，团队倾向 PROOF Frame 而不是 signatures 列表或 claims 列表，segregated witness 支持仍在讨论；Hegotá DevNet 3 先做 Frame 和 setCodeFrom；提议为聚合实验另开 PQ EL DevNet 系列。EIPsInsight 笔记（01:23）给出同样结论。",
+      "url": "https://ethereum-magicians.org/t/all-core-devs-testing-acdt-105-november-30-2026/30500/5",
+      "date": "2026-12-01",
+      "title_en": "EIPsInsight's notes",
+      "note_en": "ACDT #105 summary (2026-12-01 00:05): for the frame transaction envelope, the group converged on PROOF frames over a signatures list or claims list, with segregated witness support still open. Hegotá DevNet 3 starts with frames and setCodeFrom, and a separate PQ EL devnet series was proposed for aggregation experiments. EIPsInsight's notes (01:23) reach the same conclusions.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "EIP-8141 PR #12714",
+      "note": "（lightclient，开放中，2026-12-01 06:54 更新）：新增 PROOF 模式表达签名和证明这类密码学声明，作者认为它比 signatures 列表更容易被其他 EVM 链扩展，也去掉了 ARBITRARY 签名类型。命名验证器 precompile 可直接作为 PROOF Frame 的目标，任何合约实现相同接口也可成为验证器。leanSPHINCS 被加入协议验证器，理由是它预计能赶上 Hegotá，Frame 上线第一天就应有好的 PQ 签名方案。",
+      "url": "https://github.com/ethereum/EIPs/pull/12714",
+      "date": "2026-12-01",
+      "title_en": "EIP-8141 PR #12714",
+      "note_en": "(lightclient, open, updated 2026-12-01 06:54) adds a PROOF mode for cryptographic claims such as signatures and proofs. The author argues it is easier for other EVM chains to extend than the signatures list, and it drops the ARBITRARY signature type. Named verifier precompiles can be PROOF frame targets directly, and any contract implementing the same interface can act as a verifier. leanSPHINCS is added as a protocol verifier because it looks on track for Hegotá, and frames should ship with a good PQ signature scheme from day one.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "PR #12506",
+      "note": "同期规范细化：PR #12506（AnkushinDaniil，2026-12-01 05:28 更新）让 SENDER 模式的默认代码通过 selector 0x01 调用 SETCODEFROM 给 tx.sender 设置代码；PR #12775（Mannan-Goyal，2026-11-30 19:32）把 chain_id 上限从 2256 收到 264，并加静态费用乘积上限；PR #12776（20:28）把异常停止与 revert 统一写入回滚措辞。",
+      "url": "https://github.com/ethereum/EIPs/pull/12506",
+      "date": "2026-12-01",
+      "title_en": "PR #12506",
+      "note_en": "Related spec work: PR #12506 (AnkushinDaniil, updated 2026-12-01 05:28) lets SENDER mode's default code call SETCODEFROM on tx.sender via selector 0x01; PR #12775 (Mannan-Goyal, 2026-11-30 19:32) tightens the chain_id bound from 2256 to 264 and adds a static fee-product bound; PR #12776 (20:28) treats exceptional halts like reverts in the rollback wording.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "PR #12775",
+      "note": "同期规范细化：PR #12506（AnkushinDaniil，2026-12-01 05:28 更新）让 SENDER 模式的默认代码通过 selector 0x01 调用 SETCODEFROM 给 tx.sender 设置代码；PR #12775（Mannan-Goyal，2026-11-30 19:32）把 chain_id 上限从 2256 收到 264，并加静态费用乘积上限；PR #12776（20:28）把异常停止与 revert 统一写入回滚措辞。",
+      "url": "https://github.com/ethereum/EIPs/pull/12775",
+      "date": "2026-12-01",
+      "title_en": "PR #12775",
+      "note_en": "Related spec work: PR #12506 (AnkushinDaniil, updated 2026-12-01 05:28) lets SENDER mode's default code call SETCODEFROM on tx.sender via selector 0x01; PR #12775 (Mannan-Goyal, 2026-11-30 19:32) tightens the chain_id bound from 2256 to 264 and adds a static fee-product bound; PR #12776 (20:28) treats exceptional halts like reverts in the rollback wording.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "PR #12776",
+      "note": "同期规范细化：PR #12506（AnkushinDaniil，2026-12-01 05:28 更新）让 SENDER 模式的默认代码通过 selector 0x01 调用 SETCODEFROM 给 tx.sender 设置代码；PR #12775（Mannan-Goyal，2026-11-30 19:32）把 chain_id 上限从 2256 收到 264，并加静态费用乘积上限；PR #12776（20:28）把异常停止与 revert 统一写入回滚措辞。",
+      "url": "https://github.com/ethereum/EIPs/pull/12776",
+      "date": "2026-12-01",
+      "title_en": "PR #12776",
+      "note_en": "Related spec work: PR #12506 (AnkushinDaniil, updated 2026-12-01 05:28) lets SENDER mode's default code call SETCODEFROM on tx.sender via selector 0x01; PR #12775 (Mannan-Goyal, 2026-11-30 19:32) tightens the chain_id bound from 2256 to 264 and adds a static fee-product bound; PR #12776 (20:28) treats exceptional halts like reverts in the rollback wording.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "code-tsao 在 8141 讨论串",
+      "note": "赞助模式反馈：Pharos Network 的 code-tsao 在 8141 讨论串（2026-12-01 00:42）就链上合约 gas 赞助的存储读取、记账与回滚边界提出三个结构性问题。",
+      "url": "https://ethereum-magicians.org/t/eip-8141-frame-transaction/27617/188",
+      "date": "2026-12-01",
+      "title_en": "code-tsao from Pharos Network in the 8141 thread",
+      "note_en": "Sponsorship feedback: code-tsao from Pharos Network in the 8141 thread (2026-12-01 00:42) raised three structural questions about on-chain contract gas sponsorship: storage reads, accounting and rollback boundaries.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "EIP-8151 讨论串",
+      "note": "内存池规则：EIP-8151 讨论串（2026-11-30 16:25）中 dror 认为“恢复出的签名者”公共内存池规则 PR 应被拒绝，理由是 ecrecover 读状态后可造成批量失效，违背 ERC-7562 的原则；Mannan-Goyal 回应（16:56）称待处理交易上限已限制了影响，每批都需新密钥和一次付费 adoption。",
+      "url": "https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690/34",
+      "date": "2026-11-30",
+      "title_en": "EIP-8151 thread",
+      "note_en": "Mempool rules: in the EIP-8151 thread (2026-11-30 16:25), dror argued the PR adding public mempool rules for recovered signers should be rejected, since a state-reading ecrecover enables mass invalidation, against the ERC-7562 principle. Mannan-Goyal replied (16:56) that the pending transaction limit already bounds the damage and each batch needs a fresh key and a paid adoption.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "Mannan-Goyal 回应",
+      "note": "内存池规则：EIP-8151 讨论串（2026-11-30 16:25）中 dror 认为“恢复出的签名者”公共内存池规则 PR 应被拒绝，理由是 ecrecover 读状态后可造成批量失效，违背 ERC-7562 的原则；Mannan-Goyal 回应（16:56）称待处理交易上限已限制了影响，每批都需新密钥和一次付费 adoption。",
+      "url": "https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690/35",
+      "date": "2026-11-30",
+      "title_en": "Mannan-Goyal replied",
+      "note_en": "Mempool rules: in the EIP-8151 thread (2026-11-30 16:25), dror argued the PR adding public mempool rules for recovered signers should be rejected, since a state-reading ecrecover enables mass invalidation, against the ERC-7562 principle. Mannan-Goyal replied (16:56) that the pending transaction limit already bounds the damage and each batch needs a fresh key and a paid adoption.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "FOCIL Breakout #48",
+      "note": "PR #12714 合并时间与 EIP-8288 如何改写到 PROOF Frame 之上；Hegotá DevNet 3 规格；今天的 FOCIL Breakout #48 和 12 月 7 日 ACDT #106。",
+      "url": "https://ethereum-magicians.org/t/focil-breakout-48-december-1-2026/30555",
+      "date": "2026-12-01",
+      "title_en": "FOCIL Breakout #48",
+      "note_en": "When PR #12714 merges and how EIP-8288 is rebuilt on PROOF frames; the Hegotá DevNet 3 spec; today's FOCIL Breakout #48 and ACDT #106 on December 7.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "EIP-8141 Frame 交易：ACDT 选定 PROOF Frame，leanSPHINCS 进入验证器",
+      "title": "ACDT #106",
+      "note": "PR #12714 合并时间与 EIP-8288 如何改写到 PROOF Frame 之上；Hegotá DevNet 3 规格；今天的 FOCIL Breakout #48 和 12 月 7 日 ACDT #106。",
+      "url": "https://ethereum-magicians.org/t/all-core-devs-testing-acdt-106-december-7-2026/30560",
+      "date": "2026-12-01",
+      "title_en": "ACDT #106",
+      "note_en": "When PR #12714 merges and how EIP-8288 is rebuilt on PROOF frames; the Hegotá DevNet 3 spec; today's FOCIL Breakout #48 and ACDT #106 on December 7.",
+      "topic_en": "EIP-8141 frame transactions: ACDT picks PROOF frames, leanSPHINCS joins the verifiers"
+    },
+    {
+      "topic": "账户代码变更：EIP-8298 SETCODEFROM 改为延迟生效、仅限自身代码",
+      "title": "EIP-8298 PR #12716",
+      "note": "（CPerezz，开放中，2026-12-01 06:47 更新）：作者分析已部署字节码后指出两类风险。一是账户在运行一份代码时对外显示另一份，例如 sudoswap v1 router 按前 73 字节代码匹配 pair clone，攻击合约可临时采用 pair 代码取走 NFT 再换回；二是通过 DELEGATECALL 运行的代码能替换账户代码，例如 Safe 1.4.1 模块执行 payload 后代理代码被换掉而 owners、threshold 不变。修改后，SETCODEFROM 只记录待写入的 code hash，在交易结束（Frame 交易中为每个 Frame 结束）或创建完成时才写入，revert 会丢弃；并且只有执行账户自身代码（或 7702 委托代码）时才可调用。ACDT #105 已同意这一方向。",
+      "url": "https://github.com/ethereum/EIPs/pull/12716",
+      "date": "2026-12-01",
+      "title_en": "EIP-8298 PR #12716",
+      "note_en": "(CPerezz, open, updated 2026-12-01 06:47): after analyzing deployed bytecode, the author flags two risks. First, an account can show one code while running another: sudoswap v1's router matches pair clones by their first 73 bytes, so a contract could briefly adopt a pair's code, take an NFT and switch back. Second, code run via DELEGATECALL can replace the account's code: a Safe 1.4.1 module payload could swap the proxy code while owners and threshold stay the same. Under the change, SETCODEFROM only records a pending code hash, written at the end of the transaction (the end of each frame in a frame transaction) or when a creation completes, and discarded on revert. It can only be called while executing the account's own code (or its 7702 delegated code). ACDT #105 agreed with this direction.",
+      "topic_en": "Account code changes: EIP-8298 SETCODEFROM becomes deferred and own-code only"
+    },
+    {
+      "topic": "账户代码变更：EIP-8298 SETCODEFROM 改为延迟生效、仅限自身代码",
+      "title": "PR #12782",
+      "note": "（2026-12-01 04:47 合并）补充安全考量：SETCODEFROM 的代码变更在 BAL 里只记 code hash，按 BAL 应用状态而不执行的节点（如 EIP-8189 snap/2 状态修复）需要按 hash 找字节码，同步中的节点可能要向 peer 请求。",
+      "url": "https://github.com/ethereum/EIPs/pull/12782",
+      "date": "2026-12-01",
+      "title_en": "PR #12782",
+      "note_en": "(merged 2026-12-01 04:47) adds a security note: a SETCODEFROM change appears in the BAL only as a code hash, so nodes that apply BALs without executing them (such as EIP-8189 snap/2 state healing) must look the bytecode up by hash, and syncing nodes may need to fetch it from peers.",
+      "topic_en": "Account code changes: EIP-8298 SETCODEFROM becomes deferred and own-code only"
+    },
+    {
+      "topic": "账户代码变更：EIP-8298 SETCODEFROM 改为延迟生效、仅限自身代码",
+      "title": "EIP-8360 PR #12721",
+      "note": "相关的 EIP-8360 PR #12721（milonite，2026-11-30 21:44 合并）澄清 TCREATE 账户允许 CREATE2，代码类 opcode 行为不变，不改规则。",
+      "url": "https://github.com/ethereum/EIPs/pull/12721",
+      "date": "2026-11-30",
+      "title_en": "EIP-8360 PR #12721",
+      "note_en": "Relatedly, EIP-8360 PR #12721 (milonite, merged 2026-11-30 21:44) clarifies that TCREATE accounts may use CREATE2 and that code opcodes behave as before, with no rule changes.",
+      "topic_en": "Account code changes: EIP-8298 SETCODEFROM becomes deferred and own-code only"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-7773 移入 Last Call",
+      "note": "Glamsterdam：EIP-7773 移入 Last Call（2026-12-01 00:38 合并），etan-status 同时把 EIP-7495、7688、7916 等 SSZ 相关 EIP 推进 Last Call，并新增 EIP-8526 SSZ Keccak Merkleization（00:34 合并）。节点运营者留意 Hoodi 客户端版本。",
+      "url": "https://github.com/ethereum/EIPs/pull/12779",
+      "date": "2026-12-01",
+      "title_en": "EIP-7773 moved to Last Call",
+      "note_en": "Glamsterdam: EIP-7773 moved to Last Call (merged 2026-12-01 00:38). etan-status also moved SSZ-related EIPs including 7495, 7688 and 7916 to Last Call and added EIP-8526 SSZ Keccak Merkleization (merged 00:34). Node operators should watch for Hoodi client releases.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-8526 SSZ Keccak Merkleization",
+      "note": "Glamsterdam：EIP-7773 移入 Last Call（2026-12-01 00:38 合并），etan-status 同时把 EIP-7495、7688、7916 等 SSZ 相关 EIP 推进 Last Call，并新增 EIP-8526 SSZ Keccak Merkleization（00:34 合并）。节点运营者留意 Hoodi 客户端版本。",
+      "url": "https://github.com/ethereum/EIPs/pull/12774",
+      "date": "2026-12-01",
+      "title_en": "EIP-8526 SSZ Keccak Merkleization",
+      "note_en": "Glamsterdam: EIP-7773 moved to Last Call (merged 2026-12-01 00:38). etan-status also moved SSZ-related EIPs including 7495, 7688 and 7916 to Last Call and added EIP-8526 SSZ Keccak Merkleization (merged 00:34). Node operators should watch for Hoodi client releases.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-7928 BAL 记录未变化的请求队列槽为读取",
+      "note": "（tcoratger，2026-11-30 15:12 合并），客户端实现细节。",
+      "url": "https://github.com/ethereum/EIPs/pull/12747",
+      "date": "2026-11-30",
+      "title_en": "EIP-7928: BAL records unchanged request queue slots as reads",
+      "note_en": "(tcoratger, merged 2026-11-30 15:12), a client implementation detail.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "新 EIP 草案 SCREDIT/SDEBIT",
+      "note": "（cskiraly，2026-11-30 22:14 更新）：带上下界检查的存储加减 opcode，可用于 USDC 这类带黑名单位的余额，作为 EIP-7519 的继任。",
+      "url": "https://github.com/ethereum/EIPs/pull/12707",
+      "date": "2026-11-30",
+      "title_en": "New draft EIP for SCREDIT/SDEBIT",
+      "note_en": "(cskiraly, updated 2026-11-30 22:14): bounded storage add and subtract opcodes, useful for balances like USDC's that carry a blacklist bit, as a successor to EIP-7519.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Post-Quantum PeerDAS 草案",
+      "note": "（frisitano，2026-12-01 00:08 更新）：用 Merkle 认证和 LeanDA STARK 替代 KZG，blob 交易表示为 8141 Frame 交易。",
+      "url": "https://github.com/ethereum/EIPs/pull/12604",
+      "date": "2026-12-01",
+      "title_en": "Post-Quantum PeerDAS draft",
+      "note_en": "(frisitano, updated 2026-12-01 00:08): replaces KZG with Merkle authentication and a LeanDA STARK, and represents blob transactions as 8141 frame transactions.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "eth/76 内存池聚合传输 EIP",
+      "note": "和配套 eth/75 PR 于 2026-11-30 22:19 关闭，未合并。",
+      "url": "https://github.com/ethereum/EIPs/pull/12713",
+      "date": "2026-11-30",
+      "title_en": "eth/76 mempool aggregation transport EIP",
+      "note_en": "The eth/76 mempool aggregation transport EIP and its companion eth/75 PR were closed without merging on 2026-11-30 at 22:19.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ethresear.ch：存储槽分组的数据库实验",
+      "note": "（weiihann，2026-11-30 22:55）：约 88% 的 16 槽分组只有一个槽，按 EIP-8297 二叉树 256 槽 stem 算，91% 的 stem 只有一个槽，分组省空间但不提速。",
+      "url": "https://ethresear.ch/t/exploring-grouping-storage-slots-in-the-database-layer/26315",
+      "date": "2026-11-30",
+      "title_en": "ethresear.ch: grouping storage slots in the database layer",
+      "note_en": "(weiihann, 2026-11-30 22:55): about 88% of 16-slot groups hold a single slot, and under EIP-8297's 256-slot binary tree stems 91% would hold one slot. Grouping saves space but doesn't speed things up.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-8304 无信任日志与交易索引",
+      "note": "（pauldelucia，2026-11-30 22:52）：HistoryIndex 合约已部署到主网，SP1 合并证明已在链上验证，可用 eth_getProof 查询。",
+      "url": "https://ethereum-magicians.org/t/eip-8304-trustless-log-and-transaction-index/28824/20",
+      "date": "2026-11-30",
+      "title_en": "EIP-8304 trustless log and transaction index",
+      "note_en": "(pauldelucia, 2026-11-30 22:52): the HistoryIndex contract is live on mainnet with its SP1 merge proof verified on chain, and can be queried with eth_getProof.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ethereum.org 的 Get ETH 页面新增点对点选项",
+      "note": "（2026-11-30 16:43），并说明隐私限制。",
+      "url": "https://x.com/ethdotorg/status/2127337792560837039",
+      "date": "2026-11-30",
+      "title_en": "ethereum.org's Get ETH page now lists peer-to-peer options",
+      "note_en": "(2026-11-30 16:43) and explains their privacy limits.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Ameen Soleimani 祝贺 Privacy Pools v2 TVL 达到 100 万美元",
+      "note": "隐私应用：Ameen Soleimani 祝贺 Privacy Pools v2 TVL 达到 100 万美元（2026-11-30 22:59）。",
+      "url": "https://x.com/ameensol/status/2127432411386659198",
+      "date": "2026-11-30",
+      "title_en": "Ameen Soleimani congratulated Privacy Pools v2 on reaching $1M TVL",
+      "note_en": "Privacy apps: Ameen Soleimani congratulated Privacy Pools v2 on reaching $1M TVL (2026-11-30 22:59).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "trent.eth 称活跃验证者降到 75.4 万，为 2023 年 8 月以来最低，47% 已是 0x02 复利类型",
+      "note": "质押：trent.eth 称活跃验证者降到 75.4 万，为 2023 年 8 月以来最低，47% 已是 0x02 复利类型（2026-11-30 23:08）；上周 blob 日均用量创新高，平均每块 8 个（2026-12-01 03:50）。",
+      "url": "https://x.com/trent_vanepps/status/2127434689564561827",
+      "date": "2026-11-30",
+      "title_en": "trent.eth says active validators fell to 754k, the lowest since August 2023, with 47% on 0x02 compounding",
+      "note_en": "Staking: trent.eth says active validators fell to 754k, the lowest since August 2023, with 47% on 0x02 compounding (2026-11-30 23:08), and blob usage hit a daily record last week at 8 blobs per block on average (2026-12-01 03:50).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "上周 blob 日均用量创新高，平均每块 8 个",
+      "note": "质押：trent.eth 称活跃验证者降到 75.4 万，为 2023 年 8 月以来最低，47% 已是 0x02 复利类型（2026-11-30 23:08）；上周 blob 日均用量创新高，平均每块 8 个（2026-12-01 03:50）。",
+      "url": "https://x.com/trent_vanepps/status/2127505611252277284",
+      "date": "2026-11-30",
+      "title_en": "blob usage hit a daily record last week at 8 blobs per block on average",
+      "note_en": "Staking: trent.eth says active validators fell to 754k, the lowest since August 2023, with 47% on 0x02 compounding (2026-11-30 23:08), and blob usage hit a daily record last week at 8 blobs per block on average (2026-12-01 03:50).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ansgar.eth（adietrichs）推荐 Derek Chiang（decentrek） 的 leanVM 规划综述",
+      "note": "leanVM：ansgar.eth（adietrichs）推荐 Derek Chiang（decentrek） 的 leanVM 规划综述（2026-12-01 01:21）；fede_intern 称把 LeanVM 性能提升约 10% 到 20%、内存少 25%（04:43）。",
+      "url": "https://x.com/adietrichs/status/2127468179601387583",
+      "date": "2026-12-01",
+      "title_en": "ansgar.eth (adietrichs) recommends Derek Chiang's (decentrek) overview of leanVM plans",
+      "note_en": "LeanVM: ansgar.eth (adietrichs) recommends Derek Chiang's (decentrek) overview of leanVM plans (2026-12-01 01:21); fede_intern reports roughly 10% to 20% faster LeanVM and 25% less RAM (04:43).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "fede_intern 称把 LeanVM 性能提升约 10% 到 20%、内存少 25%",
+      "note": "leanVM：ansgar.eth（adietrichs）推荐 Derek Chiang（decentrek） 的 leanVM 规划综述（2026-12-01 01:21）；fede_intern 称把 LeanVM 性能提升约 10% 到 20%、内存少 25%（04:43）。",
+      "url": "https://x.com/fede_intern/status/2127518845195927708",
+      "date": "2026-12-01",
+      "title_en": "fede_intern reports roughly 10% to 20% faster LeanVM and 25% less RAM",
+      "note_en": "LeanVM: ansgar.eth (adietrichs) recommends Derek Chiang's (decentrek) overview of leanVM plans (2026-12-01 01:21); fede_intern reports roughly 10% to 20% faster LeanVM and 25% less RAM (04:43).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8048 定义未设置键并在每次变更时发出 MetadataSet",
+      "note": "ERC：ERC-8048 定义未设置键并在每次变更时发出 MetadataSet（2026-12-01 07:49 合并）；ERC-8049 要求 ERC-165 并重命名接口（07:04 合并）；ERC-8330 申请进入 Final（07:06，开放中）。",
+      "url": "https://github.com/ethereum/ERCs/pull/2253",
+      "date": "2026-12-01",
+      "title_en": "ERC-8048 defines unset keys and emits MetadataSet on every change",
+      "note_en": "ERCs: ERC-8048 defines unset keys and emits MetadataSet on every change (merged 2026-12-01 07:49); ERC-8049 requires ERC-165 and renames its interface (merged 07:04); ERC-8330 requested a move to Final (07:06, open).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8049 要求 ERC-165 并重命名接口",
+      "note": "ERC：ERC-8048 定义未设置键并在每次变更时发出 MetadataSet（2026-12-01 07:49 合并）；ERC-8049 要求 ERC-165 并重命名接口（07:04 合并）；ERC-8330 申请进入 Final（07:06，开放中）。",
+      "url": "https://github.com/ethereum/ERCs/pull/2251",
+      "date": "2026-12-01",
+      "title_en": "ERC-8049 requires ERC-165 and renames its interface",
+      "note_en": "ERCs: ERC-8048 defines unset keys and emits MetadataSet on every change (merged 2026-12-01 07:49); ERC-8049 requires ERC-165 and renames its interface (merged 07:04); ERC-8330 requested a move to Final (07:06, open).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8330 申请进入 Final",
+      "note": "ERC：ERC-8048 定义未设置键并在每次变更时发出 MetadataSet（2026-12-01 07:49 合并）；ERC-8049 要求 ERC-165 并重命名接口（07:04 合并）；ERC-8330 申请进入 Final（07:06，开放中）。",
+      "url": "https://github.com/ethereum/ERCs/pull/2252",
+      "date": "2026-12-01",
+      "title_en": "ERC-8330 requested a move to Final",
+      "note_en": "ERCs: ERC-8048 defines unset keys and emits MetadataSet on every change (merged 2026-12-01 07:49); ERC-8049 requires ERC-165 and renames its interface (merged 07:04); ERC-8330 requested a move to Final (07:06, open).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Barnabé Monnot 年底计划",
+      "note": "（2026-11-30 16:07）：共识研究者未来一个月评估是直接转向带 PQ 验证者密钥的 decoupled consensus，还是给 Gasper 改装 PQ 密钥；Glamsterdam 推出仍需关注应用的 gas 经济；团队正推进 PQ 用户账户，ox_shaman、decentrek、_julianma、adietrichs 参与。",
+      "url": "https://x.com/barnabemonnot/status/2127328640836800807",
+      "date": "2026-11-30",
+      "title_en": "Barnabé Monnot's year-end plan",
+      "note_en": "(2026-11-30 16:07): over the next month consensus researchers will decide between moving straight to decoupled consensus with PQ validator keys or retrofitting PQ keys onto Gasper. Glamsterdam still needs attention on app gas economics, and his team is pushing PQ user accounts with ox_shaman, decentrek, _julianma and adietrichs.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Eli Ben-Sasson",
+      "note": "（20:10）：不要等 AI 攻破密码学再迁移；他重提一个半月前的观点（22:38），建议格密码再观察 3 到 5 年。",
+      "url": "https://x.com/EliBenSasson/status/2127389909530890630",
+      "date": "2026-12-01",
+      "title_en": "Eli Ben-Sasson",
+      "note_en": "(20:10): don't wait for AI to break your cryptography before migrating. He also reposted his view from six weeks ago (22:38) that lattices deserve another 3 to 5 years of scrutiny.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "他重提一个半月前的观点",
+      "note": "Eli Ben-Sasson（20:10）：不要等 AI 攻破密码学再迁移；他重提一个半月前的观点（22:38），建议格密码再观察 3 到 5 年。",
+      "url": "https://x.com/EliBenSasson/status/2127427156011528563",
+      "date": "2026-12-01",
+      "title_en": "He also reposted his view from six weeks ago",
+      "note_en": "Eli Ben-Sasson (20:10): don't wait for AI to break your cryptography before migrating. He also reposted his view from six weeks ago (22:38) that lattices deserve another 3 to 5 years of scrutiny.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Dankrad Feist 调侃",
+      "note": "（22:29）：要不要统计谁宣称过 RSA、离散对数被破解后被打脸；c-node（23:36）认为若对格的量子攻击成立，PQ 公钥密码会很被动；dapplion（2026-12-01 00:12）：“bet on hashes”。",
+      "url": "https://x.com/dankrad/status/2127424745335628113",
+      "date": "2026-12-01",
+      "title_en": "Dankrad Feist joked",
+      "note_en": "(22:29) about tallying who ended up with egg on their face for claiming RSA or discrete log was broken; c-node (23:36) says if the quantum lattice attack holds up, PQ public key crypto is in trouble; dapplion (2026-12-01 00:12): \"bet on hashes\".",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "c-node",
+      "note": "Dankrad Feist 调侃（22:29）：要不要统计谁宣称过 RSA、离散对数被破解后被打脸；c-node（23:36）认为若对格的量子攻击成立，PQ 公钥密码会很被动；dapplion（2026-12-01 00:12）：“bet on hashes”。",
+      "url": "https://x.com/colludingnode/status/2127441716823121955",
+      "date": "2026-12-01",
+      "title_en": "c-node",
+      "note_en": "Dankrad Feist joked (22:29) about tallying who ended up with egg on their face for claiming RSA or discrete log was broken; c-node (23:36) says if the quantum lattice attack holds up, PQ public key crypto is in trouble; dapplion (2026-12-01 00:12): \"bet on hashes\".",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "dapplion",
+      "note": "Dankrad Feist 调侃（22:29）：要不要统计谁宣称过 RSA、离散对数被破解后被打脸；c-node（23:36）认为若对格的量子攻击成立，PQ 公钥密码会很被动；dapplion（2026-12-01 00:12）：“bet on hashes”。",
+      "url": "https://x.com/dapplion/status/2127450598610182494",
+      "date": "2026-12-01",
+      "title_en": "dapplion",
+      "note_en": "Dankrad Feist joked (22:29) about tallying who ended up with egg on their face for claiming RSA or discrete log was broken; c-node (23:36) says if the quantum lattice attack holds up, PQ public key crypto is in trouble; dapplion (2026-12-01 00:12): \"bet on hashes\".",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Tay（tayvano_）谈地址投毒",
+      "note": "（2026-12-01 02:14）：认为钱包把垃圾转账显示在可信界面里是产品缺陷。",
+      "url": "https://x.com/tayvano_/status/2127481465156096332",
+      "date": "2026-12-01",
+      "title_en": "Tay (tayvano_) on address poisoning",
+      "note_en": "(2026-12-01 02:14): wallets that show spam transfers inside trusted UI have a product defect.",
+      "topic_en": "Community"
+    }
+  ],
+  "image": {
+    "source_url": "https://ethereum-magicians.org/t/all-core-devs-testing-acdt-105-november-30-2026/30500",
+    "credit": "Ethereum Magicians",
+    "local_path": "assets/2026-12-01.jpg",
+    "credit_en": "Ethereum Magicians"
+  },
+  "keywords_en": [
+    "Anthropic lattice attack",
+    "PROOF frame",
+    "EIP-8298 SETCODEFROM",
+    "Hegotá DevNet 3",
+    "hash-based signatures"
+  ],
+  "summary_en": "Anthropic published quasi-polynomial quantum algorithms against module LWE. Justin Drake says the result undermines confidence in ML-KEM and ML-DSA and urges the industry to move to hash-based signatures, and Vitalik reposted him. ACDT #105 picked the PROOF frame design for frame transactions in Hegotá DevNet 3, and lightclient has written the PROOF mode and leanSPHINCS into EIP-8141. EIP-8298's SETCODEFROM now takes effect later and can only be called from an account's own code."
+}
