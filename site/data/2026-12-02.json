@@ -1,0 +1,557 @@
+{
+  "date": "2026-12-02",
+  "keywords": [
+    "EIP-8288 签名聚合",
+    "FOCIL 自付 Frame",
+    "Glamsterdam Hoodi",
+    "FHE 与格密码",
+    "ERC-8441 KEM"
+  ],
+  "summary": "Glamsterdam 确定 12 月 15 日在 Hoodi 激活，同时把 Hoodi gas 上限提到 200M，主网日期未定。EIP-8288 和 EIP-8437 改写为基于 PROOF Frame 的 leanSPHINCS 聚合与 eth/75 传输，FOCIL 首个 DevNet 范围收窄到自付 Frame。Vitalik 发文讨论格密码新攻击后 FHE 的出路，并建议隐私应用在链上加密时采用保守算法和参数。",
+  "items": [
+    {
+      "topic": "内存池签名聚合：EIP-8288 和 EIP-8437 跟进 PROOF Frame",
+      "title": "EIP-8288 PR #12787",
+      "note": "（Marchhill，2026-12-02 00:26 创建，06:24 更新，开放中）：把 EIP-8288 改到 EIP-8141 的 PROOF Frame 模型上（即昨天 lightclient 的 PR #12714，2026-12-01 21:49 仍在更新、未合并），取代此前的 dependency frame 和 mode 0 包装传输。可聚合的是目标为 `LEANSPHINCS_VERIFIER`、两个 proof 标志位都为空、带 64 字节 claim 和 7740 字节 proof 的 Frame。区块和内存池聚合可以把这些 proof 剥离成 `[claim, proof_length]`，执行负载只带一个 `dependency_proof`，由区块头里的 `dependency_proof_hash` 和 `block_deps_hash` 承诺。依赖证明是一个裸的 leanVM 聚合，没有专门电路或验证密钥。PR 还提议从首个 PROOF Frame 分叉起使用稳定的共识交易哈希，完整形式和剥离形式共用，用于 RPC、回执和网络查询，这需要和 #12714 对齐。",
+      "url": "https://github.com/ethereum/EIPs/pull/12787",
+      "date": "2026-12-02",
+      "title_en": "EIP-8288 PR #12787",
+      "note_en": "(Marchhill, opened 2026-12-02 00:26, updated 06:24, open) moves EIP-8288 onto EIP-8141's PROOF frame model (lightclient's PR #12714 from yesterday, still being updated at 2026-12-01 21:49 and not merged), replacing dependency frames and mode 0 wrapper transport. Frames that can be aggregated are those targeting `LEANSPHINCS_VERIFIER` with both proof flags clear, a 64-byte claim and a 7740-byte proof. Blocks and mempool aggregates may strip those proofs down to `[claim, proof_length]`, and the execution payload carries one `dependency_proof`, committed in the header by `dependency_proof_hash` and `block_deps_hash`. The dependency proof is a bare leanVM aggregate with no EIP-specific circuit or verification key. The PR also proposes a stable consensus transaction hash from the first proof-frame fork, shared by the complete and stripped forms and used for RPC, receipts and network lookups; that needs alignment with #12714.",
+      "topic_en": "Mempool signature aggregation: EIP-8288 and EIP-8437 move to PROOF frames"
+    },
+    {
+      "topic": "内存池签名聚合：EIP-8288 和 EIP-8437 跟进 PROOF Frame",
+      "title": "PR #12714",
+      "note": "EIP-8288 PR #12787（Marchhill，2026-12-02 00:26 创建，06:24 更新，开放中）：把 EIP-8288 改到 EIP-8141 的 PROOF Frame 模型上（即昨天 lightclient 的 PR #12714，2026-12-01 21:49 仍在更新、未合并），取代此前的 dependency frame 和 mode 0 包装传输。可聚合的是目标为 `LEANSPHINCS_VERIFIER`、两个 proof 标志位都为空、带 64 字节 claim 和 7740 字节 proof 的 Frame。区块和内存池聚合可以把这些 proof 剥离成 `[claim, proof_length]`，执行负载只带一个 `dependency_proof`，由区块头里的 `dependency_proof_hash` 和 `block_deps_hash` 承诺。依赖证明是一个裸的 leanVM 聚合，没有专门电路或验证密钥。PR 还提议从首个 PROOF Frame 分叉起使用稳定的共识交易哈希，完整形式和剥离形式共用，用于 RPC、回执和网络查询，这需要和 #12714 对齐。",
+      "url": "https://github.com/ethereum/EIPs/pull/12714",
+      "date": "2026-12-02",
+      "title_en": "PR #12714",
+      "note_en": "EIP-8288 PR #12787 (Marchhill, opened 2026-12-02 00:26, updated 06:24, open) moves EIP-8288 onto EIP-8141's PROOF frame model (lightclient's PR #12714 from yesterday, still being updated at 2026-12-01 21:49 and not merged), replacing dependency frames and mode 0 wrapper transport. Frames that can be aggregated are those targeting `LEANSPHINCS_VERIFIER` with both proof flags clear, a 64-byte claim and a 7740-byte proof. Blocks and mempool aggregates may strip those proofs down to `[claim, proof_length]`, and the execution payload carries one `dependency_proof`, committed in the header by `dependency_proof_hash` and `block_deps_hash`. The dependency proof is a bare leanVM aggregate with no EIP-specific circuit or verification key. The PR also proposes a stable consensus transaction hash from the first proof-frame fork, shared by the complete and stripped forms and used for RPC, receipts and network lookups; that needs alignment with #12714.",
+      "topic_en": "Mempool signature aggregation: EIP-8288 and EIP-8437 move to PROOF frames"
+    },
+    {
+      "topic": "内存池签名聚合：EIP-8288 和 EIP-8437 跟进 PROOF Frame",
+      "title": "PR #12632",
+      "note": "被取代的旧草案 PR #12632（dependency frame 放置规则）和 PR #12590（拆分内存池包装）于 2026-12-02 00:22 和 00:26 关闭，未合并。",
+      "url": "https://github.com/ethereum/EIPs/pull/12632",
+      "date": "2026-12-02",
+      "title_en": "PR #12632",
+      "note_en": "The superseded drafts PR #12632 (dependency frame placement) and PR #12590 (split mempool wrappers) were closed unmerged at 2026-12-02 00:22 and 00:26.",
+      "topic_en": "Mempool signature aggregation: EIP-8288 and EIP-8437 move to PROOF frames"
+    },
+    {
+      "topic": "内存池签名聚合：EIP-8288 和 EIP-8437 跟进 PROOF Frame",
+      "title": "PR #12590",
+      "note": "被取代的旧草案 PR #12632（dependency frame 放置规则）和 PR #12590（拆分内存池包装）于 2026-12-02 00:22 和 00:26 关闭，未合并。",
+      "url": "https://github.com/ethereum/EIPs/pull/12590",
+      "date": "2026-12-02",
+      "title_en": "PR #12590",
+      "note_en": "The superseded drafts PR #12632 (dependency frame placement) and PR #12590 (split mempool wrappers) were closed unmerged at 2026-12-02 00:22 and 00:26.",
+      "topic_en": "Mempool signature aggregation: EIP-8288 and EIP-8437 move to PROOF frames"
+    },
+    {
+      "topic": "内存池签名聚合：EIP-8288 和 EIP-8437 跟进 PROOF Frame",
+      "title": "EIP-8437 PR #12784",
+      "note": "（Marchhill，2026-12-01 20:12 创建，12-02 07:51 更新）：把 EIP-8437 改为基于 eth/74 的“仅聚合”内存池传输。完整交易走普通 gossip，builder 聚合不需要包装消息；包装消息只携带可复用的 leanVM 聚合、覆盖提示、标识符清单和紧凑检索。完整形式和聚合形式共用一个交易池条目；可归因的重复证明失败可能被惩罚，分叉分歧和本地预算拒绝不会。协议号、消息号和电路参数仍是临时值。",
+      "url": "https://github.com/ethereum/EIPs/pull/12784",
+      "date": "2026-12-01",
+      "title_en": "EIP-8437 PR #12784",
+      "note_en": "(Marchhill, opened 2026-12-01 20:12, updated 12-02 07:51) makes EIP-8437 an aggregate-only mempool transport over eth/74. Complete transactions use ordinary gossip, and builder aggregation needs no wrapper messages; wrappers only carry reusable leanVM aggregates, coverage hints, identifier-list manifests and compact retrieval. Complete and aggregate forms share one pool entry. Repeated, attributable proof failures may be penalized, while fork disagreements and local budget refusals are not. Protocol numbers, message numbers and circuit parameters are still provisional.",
+      "topic_en": "Mempool signature aggregation: EIP-8288 and EIP-8437 move to PROOF frames"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "FOCIL Breakout #48 会议摘要",
+      "note": "（2026-12-01 22:04）与 EIPsInsight 笔记（22:29）：为降低复杂度、避开共享 paymaster 带来的失效攻击，FOCIL 与 Frame 的首个 DevNet 只支持自付 Frame；EIP-8369 将关闭，其 Profile 2 内容并入 EIP-7805；一周内起草 EIP-7805 的自付 Frame 章节；FOCIL 与 PQ-Gasper 或 PQ-DC 的选择相互独立；Teku、Nethermind、Lodestar、Besu 分享了实现进展。EIPsInsight 推文（22:20）同步了这些结论。",
+      "url": "https://ethereum-magicians.org/t/focil-breakout-48-december-1-2026/30555/2",
+      "date": "2026-12-01",
+      "title_en": "FOCIL Breakout #48 summary",
+      "note_en": "The FOCIL Breakout #48 summary (2026-12-01 22:04) and EIPsInsight notes (22:29): to keep complexity down and avoid the invalidation attacks that come with shared paymasters, the first FOCIL plus frames devnet will support self-paid frames only. EIP-8369 will be closed and its Profile 2 content folded into EIP-7805, with a self-paid frames section for EIP-7805 to be drafted within a week. FOCIL stays independent of the PQ-Gasper versus PQ-DC choice, and Teku, Nethermind, Lodestar and Besu shared implementation progress. An EIPsInsight post (22:20) carried the same conclusions.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "EIPsInsight 笔记",
+      "note": "FOCIL Breakout #48 会议摘要（2026-12-01 22:04）与 EIPsInsight 笔记（22:29）：为降低复杂度、避开共享 paymaster 带来的失效攻击，FOCIL 与 Frame 的首个 DevNet 只支持自付 Frame；EIP-8369 将关闭，其 Profile 2 内容并入 EIP-7805；一周内起草 EIP-7805 的自付 Frame 章节；FOCIL 与 PQ-Gasper 或 PQ-DC 的选择相互独立；Teku、Nethermind、Lodestar、Besu 分享了实现进展。EIPsInsight 推文（22:20）同步了这些结论。",
+      "url": "https://ethereum-magicians.org/t/focil-breakout-48-december-1-2026/30555/4",
+      "date": "2026-12-01",
+      "title_en": "EIPsInsight notes",
+      "note_en": "The FOCIL Breakout #48 summary (2026-12-01 22:04) and EIPsInsight notes (22:29): to keep complexity down and avoid the invalidation attacks that come with shared paymasters, the first FOCIL plus frames devnet will support self-paid frames only. EIP-8369 will be closed and its Profile 2 content folded into EIP-7805, with a self-paid frames section for EIP-7805 to be drafted within a week. FOCIL stays independent of the PQ-Gasper versus PQ-DC choice, and Teku, Nethermind, Lodestar and Besu shared implementation progress. An EIPsInsight post (22:20) carried the same conclusions.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "EIPsInsight 推文",
+      "note": "FOCIL Breakout #48 会议摘要（2026-12-01 22:04）与 EIPsInsight 笔记（22:29）：为降低复杂度、避开共享 paymaster 带来的失效攻击，FOCIL 与 Frame 的首个 DevNet 只支持自付 Frame；EIP-8369 将关闭，其 Profile 2 内容并入 EIP-7805；一周内起草 EIP-7805 的自付 Frame 章节；FOCIL 与 PQ-Gasper 或 PQ-DC 的选择相互独立；Teku、Nethermind、Lodestar、Besu 分享了实现进展。EIPsInsight 推文（22:20）同步了这些结论。",
+      "url": "https://x.com/EIPsInsight/status/2127784967606509946",
+      "date": "2026-12-01",
+      "title_en": "EIPsInsight post",
+      "note_en": "The FOCIL Breakout #48 summary (2026-12-01 22:04) and EIPsInsight notes (22:29): to keep complexity down and avoid the invalidation attacks that come with shared paymasters, the first FOCIL plus frames devnet will support self-paid frames only. EIP-8369 will be closed and its Profile 2 content folded into EIP-7805, with a self-paid frames section for EIP-7805 to be drafted within a week. FOCIL stays independent of the PQ-Gasper versus PQ-DC choice, and Teku, Nethermind, Lodestar and Besu shared implementation progress. An EIPsInsight post (22:20) carried the same conclusions.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "EIP-8369 PR #12396",
+      "note": "对应 PR：EIP-8369 PR #12396 于 2026-12-01 20:55 关闭；EIP-7805 PR #12394（Marchhill，12-02 00:00 更新）定义 Profile 2 遗漏声明和每个 IL 独立的 VERIFY 预算，签名验证失败计入签名预算，静态元数据失败不计；EIP-7805 PR #12723（soispoke，12-02 02:57 更新）允许 builder 跳过按 gas 放得下但按字节放不下的 IL 交易，阈值为 8 MiB 减 4 KiB，只累加长度、不执行交易。",
+      "url": "https://github.com/ethereum/EIPs/pull/12396",
+      "date": "2026-12-01",
+      "title_en": "EIP-8369 PR #12396",
+      "note_en": "Matching PRs: EIP-8369 PR #12396 was closed at 2026-12-01 20:55. EIP-7805 PR #12394 (Marchhill, updated 12-02 00:00) defines Profile 2 omission claims and a separate VERIFY budget per inclusion list; signature validation failures count against the signature budget, static metadata failures don't. EIP-7805 PR #12723 (soispoke, updated 12-02 02:57) lets a builder skip an IL transaction that fits by gas but not by size, using a threshold of 8 MiB minus 4 KiB, computed by adding up lengths without executing anything.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "EIP-7805 PR #12394",
+      "note": "对应 PR：EIP-8369 PR #12396 于 2026-12-01 20:55 关闭；EIP-7805 PR #12394（Marchhill，12-02 00:00 更新）定义 Profile 2 遗漏声明和每个 IL 独立的 VERIFY 预算，签名验证失败计入签名预算，静态元数据失败不计；EIP-7805 PR #12723（soispoke，12-02 02:57 更新）允许 builder 跳过按 gas 放得下但按字节放不下的 IL 交易，阈值为 8 MiB 减 4 KiB，只累加长度、不执行交易。",
+      "url": "https://github.com/ethereum/EIPs/pull/12394",
+      "date": "2026-12-01",
+      "title_en": "EIP-7805 PR #12394",
+      "note_en": "Matching PRs: EIP-8369 PR #12396 was closed at 2026-12-01 20:55. EIP-7805 PR #12394 (Marchhill, updated 12-02 00:00) defines Profile 2 omission claims and a separate VERIFY budget per inclusion list; signature validation failures count against the signature budget, static metadata failures don't. EIP-7805 PR #12723 (soispoke, updated 12-02 02:57) lets a builder skip an IL transaction that fits by gas but not by size, using a threshold of 8 MiB minus 4 KiB, computed by adding up lengths without executing anything.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "EIP-7805 PR #12723",
+      "note": "对应 PR：EIP-8369 PR #12396 于 2026-12-01 20:55 关闭；EIP-7805 PR #12394（Marchhill，12-02 00:00 更新）定义 Profile 2 遗漏声明和每个 IL 独立的 VERIFY 预算，签名验证失败计入签名预算，静态元数据失败不计；EIP-7805 PR #12723（soispoke，12-02 02:57 更新）允许 builder 跳过按 gas 放得下但按字节放不下的 IL 交易，阈值为 8 MiB 减 4 KiB，只累加长度、不执行交易。",
+      "url": "https://github.com/ethereum/EIPs/pull/12723",
+      "date": "2026-12-01",
+      "title_en": "EIP-7805 PR #12723",
+      "note_en": "Matching PRs: EIP-8369 PR #12396 was closed at 2026-12-01 20:55. EIP-7805 PR #12394 (Marchhill, updated 12-02 00:00) defines Profile 2 omission claims and a separate VERIFY budget per inclusion list; signature validation failures count against the signature budget, static metadata failures don't. EIP-7805 PR #12723 (soispoke, updated 12-02 02:57) lets a builder skip an IL transaction that fits by gas but not by size, using a threshold of 8 MiB minus 4 KiB, computed by adding up lengths without executing anything.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "chugarchugarr 发布测试结果",
+      "note": "会后 chugarchugarr 发布测试结果（12-02 01:13）：针对自付 Frame 的遗漏验证规则做了 17 组本地测试、576 个状态历史和 108 个序列化信封用例，7 个故意出错的计费模型全部被检出，并询问 DevNet 应对齐哪个 execution-specs 版本和验证时间预算。",
+      "url": "https://ethereum-magicians.org/t/focil-breakout-48-december-1-2026/30555/5",
+      "date": "2026-12-02",
+      "title_en": "chugarchugarr posted test results",
+      "note_en": "After the call, chugarchugarr posted test results (12-02 01:13) for the self-paid frame omission rules: 17 local test groups, 576 state histories and 108 serialized envelope cases, with all seven deliberately wrong accounting models caught. They asked which execution-specs revision and validation time budget the devnet should target.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "EIP-8151 线程",
+      "note": "账户验证的内存池规则：EIP-8151 线程中 mannangoyal（2026-12-01 18:20）提到已在 Optimism 仓库提交 issue #24500：一旦 EIP-8151 和 EIP-8298 上到 L1，签名者采用代码后 ecrecover 结果会变，可被用来在故障证明里为伪造的状态根辩护，今天的 L1 上不可利用，修复在 OP 团队一侧。dror（20:47）指出 ecrecover 恢复的是签名者而不是账户，这会打破 EIP-8141 和 ERC-4337 的内存池验证规则；mannangoyal 回应（12-02 00:13）建议把签名者当作带单地址上限的受记录依赖，类似非规范 paymaster，否则 SimpleAccount、带 EOA owner 的 Safe、Kernel ECDSA validator 这类账户都进不了公共内存池；ERC-7562 需修改 OP-062 等规则，他表示可以起草。",
+      "url": "https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690/36",
+      "date": "2026-12-01",
+      "title_en": "EIP-8151 thread",
+      "note_en": "Mempool rules for account validation: in the EIP-8151 thread, mannangoyal (2026-12-01 18:20) said they had filed issue #24500 on the Optimism repo. Once EIP-8151 and EIP-8298 are on L1, the ecrecover result changes after a signer adopts code, which could be used in fault proofs to defend a forged state root. It can't be exploited on today's L1, and the fix sits with the OP team. dror (20:47) pointed out that ecrecover returns the signer, not the account, which breaks the mempool validation rules of EIP-8141 and ERC-4337. mannangoyal replied (12-02 00:13) that the signer could be treated as a recorded dependency with a per-address cap, like a non-canonical paymaster; otherwise accounts such as SimpleAccount, Safe with EOA owners and Kernel's ECDSA validator stay out of the public mempool. ERC-7562 would need changes to rules like OP-062, and they offered to draft them.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "dror",
+      "note": "账户验证的内存池规则：EIP-8151 线程中 mannangoyal（2026-12-01 18:20）提到已在 Optimism 仓库提交 issue #24500：一旦 EIP-8151 和 EIP-8298 上到 L1，签名者采用代码后 ecrecover 结果会变，可被用来在故障证明里为伪造的状态根辩护，今天的 L1 上不可利用，修复在 OP 团队一侧。dror（20:47）指出 ecrecover 恢复的是签名者而不是账户，这会打破 EIP-8141 和 ERC-4337 的内存池验证规则；mannangoyal 回应（12-02 00:13）建议把签名者当作带单地址上限的受记录依赖，类似非规范 paymaster，否则 SimpleAccount、带 EOA owner 的 Safe、Kernel ECDSA validator 这类账户都进不了公共内存池；ERC-7562 需修改 OP-062 等规则，他表示可以起草。",
+      "url": "https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690/37",
+      "date": "2026-12-01",
+      "title_en": "dror",
+      "note_en": "Mempool rules for account validation: in the EIP-8151 thread, mannangoyal (2026-12-01 18:20) said they had filed issue #24500 on the Optimism repo. Once EIP-8151 and EIP-8298 are on L1, the ecrecover result changes after a signer adopts code, which could be used in fault proofs to defend a forged state root. It can't be exploited on today's L1, and the fix sits with the OP team. dror (20:47) pointed out that ecrecover returns the signer, not the account, which breaks the mempool validation rules of EIP-8141 and ERC-4337. mannangoyal replied (12-02 00:13) that the signer could be treated as a recorded dependency with a per-address cap, like a non-canonical paymaster; otherwise accounts such as SimpleAccount, Safe with EOA owners and Kernel's ECDSA validator stay out of the public mempool. ERC-7562 would need changes to rules like OP-062, and they offered to draft them.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "mannangoyal 回应",
+      "note": "账户验证的内存池规则：EIP-8151 线程中 mannangoyal（2026-12-01 18:20）提到已在 Optimism 仓库提交 issue #24500：一旦 EIP-8151 和 EIP-8298 上到 L1，签名者采用代码后 ecrecover 结果会变，可被用来在故障证明里为伪造的状态根辩护，今天的 L1 上不可利用，修复在 OP 团队一侧。dror（20:47）指出 ecrecover 恢复的是签名者而不是账户，这会打破 EIP-8141 和 ERC-4337 的内存池验证规则；mannangoyal 回应（12-02 00:13）建议把签名者当作带单地址上限的受记录依赖，类似非规范 paymaster，否则 SimpleAccount、带 EOA owner 的 Safe、Kernel ECDSA validator 这类账户都进不了公共内存池；ERC-7562 需修改 OP-062 等规则，他表示可以起草。",
+      "url": "https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690/38",
+      "date": "2026-12-01",
+      "title_en": "mannangoyal replied",
+      "note_en": "Mempool rules for account validation: in the EIP-8151 thread, mannangoyal (2026-12-01 18:20) said they had filed issue #24500 on the Optimism repo. Once EIP-8151 and EIP-8298 are on L1, the ecrecover result changes after a signer adopts code, which could be used in fault proofs to defend a forged state root. It can't be exploited on today's L1, and the fix sits with the OP team. dror (20:47) pointed out that ecrecover returns the signer, not the account, which breaks the mempool validation rules of EIP-8141 and ERC-4337. mannangoyal replied (12-02 00:13) that the signer could be treated as a recorded dependency with a per-address cap, like a non-canonical paymaster; otherwise accounts such as SimpleAccount, Safe with EOA owners and Kernel's ECDSA validator stay out of the public mempool. ERC-7562 would need changes to rules like OP-062, and they offered to draft them.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "GitBodda 在 EIP-8141 线程",
+      "note": "Frame 细节：GitBodda 在 EIP-8141 线程（12-02 05:26）支持给每个 Frame 加原生 value 字段，理由是走 DELEGATECALL 加 precompile 会让每个钱包都要带同一个转账垫片，也无法从信封直接看出转出多少 ETH，并要求明确 atomic 标志的回滚范围。EIP-8141 PR #12041（Marchhill，12-01 20:14 更新）给出 355 字节的规范 paymaster 汇编参考字节码和代码哈希，删除旧的 Solidity 参考实现。",
+      "url": "https://ethereum-magicians.org/t/eip-8141-frame-transaction/27617/189",
+      "date": "2026-12-02",
+      "title_en": "GitBodda in the EIP-8141 thread",
+      "note_en": "Frame details: GitBodda in the EIP-8141 thread (12-02 05:26) backed a native value field per frame. Routing ETH through DELEGATECALL plus a precompile means every wallet ships the same transfer shim, and you can't tell from the envelope how much ETH leaves the account. They also want the rollback scope of the atomic flag spelled out. EIP-8141 PR #12041 (Marchhill, updated 12-01 20:14) provides 355 bytes of assembled reference bytecode and a code hash for the canonical paymaster, and removes the old Solidity reference.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "FOCIL 与 Frame 交易：先做自付 Frame，账户验证的内存池边界继续收紧",
+      "title": "EIP-8141 PR #12041",
+      "note": "Frame 细节：GitBodda 在 EIP-8141 线程（12-02 05:26）支持给每个 Frame 加原生 value 字段，理由是走 DELEGATECALL 加 precompile 会让每个钱包都要带同一个转账垫片，也无法从信封直接看出转出多少 ETH，并要求明确 atomic 标志的回滚范围。EIP-8141 PR #12041（Marchhill，12-01 20:14 更新）给出 355 字节的规范 paymaster 汇编参考字节码和代码哈希，删除旧的 Solidity 参考实现。",
+      "url": "https://github.com/ethereum/EIPs/pull/12041",
+      "date": "2026-12-02",
+      "title_en": "EIP-8141 PR #12041",
+      "note_en": "Frame details: GitBodda in the EIP-8141 thread (12-02 05:26) backed a native value field per frame. Routing ETH through DELEGATECALL plus a precompile means every wallet ships the same transfer shim, and you can't tell from the envelope how much ETH leaves the account. They also want the rollback scope of the atomic flag spelled out. EIP-8141 PR #12041 (Marchhill, updated 12-01 20:14) provides 355 bytes of assembled reference bytecode and a code hash for the canonical paymaster, and removes the old Solidity reference.",
+      "topic_en": "FOCIL and frame transactions: self-paid frames first, tighter mempool limits on account validation"
+    },
+    {
+      "topic": "隐私与后量子：格密码新攻击后，隐私应用该怎么选加密方案",
+      "title": "Vitalik 的 ethresear.ch 文章",
+      "note": "（2026-12-01 09:09，X 帖 09:12）：新攻击打到 ring LWE 和 module LWE，plain LWE 未受影响；FHE 中高效的 BFV、CKKS 等受影响，只依赖 plain LWE 的低效 GSW 不受影响。他认为需要对可编程密码学友好的替代原语至少作为备份，AI 可以加速密码分析流程，因此现在研究新的密码学假设比以前更可行，并点名看好“batched hiding”方向的混淆。",
+      "url": "https://ethresear.ch/t/some-non-consensus-optimistic-predictions-on-the-future-of-fhe-and-obfuscation-given-recent-lattice-news/26316",
+      "date": "2026-12-01",
+      "title_en": "Vitalik's ethresear.ch post",
+      "note_en": "(2026-12-01 09:09, X post at 09:12): the new attacks hit ring LWE and module LWE, while plain LWE is untouched. On the FHE side, the efficient schemes such as BFV and CKKS are hit, but GSW, which is slow and relies only on plain LWE, is not. He argues we need alternative primitives that suit programmable cryptography, at least as a backup, and that AI can speed up cryptanalysis, so working on new assumptions is more viable than before. He is optimistic about obfuscation built on \"batched hiding\".",
+      "topic_en": "Privacy and post-quantum: picking encryption for privacy apps after the lattice news"
+    },
+    {
+      "topic": "隐私与后量子：格密码新攻击后，隐私应用该怎么选加密方案",
+      "title": "X 帖",
+      "note": "Vitalik 的 ethresear.ch 文章（2026-12-01 09:09，X 帖 09:12）：新攻击打到 ring LWE 和 module LWE，plain LWE 未受影响；FHE 中高效的 BFV、CKKS 等受影响，只依赖 plain LWE 的低效 GSW 不受影响。他认为需要对可编程密码学友好的替代原语至少作为备份，AI 可以加速密码分析流程，因此现在研究新的密码学假设比以前更可行，并点名看好“batched hiding”方向的混淆。",
+      "url": "https://x.com/VitalikButerin/status/2127586485075665160",
+      "date": "2026-12-01",
+      "title_en": "X post",
+      "note_en": "Vitalik's ethresear.ch post (2026-12-01 09:09, X post at 09:12): the new attacks hit ring LWE and module LWE, while plain LWE is untouched. On the FHE side, the efficient schemes such as BFV and CKKS are hit, but GSW, which is slow and relies only on plain LWE, is not. He argues we need alternative primitives that suit programmable cryptography, at least as a backup, and that AI can speed up cryptanalysis, so working on new assumptions is more viable than before. He is optimistic about obfuscation built on \"batched hiding\".",
+      "topic_en": "Privacy and post-quantum: picking encryption for privacy apps after the lattice news"
+    },
+    {
+      "topic": "隐私与后量子：格密码新攻击后，隐私应用该怎么选加密方案",
+      "title": "siriusthemaster",
+      "note": "在同一帖下，siriusthemaster（19:26）从 ERC-8441 混合隐身地址角度提出 plain LWE 的 FrodoKEM 可作为 ML-KEM-768 之外的第二套件。Vitalik 回复（20:25）：短期内能把加密数据流移到链下就移到链下（例如发送方带外把付款信息发给收款方）；不能的话用保守算法和保守参数，他甚至会选 512 位以上，因为链上数据所有人都能读，有些隐私用户在一二十年后被揭露也是大问题；长期看链上只需存密钥哈希，密钥可放 IPFS。",
+      "url": "https://ethresear.ch/t/some-non-consensus-optimistic-predictions-on-the-future-of-fhe-and-obfuscation-given-recent-lattice-news/26316/2",
+      "date": "2026-12-02",
+      "title_en": "siriusthemaster",
+      "note_en": "In the same thread, siriusthemaster (19:26), coming from ERC-8441 hybrid stealth addresses, suggested plain LWE FrodoKEM as a second suite next to ML-KEM-768. Vitalik replied (20:25): in the short term, move encrypted data flows offchain when you can (for example, the sender passes the payment message to the recipient out of band); when you can't, use conservative algorithms with conservative parameters, and he would even go to 512 bits or more. Onchain data is readable by everyone, and for some privacy users being unmasked a decade or two later is still a serious problem. Longer term, the chain can just store a key hash, with the key itself on IPFS.",
+      "topic_en": "Privacy and post-quantum: picking encryption for privacy apps after the lattice news"
+    },
+    {
+      "topic": "隐私与后量子：格密码新攻击后，隐私应用该怎么选加密方案",
+      "title": "Vitalik 回复",
+      "note": "在同一帖下，siriusthemaster（19:26）从 ERC-8441 混合隐身地址角度提出 plain LWE 的 FrodoKEM 可作为 ML-KEM-768 之外的第二套件。Vitalik 回复（20:25）：短期内能把加密数据流移到链下就移到链下（例如发送方带外把付款信息发给收款方）；不能的话用保守算法和保守参数，他甚至会选 512 位以上，因为链上数据所有人都能读，有些隐私用户在一二十年后被揭露也是大问题；长期看链上只需存密钥哈希，密钥可放 IPFS。",
+      "url": "https://ethresear.ch/t/some-non-consensus-optimistic-predictions-on-the-future-of-fhe-and-obfuscation-given-recent-lattice-news/26316/3",
+      "date": "2026-12-02",
+      "title_en": "Vitalik replied",
+      "note_en": "In the same thread, siriusthemaster (19:26), coming from ERC-8441 hybrid stealth addresses, suggested plain LWE FrodoKEM as a second suite next to ML-KEM-768. Vitalik replied (20:25): in the short term, move encrypted data flows offchain when you can (for example, the sender passes the payment message to the recipient out of band); when you can't, use conservative algorithms with conservative parameters, and he would even go to 512 bits or more. Onchain data is readable by everyone, and for some privacy users being unmasked a decade or two later is still a serious problem. Longer term, the chain can just store a key hash, with the key itself on IPFS.",
+      "topic_en": "Privacy and post-quantum: picking encryption for privacy apps after the lattice news"
+    },
+    {
+      "topic": "隐私与后量子：格密码新攻击后，隐私应用该怎么选加密方案",
+      "title": "siriusthemaster 的实测",
+      "note": "（22:50，本地 Osaka 节点，对 ERC-5564 和 ERC-6538 规范字节码）：每次公告 gas，ML-KEM-768（ERC-8441）69,330，FrodoKEM-640 414,630，FrodoKEM-1344 891,130；把 mceliece8192128 公钥（1,357,824 字节）放 IPFS、注册表只存 32 字节哈希时，公告 33,970 gas、注册 138,269 gas。待解决的是公钥托管可用性和 McEliece 密文匿名性只有条件性证明。",
+      "url": "https://ethresear.ch/t/some-non-consensus-optimistic-predictions-on-the-future-of-fhe-and-obfuscation-given-recent-lattice-news/26316/4",
+      "date": "2026-12-02",
+      "title_en": "siriusthemaster's measurements",
+      "note_en": "(22:50, local Osaka node, against canonical ERC-5564 and ERC-6538 bytecode): gas per announcement is 69,330 for ML-KEM-768 (ERC-8441), 414,630 for FrodoKEM-640 and 891,130 for FrodoKEM-1344. With the mceliece8192128 public key (1,357,824 bytes) on IPFS and only a 32-byte hash in the registry, announcing costs 33,970 gas and registering 138,269. Open issues are keeping the keys available and the fact that McEliece ciphertext anonymity only has a conditional proof.",
+      "topic_en": "Privacy and post-quantum: picking encryption for privacy apps after the lattice news"
+    },
+    {
+      "topic": "隐私与后量子：格密码新攻击后，隐私应用该怎么选加密方案",
+      "title": "EIP-8425 Quantum Freeze 线程",
+      "note": "账户迁移：EIP-8425 Quantum Freeze 线程（12-02 07:12）colinlyguo 说明当前草案已去掉冻结前的恢复承诺，以冻结本身为唯一分界：冻结前用户可通过 EIP-8298 在同一地址安装 PQ 钱包代码，冻结后错过迁移的用户可凭原始 BIP-32 种子和派生路径用 STARK 证明恢复。",
+      "url": "https://ethereum-magicians.org/t/eip-8425-quantum-freeze-and-account-recovery/29770/40",
+      "date": "2026-12-02",
+      "title_en": "EIP-8425 Quantum Freeze thread",
+      "note_en": "Account migration: in the EIP-8425 Quantum Freeze thread (12-02 07:12), colinlyguo explained that the current draft drops pre-freeze recovery commitments and uses the freeze itself as the only cutoff. Before the freeze, owners can install PQ wallet code at the same address via EIP-8298. After it, owners who missed migration can recover with a STARK proof if they still have the original BIP-32 seed and derivation path.",
+      "topic_en": "Privacy and post-quantum: picking encryption for privacy apps after the lattice news"
+    },
+    {
+      "topic": "隐私与后量子：格密码新攻击后，隐私应用该怎么选加密方案",
+      "title": "binji 列出 CIRG 21 位密码学家中 17 位与以太坊有交集",
+      "note": "信心层面：binji 列出 CIRG 21 位密码学家中 17 位与以太坊有交集（12-02 00:26），EF 引用并表示以太坊已准备好应对 PQAI（04:29），@ethereum 转发了二者以及 Succinct 的评论（22:35），后者称 EF 上周推荐 Keccak-256 用于以太坊的后量子密码。",
+      "url": "https://x.com/binji_x/status/2127816682391634090",
+      "date": "2026-12-02",
+      "title_en": "binji listed 17 of the 21 CIRG cryptographers as having contributed to Ethereum",
+      "note_en": "On confidence: binji listed 17 of the 21 CIRG cryptographers as having contributed to Ethereum (12-02 00:26), the EF quoted it and said Ethereum is ready for the PQAI challenge (04:29), and @ethereum reposted both along with a comment from Succinct (22:35), which says the EF recommended Keccak-256 for Ethereum's post-quantum cryptography last week.",
+      "topic_en": "Privacy and post-quantum: picking encryption for privacy apps after the lattice news"
+    },
+    {
+      "topic": "隐私与后量子：格密码新攻击后，隐私应用该怎么选加密方案",
+      "title": "EF 引用并表示以太坊已准备好应对 PQAI",
+      "note": "信心层面：binji 列出 CIRG 21 位密码学家中 17 位与以太坊有交集（12-02 00:26），EF 引用并表示以太坊已准备好应对 PQAI（04:29），@ethereum 转发了二者以及 Succinct 的评论（22:35），后者称 EF 上周推荐 Keccak-256 用于以太坊的后量子密码。",
+      "url": "https://x.com/ethereumfndn/status/2127877694918652099",
+      "date": "2026-12-02",
+      "title_en": "the EF quoted it and said Ethereum is ready for the PQAI challenge",
+      "note_en": "On confidence: binji listed 17 of the 21 CIRG cryptographers as having contributed to Ethereum (12-02 00:26), the EF quoted it and said Ethereum is ready for the PQAI challenge (04:29), and @ethereum reposted both along with a comment from Succinct (22:35), which says the EF recommended Keccak-256 for Ethereum's post-quantum cryptography last week.",
+      "topic_en": "Privacy and post-quantum: picking encryption for privacy apps after the lattice news"
+    },
+    {
+      "topic": "隐私与后量子：格密码新攻击后，隐私应用该怎么选加密方案",
+      "title": "Succinct 的评论",
+      "note": "信心层面：binji 列出 CIRG 21 位密码学家中 17 位与以太坊有交集（12-02 00:26），EF 引用并表示以太坊已准备好应对 PQAI（04:29），@ethereum 转发了二者以及 Succinct 的评论（22:35），后者称 EF 上周推荐 Keccak-256 用于以太坊的后量子密码。",
+      "url": "https://x.com/SuccinctLabs/status/2127788764772634645",
+      "date": "2026-12-02",
+      "title_en": "comment from Succinct",
+      "note_en": "On confidence: binji listed 17 of the 21 CIRG cryptographers as having contributed to Ethereum (12-02 00:26), the EF quoted it and said Ethereum is ready for the PQAI challenge (04:29), and @ethereum reposted both along with a comment from Succinct (22:35), which says the EF recommended Keccak-256 for Ethereum's post-quantum cryptography last week.",
+      "topic_en": "Privacy and post-quantum: picking encryption for privacy apps after the lattice news"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EF 博客",
+      "note": "Glamsterdam 与 gas 上限：EF 博客（2026-12-01）称 Glamsterdam 包含 ePBS（EIP-7732）、BAL（EIP-7928）以及 EIP-8037、EIP-8038 等 gas 重新定价；节点运营者需在激活前同时升级执行层和共识层客户端，应用开发者应测试合约的 gas 变化。Ben Edgington（22:25）与 EF（23:15）同步提醒。donnoh.gwei 称 forkcast 预测主网 1 月 27 日上线（12-02 03:06），这只是预测，官方未定。",
+      "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
+      "date": "2026-12-01",
+      "title_en": "EF blog",
+      "note_en": "Glamsterdam and the gas limit: the EF blog (2026-12-01) says Glamsterdam brings ePBS (EIP-7732), BALs (EIP-7928) and gas repricing including EIP-8037 and EIP-8038. Node operators must upgrade both execution and consensus clients before activation, and app developers should test how their contracts' gas changes. Ben Edgington (22:25) and the EF (23:15) posted reminders. donnoh.gwei noted that forkcast predicts a January 27 mainnet launch (12-02 03:06); that is a prediction, not an official date.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Ben Edgington",
+      "note": "Glamsterdam 与 gas 上限：EF 博客（2026-12-01）称 Glamsterdam 包含 ePBS（EIP-7732）、BAL（EIP-7928）以及 EIP-8037、EIP-8038 等 gas 重新定价；节点运营者需在激活前同时升级执行层和共识层客户端，应用开发者应测试合约的 gas 变化。Ben Edgington（22:25）与 EF（23:15）同步提醒。donnoh.gwei 称 forkcast 预测主网 1 月 27 日上线（12-02 03:06），这只是预测，官方未定。",
+      "url": "https://x.com/benjaminion_xyz/status/2127786204481585560",
+      "date": "2026-12-01",
+      "title_en": "Ben Edgington",
+      "note_en": "Glamsterdam and the gas limit: the EF blog (2026-12-01) says Glamsterdam brings ePBS (EIP-7732), BALs (EIP-7928) and gas repricing including EIP-8037 and EIP-8038. Node operators must upgrade both execution and consensus clients before activation, and app developers should test how their contracts' gas changes. Ben Edgington (22:25) and the EF (23:15) posted reminders. donnoh.gwei noted that forkcast predicts a January 27 mainnet launch (12-02 03:06); that is a prediction, not an official date.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EF",
+      "note": "Glamsterdam 与 gas 上限：EF 博客（2026-12-01）称 Glamsterdam 包含 ePBS（EIP-7732）、BAL（EIP-7928）以及 EIP-8037、EIP-8038 等 gas 重新定价；节点运营者需在激活前同时升级执行层和共识层客户端，应用开发者应测试合约的 gas 变化。Ben Edgington（22:25）与 EF（23:15）同步提醒。donnoh.gwei 称 forkcast 预测主网 1 月 27 日上线（12-02 03:06），这只是预测，官方未定。",
+      "url": "https://x.com/ethereumfndn/status/2127798628223947200",
+      "date": "2026-12-01",
+      "title_en": "the EF",
+      "note_en": "Glamsterdam and the gas limit: the EF blog (2026-12-01) says Glamsterdam brings ePBS (EIP-7732), BALs (EIP-7928) and gas repricing including EIP-8037 and EIP-8038. Node operators must upgrade both execution and consensus clients before activation, and app developers should test how their contracts' gas changes. Ben Edgington (22:25) and the EF (23:15) posted reminders. donnoh.gwei noted that forkcast predicts a January 27 mainnet launch (12-02 03:06); that is a prediction, not an official date.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "donnoh.gwei 称 forkcast 预测主网 1 月 27 日上线",
+      "note": "Glamsterdam 与 gas 上限：EF 博客（2026-12-01）称 Glamsterdam 包含 ePBS（EIP-7732）、BAL（EIP-7928）以及 EIP-8037、EIP-8038 等 gas 重新定价；节点运营者需在激活前同时升级执行层和共识层客户端，应用开发者应测试合约的 gas 变化。Ben Edgington（22:25）与 EF（23:15）同步提醒。donnoh.gwei 称 forkcast 预测主网 1 月 27 日上线（12-02 03:06），这只是预测，官方未定。",
+      "url": "https://x.com/donnoh_eth/status/2127857005213663626",
+      "date": "2026-12-01",
+      "title_en": "donnoh.gwei noted that forkcast predicts a January 27 mainnet launch",
+      "note_en": "Glamsterdam and the gas limit: the EF blog (2026-12-01) says Glamsterdam brings ePBS (EIP-7732), BALs (EIP-7928) and gas repricing including EIP-8037 and EIP-8038. Node operators must upgrade both execution and consensus clients before activation, and app developers should test how their contracts' gas changes. Ben Edgington (22:25) and the EF (23:15) posted reminders. donnoh.gwei noted that forkcast predicts a January 27 mainnet launch (12-02 03:06); that is a prediction, not an official date.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "PQ-CL Breakout #6 笔记",
+      "note": "PQ 共识层：PQ-CL Breakout #6 笔记（12-02 00:35）：PQ DevNet 1 稳定运行 10,465 个验证者，DevNet 2 目标约 200 个节点上 65,000 个验证者；倾向 DVT 友好的多层 XMSS（EIP-8450）；Hegotá 预计包含 PQ 预注册，完整 PQ 迁移作为紧随其后的分叉；PQ Gasper 与 PQ-DC 的决定目标为 2027 年 1 月底。配套 ERC：后量子验证者与 builder keystore（12-02 06:52 合并），以 ERC-8517 种子为秘密、leanXMSS 公钥。",
+      "url": "https://ethereum-magicians.org/t/pq-cl-breakout-6-december-1-2026/30529/4",
+      "date": "2026-12-02",
+      "title_en": "PQ-CL Breakout #6 notes",
+      "note_en": "PQ consensus: PQ-CL Breakout #6 notes (12-02 00:35): PQ DevNet 1 is stable with 10,465 validators, and DevNet 2 targets 65,000 validators across about 200 nodes. The direction favors DVT-friendly multi-layer XMSS (EIP-8450). Hegotá is expected to include PQ pre-registrations, with the full PQ transition as a fast-follow fork, and the PQ Gasper versus PQ-DC decision is targeted for the end of January 2027. Alongside it, the ERC for a post-quantum validator and builder keystore (merged 12-02 06:52) uses the ERC-8517 seed as the secret and a leanXMSS public key.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC：后量子验证者与 builder keystore",
+      "note": "PQ 共识层：PQ-CL Breakout #6 笔记（12-02 00:35）：PQ DevNet 1 稳定运行 10,465 个验证者，DevNet 2 目标约 200 个节点上 65,000 个验证者；倾向 DVT 友好的多层 XMSS（EIP-8450）；Hegotá 预计包含 PQ 预注册，完整 PQ 迁移作为紧随其后的分叉；PQ Gasper 与 PQ-DC 的决定目标为 2027 年 1 月底。配套 ERC：后量子验证者与 builder keystore（12-02 06:52 合并），以 ERC-8517 种子为秘密、leanXMSS 公钥。",
+      "url": "https://github.com/ethereum/ERCs/pull/2215",
+      "date": "2026-12-02",
+      "title_en": "ERC for a post-quantum validator and builder keystore",
+      "note_en": "PQ consensus: PQ-CL Breakout #6 notes (12-02 00:35): PQ DevNet 1 is stable with 10,465 validators, and DevNet 2 targets 65,000 validators across about 200 nodes. The direction favors DVT-friendly multi-layer XMSS (EIP-8450). Hegotá is expected to include PQ pre-registrations, with the full PQ transition as a fast-follow fork, and the PQ Gasper versus PQ-DC decision is targeted for the end of January 2027. Alongside it, the ERC for a post-quantum validator and builder keystore (merged 12-02 06:52) uses the ERC-8517 seed as the secret and a leanXMSS public key.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ethrex-guest v2",
+      "note": "实时证明：ethrex-guest v2（12-02 04:16）用 ZisK v1.4.0-alpha 在单张 RTX 5090 上，99 个主网区块样本中 96% 在 12 秒内证明完成，详见 LambdaClass 博客；fede_intern 称在 200M gas 下新 guest 堆内存峰值 20.3%，reth 为 93.4%（23:50）。",
+      "url": "https://x.com/ethrex_client/status/2127874442541887616",
+      "date": "2026-12-02",
+      "title_en": "ethrex-guest v2",
+      "note_en": "Real-time proving: ethrex-guest v2 (12-02 04:16), running ZisK v1.4.0-alpha on a single RTX 5090, proved 96% of a 99-block mainnet sample in under 12 seconds; details on the LambdaClass blog. fede_intern says the new guest peaks at 20.3% heap use at 200M gas versus 93.4% for reth (23:50).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "详见 LambdaClass 博客",
+      "note": "实时证明：ethrex-guest v2（12-02 04:16）用 ZisK v1.4.0-alpha 在单张 RTX 5090 上，99 个主网区块样本中 96% 在 12 秒内证明完成，详见 LambdaClass 博客；fede_intern 称在 200M gas 下新 guest 堆内存峰值 20.3%，reth 为 93.4%（23:50）。",
+      "url": "https://blog.lambdaclass.com/ethrex-guest-pushing-the-limits-of-zkevm-performance/",
+      "date": "2026-12-02",
+      "title_en": "details on the LambdaClass blog",
+      "note_en": "Real-time proving: ethrex-guest v2 (12-02 04:16), running ZisK v1.4.0-alpha on a single RTX 5090, proved 96% of a 99-block mainnet sample in under 12 seconds; details on the LambdaClass blog. fede_intern says the new guest peaks at 20.3% heap use at 200M gas versus 93.4% for reth (23:50).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "fede_intern 称在 200M gas 下新 guest 堆内存峰值 20.3%，reth 为 93.4%",
+      "note": "实时证明：ethrex-guest v2（12-02 04:16）用 ZisK v1.4.0-alpha 在单张 RTX 5090 上，99 个主网区块样本中 96% 在 12 秒内证明完成，详见 LambdaClass 博客；fede_intern 称在 200M gas 下新 guest 堆内存峰值 20.3%，reth 为 93.4%（23:50）。",
+      "url": "https://x.com/fede_intern/status/2127807443367559657",
+      "date": "2026-12-02",
+      "title_en": "fede_intern says the new guest peaks at 20.3% heap use at 200M gas versus 93.4% for reth",
+      "note_en": "Real-time proving: ethrex-guest v2 (12-02 04:16), running ZisK v1.4.0-alpha on a single RTX 5090, proved 96% of a 99-block mainnet sample in under 12 seconds; details on the LambdaClass blog. fede_intern says the new guest peaks at 20.3% heap use at 200M gas versus 93.4% for reth (23:50).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8373 后量子锚定密钥绑定",
+      "note": "ERC 批量合并：2026-12-02 06:35 到 07:27 之间 ethereum/ERCs 合并了 34 个新 ERC 草案 PR，多数是 AI agent 与金融类，账户与隐私相关的有 ERC-8373 后量子锚定密钥绑定、FHE Interaction Framework、Cryptographic Proof Attachment、ERC-8527 带序列号的 ERC-20。草案合并不代表被采纳。",
+      "url": "https://github.com/ethereum/ERCs/pull/1932",
+      "date": "2026-12-02",
+      "title_en": "ERC-8373 post-quantum anchored key binding",
+      "note_en": "Batch of ERC merges: between 06:35 and 07:27 on 2026-12-02, ethereum/ERCs merged 34 PRs adding new draft ERCs, mostly AI agent and finance proposals. The ones touching accounts and privacy include ERC-8373 post-quantum anchored key binding, FHE Interaction Framework, Cryptographic Proof Attachment and ERC-8527 serial-numbered ERC-20 tokens. Merging a draft does not mean it has been adopted.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "FHE Interaction Framework",
+      "note": "ERC 批量合并：2026-12-02 06:35 到 07:27 之间 ethereum/ERCs 合并了 34 个新 ERC 草案 PR，多数是 AI agent 与金融类，账户与隐私相关的有 ERC-8373 后量子锚定密钥绑定、FHE Interaction Framework、Cryptographic Proof Attachment、ERC-8527 带序列号的 ERC-20。草案合并不代表被采纳。",
+      "url": "https://github.com/ethereum/ERCs/pull/2239",
+      "date": "2026-12-02",
+      "title_en": "FHE Interaction Framework",
+      "note_en": "Batch of ERC merges: between 06:35 and 07:27 on 2026-12-02, ethereum/ERCs merged 34 PRs adding new draft ERCs, mostly AI agent and finance proposals. The ones touching accounts and privacy include ERC-8373 post-quantum anchored key binding, FHE Interaction Framework, Cryptographic Proof Attachment and ERC-8527 serial-numbered ERC-20 tokens. Merging a draft does not mean it has been adopted.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Cryptographic Proof Attachment",
+      "note": "ERC 批量合并：2026-12-02 06:35 到 07:27 之间 ethereum/ERCs 合并了 34 个新 ERC 草案 PR，多数是 AI agent 与金融类，账户与隐私相关的有 ERC-8373 后量子锚定密钥绑定、FHE Interaction Framework、Cryptographic Proof Attachment、ERC-8527 带序列号的 ERC-20。草案合并不代表被采纳。",
+      "url": "https://github.com/ethereum/ERCs/pull/2238",
+      "date": "2026-12-02",
+      "title_en": "Cryptographic Proof Attachment",
+      "note_en": "Batch of ERC merges: between 06:35 and 07:27 on 2026-12-02, ethereum/ERCs merged 34 PRs adding new draft ERCs, mostly AI agent and finance proposals. The ones touching accounts and privacy include ERC-8373 post-quantum anchored key binding, FHE Interaction Framework, Cryptographic Proof Attachment and ERC-8527 serial-numbered ERC-20 tokens. Merging a draft does not mean it has been adopted.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-8527 带序列号的 ERC-20",
+      "note": "ERC 批量合并：2026-12-02 06:35 到 07:27 之间 ethereum/ERCs 合并了 34 个新 ERC 草案 PR，多数是 AI agent 与金融类，账户与隐私相关的有 ERC-8373 后量子锚定密钥绑定、FHE Interaction Framework、Cryptographic Proof Attachment、ERC-8527 带序列号的 ERC-20。草案合并不代表被采纳。",
+      "url": "https://github.com/ethereum/ERCs/pull/2242",
+      "date": "2026-12-02",
+      "title_en": "ERC-8527 serial-numbered ERC-20 tokens",
+      "note_en": "Batch of ERC merges: between 06:35 and 07:27 on 2026-12-02, ethereum/ERCs merged 34 PRs adding new draft ERCs, mostly AI agent and finance proposals. The ones touching accounts and privacy include ERC-8373 post-quantum anchored key binding, FHE Interaction Framework, Cryptographic Proof Attachment and ERC-8527 serial-numbered ERC-20 tokens. Merging a draft does not mean it has been adopted.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Toni Wahrstätter（nero_eth）分析 phylax",
+      "note": "交易过滤：Toni Wahrstätter（nero_eth）分析 phylax（21:25）：在 builder 中运行的可编程交易过滤器；他在回复（23:13）中质疑在 FOCIL 下不在 phylax builder 集合里的交易会被包含后立即 revert，用户白付费用。",
+      "url": "https://x.com/nero_eth/status/2127771050289074642",
+      "date": "2026-12-02",
+      "title_en": "Toni Wahrstätter (nero_eth) looked at phylax",
+      "note_en": "Transaction filtering: Toni Wahrstätter (nero_eth) looked at phylax (21:25), a programmable transaction filter that runs inside the block builder. In a reply (23:13) he asked whether, under FOCIL, a transaction from outside the phylax builder set would get included and then revert right away, leaving the user paying for nothing.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "回复",
+      "note": "交易过滤：Toni Wahrstätter（nero_eth）分析 phylax（21:25）：在 builder 中运行的可编程交易过滤器；他在回复（23:13）中质疑在 FOCIL 下不在 phylax builder 集合里的交易会被包含后立即 revert，用户白付费用。",
+      "url": "https://x.com/nero_eth/status/2127798149209108546",
+      "date": "2026-12-02",
+      "title_en": "reply",
+      "note_en": "Transaction filtering: Toni Wahrstätter (nero_eth) looked at phylax (21:25), a programmable transaction filter that runs inside the block builder. In a reply (23:13) he asked whether, under FOCIL, a transaction from outside the phylax builder set would get included and then revert right away, leaving the user paying for nothing.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "kassandra.eth 称 Ambire 把屏蔽池隐私嵌入钱包",
+      "note": "隐私应用：kassandra.eth 称 Ambire 把屏蔽池隐私嵌入钱包（22:00）；EF 发文声援 Roman Storm（23:30）。",
+      "url": "https://x.com/kassandraETH/status/2127779781337133414",
+      "date": "2026-12-02",
+      "title_en": "kassandra.eth says Ambire has built shielded pool privacy into the wallet",
+      "note_en": "Privacy apps: kassandra.eth says Ambire has built shielded pool privacy into the wallet (22:00); the EF spoke up for Roman Storm (23:30).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EF 发文声援 Roman Storm",
+      "note": "隐私应用：kassandra.eth 称 Ambire 把屏蔽池隐私嵌入钱包（22:00）；EF 发文声援 Roman Storm（23:30）。",
+      "url": "https://x.com/ethereumfndn/status/2127802406453064032",
+      "date": "2026-12-02",
+      "title_en": "the EF spoke up for Roman Storm",
+      "note_en": "Privacy apps: kassandra.eth says Ambire has built shielded pool privacy into the wallet (22:00); the EF spoke up for Roman Storm (23:30).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "SEAL 周报",
+      "note": "安全：SEAL 周报（12-02 06:20）称 11 月 25 日到 12 月 1 日共分诊 83 起事件，基础设施漏洞损失 976 万美元，钓鱼 223 万美元。",
+      "url": "https://x.com/_SEAL_Org/status/2127905673266577767",
+      "date": "2026-12-02",
+      "title_en": "SEAL weekly",
+      "note_en": "Security: the SEAL weekly (12-02 06:20) triaged 83 incident reports for November 25 to December 1, with $9.76M lost to infrastructure exploits and $2.23M to phishing.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ETHBEAT 上线流动性质押风险页面",
+      "note": "数据：ETHBEAT 上线流动性质押风险页面（21:27），EF 推荐（23:00）。",
+      "url": "https://x.com/ethbeat_org/status/2127771475755065786",
+      "date": "2026-12-02",
+      "title_en": "ETHBEAT launched a liquid staking risk page",
+      "note_en": "Data: ETHBEAT launched a liquid staking risk page (21:27), which the EF recommended (23:00).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "推荐",
+      "note": "数据：ETHBEAT 上线流动性质押风险页面（21:27），EF 推荐（23:00）。",
+      "url": "https://x.com/ethereumfndn/status/2127794859574480953",
+      "date": "2026-12-02",
+      "title_en": "recommended",
+      "note_en": "Data: ETHBEAT launched a liquid staking risk page (21:27), which the EF recommended (23:00).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ACDT #106",
+      "note": "会议：ACDT #106（12 月 7 日）；PQ-CL Breakout #7（12 月 4 日 21:00）；L1-zkEVM breakout #10（12 月 9 日）。",
+      "url": "https://github.com/ethereum/pm/issues/2328",
+      "date": "2026-12-02",
+      "title_en": "ACDT #106",
+      "note_en": "Meetings: ACDT #106 (December 7); PQ-CL Breakout #7 (December 4, 21:00); L1-zkEVM breakout #10 (December 9).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "PQ-CL Breakout #7",
+      "note": "会议：ACDT #106（12 月 7 日）；PQ-CL Breakout #7（12 月 4 日 21:00）；L1-zkEVM breakout #10（12 月 9 日）。",
+      "url": "https://ethereum-magicians.org/t/pq-cl-breakout-7-december-4-2026/30576",
+      "date": "2026-12-02",
+      "title_en": "PQ-CL Breakout #7",
+      "note_en": "Meetings: ACDT #106 (December 7); PQ-CL Breakout #7 (December 4, 21:00); L1-zkEVM breakout #10 (December 9).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "L1-zkEVM breakout #10",
+      "note": "会议：ACDT #106（12 月 7 日）；PQ-CL Breakout #7（12 月 4 日 21:00）；L1-zkEVM breakout #10（12 月 9 日）。",
+      "url": "https://ethereum-magicians.org/t/l1-zkevm-breakout-10-december-09-2026/30572",
+      "date": "2026-12-02",
+      "title_en": "L1-zkEVM breakout #10",
+      "note_en": "Meetings: ACDT #106 (December 7); PQ-CL Breakout #7 (December 4, 21:00); L1-zkEVM breakout #10 (December 9).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "asanso",
+      "note": "（2026-12-01 15:25）：如果 NIST 当初知道这个攻击，还会标准化 ML-KEM 和 ML-DSA 吗？",
+      "url": "https://x.com/asanso/status/2127680462214594835",
+      "date": "2026-12-01",
+      "title_en": "asanso",
+      "note_en": "(2026-12-01 15:25): had NIST known about this attack, would it still have standardized ML-KEM and ML-DSA?",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "zkSecurity 发文 Post-Confusion",
+      "note": "（12-02 03:44），试图区分“后 AI”和“后量子”密码学两个问题。",
+      "url": "https://x.com/zksecurityXYZ/status/2127866402191413612",
+      "date": "2026-12-02",
+      "title_en": "zkSecurity published Post-Confusion",
+      "note_en": "(12-02 03:44), which tries to separate \"post-AI\" from \"post-quantum\" cryptography.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "donnoh.gwei 发布猜测 gas 上限何时首次达到 200M 的链上竞猜",
+      "note": "（22:48），社区对 gas 上限提升的关注度很高。",
+      "url": "https://x.com/donnoh_eth/status/2127791843857543530",
+      "date": "2026-12-02",
+      "title_en": "donnoh.gwei launched an onchain guessing game on when the gas limit first hits 200M",
+      "note_en": "(22:48), a sign of how much attention gas limit increases are getting.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Barnabé Monnot 发布一个哈希承诺",
+      "note": "（15:15）引用 Justin Drake 的长文，内容未公开。",
+      "url": "https://x.com/barnabemonnot/status/2127678031854448942",
+      "date": "2026-12-02",
+      "title_en": "Barnabé Monnot posted a hash commitment",
+      "note_en": "(15:15) quoting Justin Drake's long post, without revealing what it commits to.",
+      "topic_en": "Community"
+    }
+  ],
+  "image": {
+    "source_url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
+    "credit": "Ethereum Foundation Blog",
+    "local_path": "assets/2026-12-02.jpg",
+    "credit_en": "Ethereum Foundation Blog"
+  },
+  "keywords_en": [
+    "EIP-8288 signature aggregation",
+    "FOCIL self-paid frames",
+    "Glamsterdam on Hoodi",
+    "FHE and lattices",
+    "ERC-8441 KEMs"
+  ],
+  "summary_en": "Glamsterdam is set to activate on Hoodi on December 15, and Hoodi's gas limit goes to 200M at the same time; there is still no mainnet date. EIP-8288 and EIP-8437 were rewritten around leanSPHINCS aggregation of PROOF frames and an eth/75 transport, and the first FOCIL devnet will only cover self-paid frames. Vitalik wrote about where FHE goes after the new lattice attacks and told privacy apps to use conservative algorithms and parameters when they encrypt data onchain."
+}
