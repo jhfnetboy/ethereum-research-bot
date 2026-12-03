@@ -1,0 +1,497 @@
+{
+  "date": "2026-12-03",
+  "keywords": [
+    "NSA 后量子警告",
+    "EF 2027 PQ 目标",
+    "EIP-8298 SETCODEFROM",
+    "EIP-1930 STRICTCALL",
+    "WOOF 证明广播"
+  ],
+  "summary": "美国 NSA 与 CISA、ONCD 在 12 月 2 日称前沿 AI 公司披露了影响部分现用密码系统的发现，要求国家安全系统立即加速迁移到后量子密码；以太坊基金会随后表态全力推动以太坊在 2027 年底前实现 PQ 安全。账户侧，EIP-8298（SETCODEFROM）进入 devnet-3 的暂定定稿，只允许账户自己的代码换码；Gas 侧，EIP-1930 复活为 Draft，用 STRICTCALL 缓解 EIP-8037 带来的 try/catch 问题。",
+  "items": [
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "NSA 新闻稿",
+      "note": "（2026-12-02）：前沿 SI（超级智能）公司已向美国政府负责任地披露影响部分现用密码系统的发现，加上量子计算的既有担忧，构成重大威胁。NSA 要求国家安全系统优先落实 CNSA 2.0，盘点公钥算法、数字签名和固件验证依赖，优先处理难以升级的固件签名与硬件信任根，并确保系统具备密码敏捷性（crypto agility）。",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "date": "2026-12-02",
+      "title_en": "NSA press release",
+      "note_en": "(2026-12-02): frontier SI (superintelligence) companies have responsibly disclosed discoveries that affect some cryptographic systems in use, and together with existing quantum concerns this is a significant threat. The NSA tells national security systems to prioritize CNSA 2.0, inventory their public-key, signature and firmware validation dependencies, put hard-to-update firmware signatures and hardware roots of trust first, and make sure systems have crypto agility.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "NSA、CISA、ONCD 联合声明",
+      "note": "（2026-12-02）：目前评估是这些 SI 进展不构成即时且广泛的威胁，但政府与业界需要尽快升级数字基础设施。The Record 报道（2026-12-02）指出，NSA 配套指引要求相关系统找出并移除若干未获政府批准的加密方法，其中包括用于网站、软件签名和加密货币的算法，但指引并未说这些算法已被攻破，基于格的标准也没有改动；文章还提到 Anthropic 此前发布的格密码理论攻击研究，但无法确定联合声明是否指它。",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "date": "2026-12-02",
+      "title_en": "Joint NSA, CISA and ONCD statement",
+      "note_en": "(2026-12-02): the current assessment is that these SI advances are not an immediate and widespread threat, but government and industry need to upgrade digital infrastructure quickly. The Record (2026-12-02) reports that the NSA's guidance tells those systems to find and remove several encryption methods not approved for government use, including ones used for websites, software signing and cryptocurrencies, but it does not say those algorithms are broken, and the lattice-based standards are unchanged. The article also mentions Anthropic's earlier theoretical research on lattice attacks, while noting it is unclear whether the statement refers to it.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "The Record 报道",
+      "note": "NSA、CISA、ONCD 联合声明（2026-12-02）：目前评估是这些 SI 进展不构成即时且广泛的威胁，但政府与业界需要尽快升级数字基础设施。The Record 报道（2026-12-02）指出，NSA 配套指引要求相关系统找出并移除若干未获政府批准的加密方法，其中包括用于网站、软件签名和加密货币的算法，但指引并未说这些算法已被攻破，基于格的标准也没有改动；文章还提到 Anthropic 此前发布的格密码理论攻击研究，但无法确定联合声明是否指它。",
+      "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
+      "date": "2026-12-02",
+      "title_en": "The Record",
+      "note_en": "Joint NSA, CISA and ONCD statement (2026-12-02): the current assessment is that these SI advances are not an immediate and widespread threat, but government and industry need to upgrade digital infrastructure quickly. The Record (2026-12-02) reports that the NSA's guidance tells those systems to find and remove several encryption methods not approved for government use, including ones used for websites, software signing and cryptocurrencies, but it does not say those algorithms are broken, and the lattice-based standards are unchanged. The article also mentions Anthropic's earlier theoretical research on lattice attacks, while noting it is unclear whether the statement refers to it.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "Aerugo（@aerugoettinea）",
+      "note": "以太坊侧：Aerugo（@aerugoettinea）（2026-12-02 23:59）称自 3 月 Justin Drake 的论文以来 PQ 的紧迫性就是“我们的立场”，EF 将努力确保以太坊在 2027 年内达到完整 PQ 安全，@ethereum 转发了这条（2026-12-03 00:09）；以太坊基金会官方账号（2026-12-03 01:48）引用它表态“全力以赴”。Ethlabs（2026-12-02 23:57）称 NSA 加入了 Ethlabs 对 pqai27 的呼吁。",
+      "url": "https://x.com/aerugoettinea/status/2128172321110172136",
+      "date": "2026-12-02",
+      "title_en": "Aerugo (@aerugoettinea)",
+      "note_en": "On the Ethereum side: Aerugo (@aerugoettinea) (2026-12-02 23:59) wrote that PQ urgency has been \"our position since @drakefjustin's paper in March\" and that the EF will work to make Ethereum fully PQ safe within 2027, which @ethereum reposted (2026-12-03 00:09). The Ethereum Foundation account (2026-12-03 01:48) quoted it with its \"full weight\" pledge. Ethlabs (2026-12-02 23:57) said the NSA had joined Ethlabs in calling for pqai27.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "@ethereum 转发了这条",
+      "note": "以太坊侧：Aerugo（@aerugoettinea）（2026-12-02 23:59）称自 3 月 Justin Drake 的论文以来 PQ 的紧迫性就是“我们的立场”，EF 将努力确保以太坊在 2027 年内达到完整 PQ 安全，@ethereum 转发了这条（2026-12-03 00:09）；以太坊基金会官方账号（2026-12-03 01:48）引用它表态“全力以赴”。Ethlabs（2026-12-02 23:57）称 NSA 加入了 Ethlabs 对 pqai27 的呼吁。",
+      "url": "https://x.com/ethereum/status/2128174732034109861",
+      "date": "2026-12-02",
+      "title_en": "@ethereum reposted",
+      "note_en": "On the Ethereum side: Aerugo (@aerugoettinea) (2026-12-02 23:59) wrote that PQ urgency has been \"our position since @drakefjustin's paper in March\" and that the EF will work to make Ethereum fully PQ safe within 2027, which @ethereum reposted (2026-12-03 00:09). The Ethereum Foundation account (2026-12-03 01:48) quoted it with its \"full weight\" pledge. Ethlabs (2026-12-02 23:57) said the NSA had joined Ethlabs in calling for pqai27.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "以太坊基金会官方账号",
+      "note": "以太坊侧：Aerugo（@aerugoettinea）（2026-12-02 23:59）称自 3 月 Justin Drake 的论文以来 PQ 的紧迫性就是“我们的立场”，EF 将努力确保以太坊在 2027 年内达到完整 PQ 安全，@ethereum 转发了这条（2026-12-03 00:09）；以太坊基金会官方账号（2026-12-03 01:48）引用它表态“全力以赴”。Ethlabs（2026-12-02 23:57）称 NSA 加入了 Ethlabs 对 pqai27 的呼吁。",
+      "url": "https://x.com/ethereumfndn/status/2128199550837948711",
+      "date": "2026-12-02",
+      "title_en": "Ethereum Foundation account",
+      "note_en": "On the Ethereum side: Aerugo (@aerugoettinea) (2026-12-02 23:59) wrote that PQ urgency has been \"our position since @drakefjustin's paper in March\" and that the EF will work to make Ethereum fully PQ safe within 2027, which @ethereum reposted (2026-12-03 00:09). The Ethereum Foundation account (2026-12-03 01:48) quoted it with its \"full weight\" pledge. Ethlabs (2026-12-02 23:57) said the NSA had joined Ethlabs in calling for pqai27.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "Ethlabs",
+      "note": "以太坊侧：Aerugo（@aerugoettinea）（2026-12-02 23:59）称自 3 月 Justin Drake 的论文以来 PQ 的紧迫性就是“我们的立场”，EF 将努力确保以太坊在 2027 年内达到完整 PQ 安全，@ethereum 转发了这条（2026-12-03 00:09）；以太坊基金会官方账号（2026-12-03 01:48）引用它表态“全力以赴”。Ethlabs（2026-12-02 23:57）称 NSA 加入了 Ethlabs 对 pqai27 的呼吁。",
+      "url": "https://x.com/ethlabs_org/status/2128171637044568523",
+      "date": "2026-12-02",
+      "title_en": "Ethlabs",
+      "note_en": "On the Ethereum side: Aerugo (@aerugoettinea) (2026-12-02 23:59) wrote that PQ urgency has been \"our position since @drakefjustin's paper in March\" and that the EF will work to make Ethereum fully PQ safe within 2027, which @ethereum reposted (2026-12-03 00:09). The Ethereum Foundation account (2026-12-03 01:48) quoted it with its \"full weight\" pledge. Ethlabs (2026-12-02 23:57) said the NSA had joined Ethlabs in calling for pqai27.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "他在 X 上说",
+      "note": "Vitalik 的态度：他在 X 上说（2026-12-03 07:23），如果结果“太危险不能公开”，至少应说明哪些算法受影响、影响多大，目前看到的内容远未达到这个标准，现在的做法正把密码学变成争相挤进“泄密链”的社交游戏。",
+      "url": "https://x.com/VitalikButerin/status/2128284044098220408",
+      "date": "2026-12-03",
+      "title_en": "on X",
+      "note_en": "Vitalik's view: on X (2026-12-03 07:23) he said that if results are \"too dangerous to publish\", the authors should at least say which algorithms are affected and how badly, that nothing so far comes close to that bar, and that the current approach turns cryptography into a toxic social game of climbing the leak chain.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "dhsorens 在 ethresear.ch 发文",
+      "note": "研究进展：dhsorens 在 ethresear.ch 发文（2026-12-03 00:01），把 Zcash ZIP 2005 的量子可恢复性声明实现为 RISC-V zkVM guest，并在 Lean 里直接验证 RISC-V 字节码，把编译器移出可信计算基；siriusthemaster 回复（00:28）问这一模式能否用于以太坊的隐私池和 ERC-5564 隐身地址的 PQ 恢复。",
+      "url": "https://ethresear.ch/t/quantum-recoverability-formally-verified-in-lean/26324",
+      "date": "2026-12-03",
+      "title_en": "dhsorens on ethresear.ch",
+      "note_en": "Research: dhsorens on ethresear.ch (2026-12-03 00:01) implemented the quantum recoverability statement of Zcash's ZIP 2005 as a RISC-V zkVM guest and verified the RISC-V bytecode directly in Lean, taking the compiler out of the trusted computing base. siriusthemaster replied (00:28) asking whether the pattern could serve PQ recovery for Ethereum privacy pools and ERC-5564 stealth addresses.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "siriusthemaster 回复",
+      "note": "研究进展：dhsorens 在 ethresear.ch 发文（2026-12-03 00:01），把 Zcash ZIP 2005 的量子可恢复性声明实现为 RISC-V zkVM guest，并在 Lean 里直接验证 RISC-V 字节码，把编译器移出可信计算基；siriusthemaster 回复（00:28）问这一模式能否用于以太坊的隐私池和 ERC-5564 隐身地址的 PQ 恢复。",
+      "url": "https://ethresear.ch/t/quantum-recoverability-formally-verified-in-lean/26324/2",
+      "date": "2026-12-03",
+      "title_en": "siriusthemaster replied",
+      "note_en": "Research: dhsorens on ethresear.ch (2026-12-03 00:01) implemented the quantum recoverability statement of Zcash's ZIP 2005 as a RISC-V zkVM guest and verified the RISC-V bytecode directly in Lean, taking the compiler out of the trusted computing base. siriusthemaster replied (00:28) asking whether the pattern could serve PQ recovery for Ethereum privacy pools and ERC-5564 stealth addresses.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "NSA 警告与以太坊的后量子时间表",
+      "title": "ACDE #250",
+      "note": "今晚 21:00 的 ACDE #250（2026-12-03 14:00 UTC，议程为 Glamsterdam、Hegotá 和杂项）是否讨论 PQ 时间表；以及 AI 公司是否公开具体受影响的算法和参数。",
+      "url": "https://github.com/ethereum/pm/issues/2316",
+      "date": "2026-12-03",
+      "title_en": "ACDE #250",
+      "note_en": "Whether tonight's ACDE #250 at 21:00 (2026-12-03 14:00 UTC; agenda: Glamsterdam, Hegotá, misc) touches the PQ timeline, and whether the AI companies publish which algorithms and parameters are affected.",
+      "topic_en": "The NSA warning and Ethereum's post-quantum timeline"
+    },
+    {
+      "topic": "账户迁移基础设施：SETCODEFROM 收紧，Frame 交易继续打磨",
+      "title": "EIP-8298 PR #12716",
+      "note": "（CPerezz，2026-11-25 创建，2026-12-03 06:32 更新，开放中）：作者称这是 devnet-3 的暂定最终版。只有账户自己的代码能为它执行 SETCODEFROM，即它持有的代码、它委托到的代码，或创建帧里的 initcode；通过 DELEGATECALL 或 CALLCODE 运行的库、模块、代理实现碰到该指令会 halt。Porto 式账户（丢弃了私钥的 EIP-7702 委托 EOA）没有特殊路径，只能手动迁移到新账户，因为给它们开路就会让模块、执行器或 session key 也能废掉密钥并替换代码，作者称试过的 9 种协议机制都避不开这个风险，且 Porto 本身已关停。新代码在顶层调用结束时一次性生效。",
+      "url": "https://github.com/ethereum/EIPs/pull/12716",
+      "date": "2026-11-25",
+      "title_en": "EIP-8298 PR #12716",
+      "note_en": "(CPerezz, opened 2026-11-25, updated 2026-12-03 06:32, open): the author calls it the tentative final version for devnet-3. Only an account's own code can run SETCODEFROM for it: the code it holds, the code it delegates to, or its initcode in the creation frame. A library, module or proxy implementation reached through DELEGATECALL or CALLCODE halts on the instruction. Porto-style accounts (EIP-7702 delegated EOAs whose key was discarded) get no special path and must migrate to a new account by hand, because any path for them would also let a module, executor or session key retire the key and replace the code; the author says none of the nine protocol mechanisms they tried avoided that risk, and Porto itself has shut down. The new code takes effect once, when the top-level call ends.",
+      "topic_en": "Account migration infrastructure: SETCODEFROM tightens, frame transactions keep moving"
+    },
+    {
+      "topic": "账户迁移基础设施：SETCODEFROM 收紧，Frame 交易继续打磨",
+      "title": "EIP-8298 PR #12790",
+      "note": "（nerolation，2026-12-02 20:38 合并）：明确区块级访问列表（BAL）里代码变更的记录形式：取交易中最后一次未回滚的写入，若是 SETCODEFROM 用哈希形式，否则用字节码形式；对相同代码哈希执行 SETCODEFROM 不算写入，仍返回 1。避免两个客户端对同一区块记录不同。",
+      "url": "https://github.com/ethereum/EIPs/pull/12790",
+      "date": "2026-12-02",
+      "title_en": "EIP-8298 PR #12790",
+      "note_en": "(nerolation, merged 2026-12-02 20:38): spells out how block-level access lists (BALs) record code changes. The form follows the last non-reverted write in the transaction: hash form if it was SETCODEFROM, bytecode form otherwise. SETCODEFROM onto an equal code hash is not a write and still pushes 1. This stops two clients from recording the same block differently.",
+      "topic_en": "Account migration infrastructure: SETCODEFROM tightens, frame transactions keep moving"
+    },
+    {
+      "topic": "账户迁移基础设施：SETCODEFROM 收紧，Frame 交易继续打磨",
+      "title": "EIP-8298 PR #12793",
+      "note": "（jochem-brouwer，2026-12-03 02:58 创建）：指出用 snap/2（EIP-8189）同步的节点可能拿到引用了从未下载过的代码的状态树，要求同步节点在认定状态完整前按哈希请求所有缺失的 new_code_hash 字节码。",
+      "url": "https://github.com/ethereum/EIPs/pull/12793",
+      "date": "2026-12-03",
+      "title_en": "EIP-8298 PR #12793",
+      "note_en": "(jochem-brouwer, opened 2026-12-03 02:58): points out that a node syncing with snap/2 (EIP-8189) could end up with a state trie that references code it never downloaded, and requires syncing nodes to request every missing new_code_hash by hash before treating their state as complete.",
+      "topic_en": "Account migration infrastructure: SETCODEFROM tightens, frame transactions keep moving"
+    },
+    {
+      "topic": "账户迁移基础设施：SETCODEFROM 收紧，Frame 交易继续打磨",
+      "title": "EIP-8141 PR #12714",
+      "note": "Frame 交易：EIP-8141 PR #12714（lightclient，2026-12-03 05:34 更新，仍未合并）继续推进 PROOF Frame 模式，把 leanSPHINCS 作为协议验证器；EIP-8141 PR #12776（Mannan-Goyal，2026-12-02 12:48 更新）只改措辞：异常 halt 和 revert 一样回滚 approval 上下文（payer、sender_approved）。",
+      "url": "https://github.com/ethereum/EIPs/pull/12714",
+      "date": "2026-12-03",
+      "title_en": "EIP-8141 PR #12714",
+      "note_en": "Frame transactions: EIP-8141 PR #12714 (lightclient, updated 2026-12-03 05:34, still not merged) keeps developing the PROOF frame mode with leanSPHINCS as a protocol verifier. EIP-8141 PR #12776 (Mannan-Goyal, updated 2026-12-02 12:48) is wording only: an exceptional halt rolls back the approval context (payer, sender_approved) just like a revert.",
+      "topic_en": "Account migration infrastructure: SETCODEFROM tightens, frame transactions keep moving"
+    },
+    {
+      "topic": "账户迁移基础设施：SETCODEFROM 收紧，Frame 交易继续打磨",
+      "title": "EIP-8141 PR #12776",
+      "note": "Frame 交易：EIP-8141 PR #12714（lightclient，2026-12-03 05:34 更新，仍未合并）继续推进 PROOF Frame 模式，把 leanSPHINCS 作为协议验证器；EIP-8141 PR #12776（Mannan-Goyal，2026-12-02 12:48 更新）只改措辞：异常 halt 和 revert 一样回滚 approval 上下文（payer、sender_approved）。",
+      "url": "https://github.com/ethereum/EIPs/pull/12776",
+      "date": "2026-12-03",
+      "title_en": "EIP-8141 PR #12776",
+      "note_en": "Frame transactions: EIP-8141 PR #12714 (lightclient, updated 2026-12-03 05:34, still not merged) keeps developing the PROOF frame mode with leanSPHINCS as a protocol verifier. EIP-8141 PR #12776 (Mannan-Goyal, updated 2026-12-02 12:48) is wording only: an exceptional halt rolls back the approval context (payer, sender_approved) just like a revert.",
+      "topic_en": "Account migration infrastructure: SETCODEFROM tightens, frame transactions keep moving"
+    },
+    {
+      "topic": "账户迁移基础设施：SETCODEFROM 收紧，Frame 交易继续打磨",
+      "title": "ERC-8373 PR #2266",
+      "note": "后量子密钥绑定：ERC-8373 PR #2266（2026-12-02 19:41 合并）加入签名验证规则、成员格式和恢复相关条目，授权部分仍搁置。",
+      "url": "https://github.com/ethereum/ERCs/pull/2266",
+      "date": "2026-12-02",
+      "title_en": "ERC-8373 PR #2266",
+      "note_en": "Post-quantum key binding: ERC-8373 PR #2266 (merged 2026-12-02 19:41) adds signature verification rules, member formats and recovery items; the authorization half stays on hold.",
+      "topic_en": "Account migration infrastructure: SETCODEFROM tightens, frame transactions keep moving"
+    },
+    {
+      "topic": "Gas 与调用语义：EIP-1930 复活，回应 EIP-8037 的副作用",
+      "title": "EIP-1930 PR #12791",
+      "note": "（wighawag，2026-12-02 20:42 创建，12-03 04:38 更新）与 Magicians 讨论帖（2026-12-02 20:36）：新增 STRICTCALL、STRICTDELEGATECALL、STRICTSTATICCALL（暂定 0xe0 到 0xe2）。在扣除调用自身的费用后，若按 EIP-150 的 63/64 规则转发不了要求的 gas，调用方直接按 out of gas halt。在 EIP-8037 下保证的是执行 gas，state gas reservoir 照常在其上转发。",
+      "url": "https://github.com/ethereum/EIPs/pull/12791",
+      "date": "2026-12-02",
+      "title_en": "EIP-1930 PR #12791",
+      "note_en": "(wighawag, opened 2026-12-02 20:42, updated 12-03 04:38) and the Magicians thread (2026-12-02 20:36): adds STRICTCALL, STRICTDELEGATECALL and STRICTSTATICCALL (provisionally 0xe0 to 0xe2). If, after the call's own charges, the caller cannot forward the requested gas under EIP-150's 63/64 rule, the calling frame halts as out of gas. Under EIP-8037 the guarantee covers execution gas, and the state-gas reservoir is forwarded on top as it is today.",
+      "topic_en": "Gas and call semantics: EIP-1930 returns to answer side effects of EIP-8037"
+    },
+    {
+      "topic": "Gas 与调用语义：EIP-1930 复活，回应 EIP-8037 的副作用",
+      "title": "Magicians 讨论帖",
+      "note": "EIP-1930 PR #12791（wighawag，2026-12-02 20:42 创建，12-03 04:38 更新）与 Magicians 讨论帖（2026-12-02 20:36）：新增 STRICTCALL、STRICTDELEGATECALL、STRICTSTATICCALL（暂定 0xe0 到 0xe2）。在扣除调用自身的费用后，若按 EIP-150 的 63/64 规则转发不了要求的 gas，调用方直接按 out of gas halt。在 EIP-8037 下保证的是执行 gas，state gas reservoir 照常在其上转发。",
+      "url": "https://ethereum-magicians.org/t/eip-1930-strict-gas-semantics-for-call-variant/30585",
+      "date": "2026-12-02",
+      "title_en": "Magicians thread",
+      "note_en": "EIP-1930 PR #12791 (wighawag, opened 2026-12-02 20:42, updated 12-03 04:38) and the Magicians thread (2026-12-02 20:36): adds STRICTCALL, STRICTDELEGATECALL and STRICTSTATICCALL (provisionally 0xe0 to 0xe2). If, after the call's own charges, the caller cannot forward the requested gas under EIP-150's 63/64 rule, the calling frame halts as out of gas. Under EIP-8037 the guarantee covers execution gas, and the state-gas reservoir is forwarded on top as it is today.",
+      "topic_en": "Gas and call semantics: EIP-1930 returns to answer side effects of EIP-8037"
+    },
+    {
+      "topic": "Gas 与调用语义：EIP-1930 复活，回应 EIP-8037 的副作用",
+      "title": "wighawag 更新",
+      "note": "（2026-12-03 02:21）：EIP-8141 Frame 交易里 state gas 只来自签名者选择的每帧预算，因此在别人的 Frame 交易里提交元交易时，被调用方可能拿到全部 gas 却在第一次 state 收费就 halt。新版本让 STRICTCALL 额外携带 state_gas 要求，对照帧的 state_gas_left 检查。",
+      "url": "https://ethereum-magicians.org/t/eip-1930-strict-gas-semantics-for-call-variant/30585/5",
+      "date": "2026-12-03",
+      "title_en": "wighawag's update",
+      "note_en": "(2026-12-03 02:21): in EIP-8141 frame transactions, state gas comes only from a per-frame budget chosen by the signer, so a meta-transaction inside someone else's frame transaction could get its full gas and still halt on its first state charge. The new version gives STRICTCALL an extra state_gas requirement, checked against the frame's state_gas_left.",
+      "topic_en": "Gas and call semantics: EIP-1930 returns to answer side effects of EIP-8037"
+    },
+    {
+      "topic": "Gas 与调用语义：EIP-1930 复活，回应 EIP-8037 的副作用",
+      "title": "Ethlabs 的 Glamsterdam 立场帖",
+      "note": "（middlemarch，2026-12-02 21:33）追问 EIP-8037 对调用不可信合约的 try/catch 模式造成的问题该怎么修；wighawag 回答（12-03 01:31）STRICTCALL 加 EIP-8456（CALLSTATUS）可以区分“gas 不够”和“被调用方失败”；middlemarch 整理了各方案的对比（04:54），指出每帧额度方案必须与 8037 一起上线，STRICTCALL 可以后加。",
+      "url": "https://ethereum-magicians.org/t/ethlabs-position-on-glamsterdam/30518/2",
+      "date": "2026-12-02",
+      "title_en": "Ethlabs Glamsterdam position thread",
+      "note_en": "In the Ethlabs Glamsterdam position thread (middlemarch, 2026-12-02 21:33), a reader asked how to fix the trouble EIP-8037 causes for try/catch around calls into untrusted contracts. wighawag answered (12-03 01:31) that STRICTCALL plus EIP-8456 (CALLSTATUS) can tell \"not enough gas\" apart from \"the callee failed\", and middlemarch laid out a comparison of the options (04:54), noting that a per-frame allowance would have to ship with 8037 while STRICTCALL can come later.",
+      "topic_en": "Gas and call semantics: EIP-1930 returns to answer side effects of EIP-8037"
+    },
+    {
+      "topic": "Gas 与调用语义：EIP-1930 复活，回应 EIP-8037 的副作用",
+      "title": "wighawag 回答",
+      "note": "Ethlabs 的 Glamsterdam 立场帖（middlemarch，2026-12-02 21:33）追问 EIP-8037 对调用不可信合约的 try/catch 模式造成的问题该怎么修；wighawag 回答（12-03 01:31）STRICTCALL 加 EIP-8456（CALLSTATUS）可以区分“gas 不够”和“被调用方失败”；middlemarch 整理了各方案的对比（04:54），指出每帧额度方案必须与 8037 一起上线，STRICTCALL 可以后加。",
+      "url": "https://ethereum-magicians.org/t/ethlabs-position-on-glamsterdam/30518/3",
+      "date": "2026-12-02",
+      "title_en": "wighawag answered",
+      "note_en": "In the Ethlabs Glamsterdam position thread (middlemarch, 2026-12-02 21:33), a reader asked how to fix the trouble EIP-8037 causes for try/catch around calls into untrusted contracts. wighawag answered (12-03 01:31) that STRICTCALL plus EIP-8456 (CALLSTATUS) can tell \"not enough gas\" apart from \"the callee failed\", and middlemarch laid out a comparison of the options (04:54), noting that a per-frame allowance would have to ship with 8037 while STRICTCALL can come later.",
+      "topic_en": "Gas and call semantics: EIP-1930 returns to answer side effects of EIP-8037"
+    },
+    {
+      "topic": "Gas 与调用语义：EIP-1930 复活，回应 EIP-8037 的副作用",
+      "title": "middlemarch 整理了各方案的对比",
+      "note": "Ethlabs 的 Glamsterdam 立场帖（middlemarch，2026-12-02 21:33）追问 EIP-8037 对调用不可信合约的 try/catch 模式造成的问题该怎么修；wighawag 回答（12-03 01:31）STRICTCALL 加 EIP-8456（CALLSTATUS）可以区分“gas 不够”和“被调用方失败”；middlemarch 整理了各方案的对比（04:54），指出每帧额度方案必须与 8037 一起上线，STRICTCALL 可以后加。",
+      "url": "https://ethereum-magicians.org/t/ethlabs-position-on-glamsterdam/30518/5",
+      "date": "2026-12-02",
+      "title_en": "middlemarch laid out a comparison of the options",
+      "note_en": "In the Ethlabs Glamsterdam position thread (middlemarch, 2026-12-02 21:33), a reader asked how to fix the trouble EIP-8037 causes for try/catch around calls into untrusted contracts. wighawag answered (12-03 01:31) that STRICTCALL plus EIP-8456 (CALLSTATUS) can tell \"not enough gas\" apart from \"the callee failed\", and middlemarch laid out a comparison of the options (04:54), noting that a per-frame allowance would have to ship with 8037 while STRICTCALL can come later.",
+      "topic_en": "Gas and call semantics: EIP-1930 returns to answer side effects of EIP-8037"
+    },
+    {
+      "topic": "Gas 与调用语义：EIP-1930 复活，回应 EIP-8037 的副作用",
+      "title": "EIP-8037 PR #12573",
+      "note": "（flcl42，2026-12-02 20:48 更新，EIP 处于 Last Call）：补充 revert 和异常 halt 时 state gas reservoir 恢复的说明，以及 CALL 转发全部剩余 reservoir 对检查剩余 gas 的调用方的影响。",
+      "url": "https://github.com/ethereum/EIPs/pull/12573",
+      "date": "2026-12-02",
+      "title_en": "EIP-8037 PR #12573",
+      "note_en": "(flcl42, updated 2026-12-02 20:48; the EIP is in Last Call): documents how the state-gas reservoir is restored on revert and exceptional halt, and how CALL forwarding the full remaining reservoir affects callers that inspect remaining gas.",
+      "topic_en": "Gas and call semantics: EIP-1930 returns to answer side effects of EIP-8037"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ETHBEAT 审查 Ambire 7.0 内置的 Privacy Pools v1",
+      "note": "隐私钱包审查：ETHBEAT 审查 Ambire 7.0 内置的 Privacy Pools v1（2026-12-02 17:20），评价是“好的开始，有几处可修的泄露”：默认情况下钱包 RPC 会读到你的公开账户，并在你输入时拿到隐私转账的收款方，一个服务器就能把存入账户和提款去向对上。用法：在 Ambire 里设置自己的节点。",
+      "url": "https://x.com/ethbeat_org/status/2128071828111241331",
+      "date": "2026-12-02",
+      "title_en": "ETHBEAT reviewed the Privacy Pools v1 integration in Ambire 7.0",
+      "note_en": "Privacy wallet review: ETHBEAT reviewed the Privacy Pools v1 integration in Ambire 7.0 (2026-12-02 17:20) and called it a strong start with a few fixable leaks. By default the wallet's RPC sees your public accounts and the recipient of a private send as you type it, so one server can link the depositing account to where the withdrawal goes. What to do: set your own node in Ambire.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "默认情况下",
+      "note": "隐私钱包审查：ETHBEAT 审查 Ambire 7.0 内置的 Privacy Pools v1（2026-12-02 17:20），评价是“好的开始，有几处可修的泄露”：默认情况下钱包 RPC 会读到你的公开账户，并在你输入时拿到隐私转账的收款方，一个服务器就能把存入账户和提款去向对上。用法：在 Ambire 里设置自己的节点。",
+      "url": "https://x.com/ethbeat_org/status/2128071834184622118",
+      "date": "2026-12-02",
+      "title_en": "By default",
+      "note_en": "Privacy wallet review: ETHBEAT reviewed the Privacy Pools v1 integration in Ambire 7.0 (2026-12-02 17:20) and called it a strong start with a few fixable leaks. By default the wallet's RPC sees your public accounts and the recipient of a private send as you type it, so one server can link the depositing account to where the withdrawal goes. What to do: set your own node in Ambire.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-7805 PR #12723",
+      "note": "FOCIL：EIP-7805 PR #12723（soispoke，2026-12-02 17:27 合并）允许 builder 跳过按字节放不下的 IL 交易；后续 PR #12789（nerolation，18:54 创建）把大小检查拆成 EL 和 CL 两项，各自对照自己的上限。",
+      "url": "https://github.com/ethereum/EIPs/pull/12723",
+      "date": "2026-12-02",
+      "title_en": "EIP-7805 PR #12723",
+      "note_en": "FOCIL: EIP-7805 PR #12723 (soispoke, merged 2026-12-02 17:27) lets builders skip IL transactions that don't fit by size. The follow-up PR #12789 (nerolation, opened 18:54) splits the size check into separate EL and CL checks, each against its own limit.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "PR #12789",
+      "note": "FOCIL：EIP-7805 PR #12723（soispoke，2026-12-02 17:27 合并）允许 builder 跳过按字节放不下的 IL 交易；后续 PR #12789（nerolation，18:54 创建）把大小检查拆成 EL 和 CL 两项，各自对照自己的上限。",
+      "url": "https://github.com/ethereum/EIPs/pull/12789",
+      "date": "2026-12-02",
+      "title_en": "PR #12789",
+      "note_en": "FOCIL: EIP-7805 PR #12723 (soispoke, merged 2026-12-02 17:27) lets builders skip IL transactions that don't fit by size. The follow-up PR #12789 (nerolation, opened 18:54) splits the size check into separate EL and CL checks, each against its own limit.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-7928 PR #12788",
+      "note": "BAL：EIP-7928 PR #12788（12:52 合并）和 PR #12620（12:36 合并）收紧区块级访问列表的记录规则措辞。",
+      "url": "https://github.com/ethereum/EIPs/pull/12788",
+      "date": "2026-12-03",
+      "title_en": "EIP-7928 PR #12788",
+      "note_en": "BALs: EIP-7928 PR #12788 (merged 12:52) and PR #12620 (merged 12:36) tighten the wording of block-level access list recording rules.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "PR #12620",
+      "note": "BAL：EIP-7928 PR #12788（12:52 合并）和 PR #12620（12:36 合并）收紧区块级访问列表的记录规则措辞。",
+      "url": "https://github.com/ethereum/EIPs/pull/12620",
+      "date": "2026-12-03",
+      "title_en": "PR #12620",
+      "note_en": "BALs: EIP-7928 PR #12788 (merged 12:52) and PR #12620 (merged 12:36) tighten the wording of block-level access list recording rules.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ERC-7730 PR #2270",
+      "note": "钱包明文签名：ERC-7730 PR #2270（melanciani，2026-12-02 21:22 创建）发布 2.1.1，澄清 metadata.maps 键匹配，影响硬件钱包和钱包的 clear signing 显示。",
+      "url": "https://github.com/ethereum/ERCs/pull/2270",
+      "date": "2026-12-02",
+      "title_en": "ERC-7730 PR #2270",
+      "note_en": "Wallet clear signing: ERC-7730 PR #2270 (melanciani, opened 2026-12-02 21:22) releases 2.1.1, clarifying metadata.maps key matching, which affects how hardware and software wallets display clear-signing data.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Nethermind 提议对其 zkEVM 做从规范到机器码的形式化验证",
+      "note": "zkEVM 安全：Nethermind 提议对其 zkEVM 做从规范到机器码的形式化验证（2026-12-02 19:48），项目在 TheDAO Security 投票中，投票截止 12 月 3 日。",
+      "url": "https://x.com/Nethermind/status/2128109019390759356",
+      "date": "2026-12-02",
+      "title_en": "Nethermind proposed formally verifying its zkEVM from spec down to machine code",
+      "note_en": "ZkEVM security: Nethermind proposed formally verifying its zkEVM from spec down to machine code (2026-12-02 19:48). The project is on TheDAO Security ballot, with voting closing on December 3.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "zkSecurity 测试 11 个 AI 模型找 50 个真实密码学 bug",
+      "note": "AI 审计：zkSecurity 测试 11 个 AI 模型找 50 个真实密码学 bug（2026-12-03 03:33），汇总后覆盖 40 个，单个模型三次运行结果不稳定，“没发现问题”不能当作安全证明。",
+      "url": "https://x.com/zksecurityXYZ/status/2128226141727338631",
+      "date": "2026-12-03",
+      "title_en": "zkSecurity tested 11 AI models on 50 real cryptography bugs",
+      "note_en": "AI auditing: zkSecurity tested 11 AI models on 50 real cryptography bugs (2026-12-03 03:33). Pooled together they found 40, single models were inconsistent across three runs, and a clean report should not be read as proof of safety.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EEZ 称 Erigon 节点已能在 Chiado 测试网跟随 EEZ",
+      "note": "Native rollup：EEZ 称 Erigon 节点已能在 Chiado 测试网跟随 EEZ（2026-12-02 19:20），从 L1 数据重建链并对照结算的 state root；colibri.stateless 也能验证 EEZ rollup（2026-12-03 00:01）。",
+      "url": "https://x.com/etheconomiczone/status/2128101911861543076",
+      "date": "2026-12-02",
+      "title_en": "EEZ says an Erigon node can now follow EEZ on the Chiado testnet",
+      "note_en": "Native rollups: EEZ says an Erigon node can now follow EEZ on the Chiado testnet (2026-12-02 19:20), rebuilding the chain from L1 data and checking it against the settled state root, and colibri.stateless now verifies EEZ rollups (2026-12-03 00:01).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "colibri.stateless 也能验证 EEZ rollup",
+      "note": "Native rollup：EEZ 称 Erigon 节点已能在 Chiado 测试网跟随 EEZ（2026-12-02 19:20），从 L1 数据重建链并对照结算的 state root；colibri.stateless 也能验证 EEZ rollup（2026-12-03 00:01）。",
+      "url": "https://x.com/etheconomiczone/status/2128172633787367554",
+      "date": "2026-12-02",
+      "title_en": "colibri.stateless now verifies EEZ rollups",
+      "note_en": "Native rollups: EEZ says an Erigon node can now follow EEZ on the Chiado testnet (2026-12-02 19:20), rebuilding the chain from L1 data and checking it against the settled state root, and colibri.stateless now verifies EEZ rollups (2026-12-03 00:01).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "PR #2273",
+      "note": "ERC 批量更新：priors-agents 一组草案（ERC-8458 到 ERC-8467）的评审修改在 2026-12-03 04:02 到 04:16 间合并，例如 PR #2273。草案合并不代表被采纳。",
+      "url": "https://github.com/ethereum/ERCs/pull/2273",
+      "date": "2026-12-03",
+      "title_en": "PR #2273",
+      "note_en": "ERC batch: review edits to a set of priors-agents drafts (ERC-8458 to ERC-8467) were merged between 2026-12-03 04:02 and 04:16, for example PR #2273. A merged draft is not an adopted standard.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "donnoh.gwei 分享 200M gas 上限竞猜的统计",
+      "note": "Gas 上限竞猜：donnoh.gwei 分享 200M gas 上限竞猜的统计（2026-12-02 18:40），已有 22 个竞猜。",
+      "url": "https://x.com/donnoh_eth/status/2128091972162499064",
+      "date": "2026-12-02",
+      "title_en": "donnoh.gwei shared stats for the 200M gas limit guessing game",
+      "note_en": "Gas limit guessing game: donnoh.gwei shared stats for the 200M gas limit guessing game (2026-12-02 18:40) after 22 guesses.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Vitalik",
+      "note": "（2026-12-03 07:23）要求公开科学：不要含糊发帖，至少说清哪些算法受影响。",
+      "url": "https://x.com/VitalikButerin/status/2128284044098220408",
+      "date": "2026-12-03",
+      "title_en": "Vitalik",
+      "note_en": "(2026-12-03 07:23) asked for open science: no vagueposting, and at least say which algorithms are affected.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Georgios Konstantopoulos（gakonst）",
+      "note": "（2026-12-03 01:39）表示不急于 PQ 迁移，因为不确定 PQ 算法本身没有后门，更想让基础设施保持可升级、做第二个行动者；他还问有没有人在做 ML-DSA passkey（04:21）。",
+      "url": "https://x.com/gakonst/status/2128197428105072971",
+      "date": "2026-12-03",
+      "title_en": "Georgios Konstantopoulos (gakonst)",
+      "note_en": "(2026-12-03 01:39) said he won't rush a PQ migration because he isn't convinced the PQ algorithms themselves aren't backdoored, and would rather keep infrastructure future proof and be a second mover. He also asked whether anyone is working on ML-DSA passkeys (04:21).",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "问有没有人在做 ML-DSA passkey",
+      "note": "Georgios Konstantopoulos（gakonst）（2026-12-03 01:39）表示不急于 PQ 迁移，因为不确定 PQ 算法本身没有后门，更想让基础设施保持可升级、做第二个行动者；他还问有没有人在做 ML-DSA passkey（04:21）。",
+      "url": "https://x.com/gakonst/status/2128238173050556689",
+      "date": "2026-12-03",
+      "title_en": "asked whether anyone is working on ML-DSA passkeys",
+      "note_en": "Georgios Konstantopoulos (gakonst) (2026-12-03 01:39) said he won't rush a PQ migration because he isn't convinced the PQ algorithms themselves aren't backdoored, and would rather keep infrastructure future proof and be a second mover. He also asked whether anyone is working on ML-DSA passkeys (04:21).",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Dankrad Feist",
+      "note": "（2026-12-03 03:45）以 Tempo 为例称可配置账户（可增删密钥、配置多签）就是密码敏捷性。",
+      "url": "https://x.com/dankrad/status/2128229127874380187",
+      "date": "2026-12-03",
+      "title_en": "Dankrad Feist",
+      "note_en": "(2026-12-03 03:45) pointed to Tempo, arguing that configurable accounts (add and remove keys, set up multisigs) are what crypto agility means.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Thomas Coratger 转述 zkSecurity 长文",
+      "note": "（2026-12-02 17:17）：已标准化的方案尚未在实际参数下被攻破，近期 AI 辅助的格攻击是渐近的而非实用的，建议“不要恐慌切换”，同时做好密码敏捷性和混合 PQ。",
+      "url": "https://x.com/tcoratger/status/2128070973610250331",
+      "date": "2026-12-02",
+      "title_en": "Thomas Coratger summarized a zkSecurity essay",
+      "note_en": "(2026-12-02 17:17): no standardized scheme has been broken at real-world parameters, recent AI-assisted lattice attacks are asymptotic rather than practical, so don't panic-switch, but build for crypto agility and keep moving to hybrid PQ.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Eli Ben-Sasson",
+      "note": "（2026-12-03 01:49）称“基于配对的 SNARK 出局，STARK 上场”；donnoh.gwei 调侃（03:01）“了解 NSA 的话，我们应该保留椭圆曲线”。",
+      "url": "https://x.com/EliBenSasson/status/2128199948261040470",
+      "date": "2026-12-03",
+      "title_en": "Eli Ben-Sasson",
+      "note_en": "(2026-12-03 01:49) wrote \"Pairing based SNARKs out, STARKs in\", while donnoh.gwei joked (03:01) that \"knowing the NSA we should keep elliptic curves\".",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "donnoh.gwei 调侃",
+      "note": "Eli Ben-Sasson（2026-12-03 01:49）称“基于配对的 SNARK 出局，STARK 上场”；donnoh.gwei 调侃（03:01）“了解 NSA 的话，我们应该保留椭圆曲线”。",
+      "url": "https://x.com/donnoh_eth/status/2128217987748680161",
+      "date": "2026-12-03",
+      "title_en": "donnoh.gwei joked",
+      "note_en": "Eli Ben-Sasson (2026-12-03 01:49) wrote \"Pairing based SNARKs out, STARKs in\", while donnoh.gwei joked (03:01) that \"knowing the NSA we should keep elliptic curves\".",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Lefteris Karapetsas",
+      "note": "（2026-12-03 05:56）同样要求给出具体行动而不是制造恐慌；Zooko（03:43）称 Zcash 正在开会讨论如何应对。",
+      "url": "https://x.com/LefterisJP/status/2128261998538596612",
+      "date": "2026-12-03",
+      "title_en": "Lefteris Karapetsas",
+      "note_en": "(2026-12-03 05:56) also asked for concrete actions instead of fear, and Zooko (03:43) said Zcash cryptographers were on a call working out how to respond.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Zooko",
+      "note": "Lefteris Karapetsas（2026-12-03 05:56）同样要求给出具体行动而不是制造恐慌；Zooko（03:43）称 Zcash 正在开会讨论如何应对。",
+      "url": "https://x.com/zooko/status/2128228639380791622",
+      "date": "2026-12-03",
+      "title_en": "Zooko",
+      "note_en": "Lefteris Karapetsas (2026-12-03 05:56) also asked for concrete actions instead of fear, and Zooko (03:43) said Zcash cryptographers were on a call working out how to respond.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "ansgar.eth",
+      "note": "（2026-12-03 01:43）等人称赞 Justin Drake 对量子与 AI 威胁的预见。",
+      "url": "https://x.com/adietrichs/status/2128198342756929960",
+      "date": "2026-12-03",
+      "title_en": "ansgar.eth",
+      "note_en": "(2026-12-03 01:43) and others praised Justin Drake's foresight on quantum and AI threats.",
+      "topic_en": "Community"
+    }
+  ],
+  "image": {
+    "source_url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
+    "credit": "The Record from Recorded Future News",
+    "local_path": "assets/2026-12-03.jpg",
+    "credit_en": "The Record from Recorded Future News"
+  },
+  "keywords_en": [
+    "NSA post-quantum warning",
+    "EF 2027 PQ goal",
+    "EIP-8298 SETCODEFROM",
+    "EIP-1930 STRICTCALL",
+    "WOOF proof broadcast"
+  ],
+  "summary_en": "On December 2 the NSA, CISA and ONCD said frontier AI companies had disclosed discoveries that affect some cryptography in use today, and the NSA told national security systems to speed up their move to post-quantum cryptography right away. The Ethereum Foundation then said it is putting its full weight behind getting Ethereum to PQ security before the end of 2027. On the account side, EIP-8298 (SETCODEFROM) reached a tentative final version for devnet-3 that lets only an account's own code replace its code; on gas, EIP-1930 is back in Draft, using STRICTCALL to ease the try/catch problems EIP-8037 creates."
+}
