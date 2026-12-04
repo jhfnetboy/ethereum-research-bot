@@ -35,6 +35,12 @@ DEPLOY=1
 if [[ "${1:-}" == "--no-deploy" ]]; then DEPLOY=0; shift; fi
 MSG="${1:-update $(TZ=Asia/Bangkok date +%F)}"
 
+# Mirror only paths that exist in the source, so optional dirs (briefing/, docs/) do not break tar.
+MIRROR_PATHS=()
+for p in .gitignore site reports briefing docs; do
+  [[ -e "$SRC_ROOT/$p" ]] && MIRROR_PATHS+=("$p")
+done
+
 if [[ ! -d "$GIT_DIR" ]]; then
   echo "git dir not found: $GIT_DIR" >&2; exit 1
 fi
@@ -48,7 +54,7 @@ mkdir -p "$BUILD_ROOT"
 timeout "$COPY_TIMEOUT" tar -C "$SRC_ROOT" \
     --exclude='site/dist' --exclude='site/docs' --exclude='site/workers' \
     --exclude='__pycache__' --exclude='.wrangler' --exclude='node_modules' \
-    -cf - .gitignore site reports \
+    -cf - "${MIRROR_PATHS[@]}" \
   | tar -C "$BUILD_ROOT" -xf -
 export GIT_WORK_TREE="$BUILD_ROOT"
 SITE_DIR="$BUILD_ROOT/site"

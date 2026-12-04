@@ -1,8 +1,10 @@
-# Whitelist: only the site source and the daily reports are published.
+# Whitelist: only the site source, the daily reports, the briefing JSON and docs are published.
 /*
 !/.gitignore
 !/site/
 !/reports/
+!/briefing/
+!/docs/
 
 # Never commit build output, secrets, or private notes.
 /site/dist/

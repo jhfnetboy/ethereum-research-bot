@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-04",
+  "domain": "ethereum",
+  "items": [
+    {
+      "title": "ACDE #250：FOCIL 出局",
+      "one_liner": "FOCIL 作者撤回支持，客户端同意将其移出 Hegotá，Hegotá 倾向后量子优先的最小分叉。",
+      "detail": "会议摘要显示，Glamsterdam 主网暂定 2027 年 1 月 26 日（Epoch 505600），前提是 Hoodi 12 月 15 日分叉顺利；Hegotá 范围目标两周内确定，正式移除 FOCIL 留待下周 ACDC 确认。",
+      "source_url": "https://ethereum-magicians.org/t/30463",
+      "published_at": "2026-12-03T17:06:19Z",
+      "tags": [
+        "acd"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "title": "三种退役 ECDSA 密钥方案",
+      "one_liner": "EIP-8141、8298、7851 各有 PR：一次操作停用 ECDSA 密钥并绑定新密钥。",
+      "detail": "分别走 Frame 交易默认代码、SETCODEFROM 和带 key hash 的委托指示符。ethPandaOps 建议 bogota-devnet-3 于 12 月 7 日按 SETCODEFROM 当前版本启动，另两个方案留到 devnet-4 评估。",
+      "source_url": "https://github.com/ethereum/EIPs/pull/12803",
+      "published_at": "2026-12-03T19:35:55Z",
+      "tags": [
+        "eip",
+        "account-abstraction"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "title": "EIP-8530：XMSS 替换 BLS",
+      "one_liner": "EIP-8530 以 Draft 合并，共识层用 XMSS 替换 BLS，聚合改用 STARK。",
+      "detail": "配套的 EIP-8483 定义后量子材料预注册。分叉时未通过 EIP-8483 注册的验证者会被退出。pq-devnet-2 目标 12 月 8 日启动，从创世起就是后量子，规模 65,536 个验证者。",
+      "source_url": "https://github.com/ethereum/EIPs/pull/12801",
+      "published_at": "2026-12-03T16:08:48Z",
+      "tags": [
+        "eip"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "title": "量子攻击可缩小 Tornado 匿名集",
+      "one_liner": "量子攻击者可判断 Tornado 承诺与 nullifier 关联，作者估匿名集缩小约 7 倍。",
+      "detail": "作者估算，忽略交叉攻击和已有启发式时，这种攻击已能让 Tornado Cash 的匿名集缩小约 7 倍。依赖 BN254 或 Baby Jubjub 的隐私工具存在现在收集、以后解密的风险。",
+      "source_url": "https://ethresear.ch/t/a-quantum-adversary-shrinks-tornado-cash-anonymity-set-by-7x",
+      "published_at": "2026-12-03T13:54:33Z",
+      "tags": [
+        "ethresear-ch"
+      ],
+      "confidence": "verified"
+    }
+  ]
+}

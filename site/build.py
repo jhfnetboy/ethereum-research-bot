@@ -1415,6 +1415,12 @@ def main() -> int:
     write(out_dir / "sitemap.xml", render_sitemap(public, sitemap_paths))
     write(out_dir / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {public}/sitemap.xml\n")
 
+    # 每日简报 JSON（Sin90 briefing 规范，domain=ethereum）：../briefing/YYYY-MM-DD.json -> dist/briefing/
+    sys.path.insert(0, str(here))
+    from emit_briefing import emit_briefing  # noqa: E402
+
+    emit_briefing(here.parent / "briefing", out_dir, domain="ethereum")
+
     files = sum(1 for p in out_dir.rglob("*") if p.is_file())
     size = sum(p.stat().st_size for p in out_dir.rglob("*") if p.is_file())
     print(f"built {len(days)} day(s) x {len(LANG_ORDER)} languages, {total_pages} index page(s) each, "
