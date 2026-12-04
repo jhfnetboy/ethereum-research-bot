@@ -68,6 +68,7 @@
 - `site/preview.png`：站点预览截图。
 - `docs/handoff-from-ethereum-research-bot.md`：Ethereum Research Bot 2026-12-04 交接说明原文（文首有现行流程更正）。
 - `docs/backfill-progress.md`：一年回填进度副本（原在旧 store 根目录 `backfill-work/progress.md`，未打进源目录 tar）。
+- `docs/chat-archive/`：聊天里的长文分析原文（CROPS 徽章验证、leanETH 讲解、理想账户独立审稿），避免删除原 bot 后丢失。
 
 ## 10. 文件核对（2026-12-04，Asia/Bangkok UTC+7）
 
