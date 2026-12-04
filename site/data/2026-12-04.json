@@ -1,0 +1,607 @@
+{
+  "date": "2026-12-04",
+  "keywords": [
+    "Hegotá 转向 PQ",
+    "FOCIL 撤出 Hegotá",
+    "Glamsterdam 主网 1 月 26 日",
+    "ECDSA 密钥退役",
+    "EIP-8530 XMSS"
+  ],
+  "summary": "12 月 3 日的 ACDE #250 上，FOCIL 作者撤回对其作为 Hegotá 头牌 EIP 的支持，在场的六个 EL 客户端团队都同意移除，Hegotá 倾向缩成以 PQ 为核心的最小分叉，两周内定范围；Glamsterdam 主网暂定 2027 年 1 月 26 日。Justin Drake 称前沿 AI 已找到更快的椭圆曲线离散对数经典攻击（具体运行时间未公开），建议托管方在 8 到 12 周内迁移。账户侧同时出现三种“退役 ECDSA 密钥”的设计，共识层用 XMSS 替换 BLS 的 EIP-8530 以 Draft 合并。",
+  "items": [
+    {
+      "topic": "Hegotá 让位于 PQ：FOCIL 撤出，Glamsterdam 主网定档",
+      "title": "soispoke 的声明",
+      "note": "（2026-12-04 00:43）：他此前主张 2028 年底前完成 PQAI，但过去 24 小时让他相信 AI 实验室找到了更快的椭圆曲线离散对数经典攻击（尚未公开证实），因此正式撤回对 FOCIL 进入 Hegotá 的支持。他列出受影响的部分：EL 的 ECDSA 交易签名（secp256k1），CL 验证者的 BLS 签名（BLS12-381），blob 的 KZG 承诺（BLS12-381），以及许多基于 BN254 的 ZK 隐私池。他说 FOCIL 的工作会用于将来的 PQ FOCIL。以太坊基金会（2026-12-04 00:55）转发并致谢。",
+      "url": "https://x.com/soispoke/status/2128545770865655841",
+      "date": "2026-12-04",
+      "title_en": "soispoke's statement",
+      "note_en": "(2026-12-04 00:43): he had argued for shipping PQAI by the end of 2028, but the past 24 hours convinced him that AI labs have found a faster classical attack on elliptic curve discrete log (not publicly confirmed), so he formally withdrew his support for putting FOCIL in Hegotá. He listed what is exposed: ECDSA transaction signatures on the EL (secp256k1), validator BLS signatures on the CL (BLS12-381), KZG commitments for blobs (BLS12-381), and many ZK privacy pools built on BN254. He said the FOCIL work will feed into a future PQ FOCIL. The Ethereum Foundation (2026-12-04 00:55) shared it with thanks.",
+      "topic_en": "Hegotá makes way for PQ: FOCIL is out, Glamsterdam mainnet gets a date"
+    },
+    {
+      "topic": "Hegotá 让位于 PQ：FOCIL 撤出，Glamsterdam 主网定档",
+      "title": "以太坊基金会",
+      "note": "soispoke 的声明（2026-12-04 00:43）：他此前主张 2028 年底前完成 PQAI，但过去 24 小时让他相信 AI 实验室找到了更快的椭圆曲线离散对数经典攻击（尚未公开证实），因此正式撤回对 FOCIL 进入 Hegotá 的支持。他列出受影响的部分：EL 的 ECDSA 交易签名（secp256k1），CL 验证者的 BLS 签名（BLS12-381），blob 的 KZG 承诺（BLS12-381），以及许多基于 BN254 的 ZK 隐私池。他说 FOCIL 的工作会用于将来的 PQ FOCIL。以太坊基金会（2026-12-04 00:55）转发并致谢。",
+      "url": "https://x.com/ethereumfndn/status/2128548613483876480",
+      "date": "2026-12-04",
+      "title_en": "Ethereum Foundation",
+      "note_en": "Soispoke's statement (2026-12-04 00:43): he had argued for shipping PQAI by the end of 2028, but the past 24 hours convinced him that AI labs have found a faster classical attack on elliptic curve discrete log (not publicly confirmed), so he formally withdrew his support for putting FOCIL in Hegotá. He listed what is exposed: ECDSA transaction signatures on the EL (secp256k1), validator BLS signatures on the CL (BLS12-381), KZG commitments for blobs (BLS12-381), and many ZK privacy pools built on BN254. He said the FOCIL work will feed into a future PQ FOCIL. The Ethereum Foundation (2026-12-04 00:55) shared it with thanks.",
+      "topic_en": "Hegotá makes way for PQ: FOCIL is out, Glamsterdam mainnet gets a date"
+    },
+    {
+      "topic": "Hegotá 让位于 PQ：FOCIL 撤出，Glamsterdam 主网定档",
+      "title": "ACDE #250 会议摘要",
+      "note": "（2026-12-04 00:06）：Ansgar 宣布 Toni（nerolation）和 Mark（wolovim）加入 ACDE 主持；所有在场客户端代表同意从 Hegotá 移除 FOCIL；讨论了是只做最小 PQ 包，还是保留 devnet-3 里已有的 Frame 扩展和 SELFDESTRUCT 移除等 EIP，没有达成最终共识，目标两周内定范围；kevaundray 主张范围最小、尽快上线。会前 kevaundray 提议（2026-12-03 02:15）做一个只改 EL 的最小 PQ 分叉，外加 CL 预注册。",
+      "url": "https://ethereum-magicians.org/t/30463",
+      "date": "2026-12-04",
+      "title_en": "ACDE #250 meeting summary",
+      "note_en": "(2026-12-04 00:06): Ansgar announced that Toni (nerolation) and Mark (wolovim) are joining as ACDE facilitators. Every client representative present agreed to remove FOCIL from Hegotá. The call debated whether to ship only a minimal PQ package or keep EIPs already on devnet-3, such as the frame extensions and SELFDESTRUCT removal. There was no final consensus, and the goal is to settle scope within two weeks; kevaundray pushed for the smallest possible scope to ship fast. Before the call, kevaundray proposed (2026-12-03 02:15) an EL-only fork with the minimum PQ package plus CL preregistration.",
+      "topic_en": "Hegotá makes way for PQ: FOCIL is out, Glamsterdam mainnet gets a date"
+    },
+    {
+      "topic": "Hegotá 让位于 PQ：FOCIL 撤出，Glamsterdam 主网定档",
+      "title": "kevaundray 提议",
+      "note": "ACDE #250 会议摘要（2026-12-04 00:06）：Ansgar 宣布 Toni（nerolation）和 Mark（wolovim）加入 ACDE 主持；所有在场客户端代表同意从 Hegotá 移除 FOCIL；讨论了是只做最小 PQ 包，还是保留 devnet-3 里已有的 Frame 扩展和 SELFDESTRUCT 移除等 EIP，没有达成最终共识，目标两周内定范围；kevaundray 主张范围最小、尽快上线。会前 kevaundray 提议（2026-12-03 02:15）做一个只改 EL 的最小 PQ 分叉，外加 CL 预注册。",
+      "url": "https://github.com/ethereum/pm/issues/2316#issuecomment-7355881731",
+      "date": "2026-12-04",
+      "title_en": "kevaundray proposed",
+      "note_en": "ACDE #250 meeting summary (2026-12-04 00:06): Ansgar announced that Toni (nerolation) and Mark (wolovim) are joining as ACDE facilitators. Every client representative present agreed to remove FOCIL from Hegotá. The call debated whether to ship only a minimal PQ package or keep EIPs already on devnet-3, such as the frame extensions and SELFDESTRUCT removal. There was no final consensus, and the goal is to settle scope within two weeks; kevaundray pushed for the smallest possible scope to ship fast. Before the call, kevaundray proposed (2026-12-03 02:15) an EL-only fork with the minimum PQ package plus CL preregistration.",
+      "topic_en": "Hegotá makes way for PQ: FOCIL is out, Glamsterdam mainnet gets a date"
+    },
+    {
+      "topic": "Hegotá 让位于 PQ：FOCIL 撤出，Glamsterdam 主网定档",
+      "title": "yperbasis 在议程里指出",
+      "note": "会前反对意见：yperbasis 在议程里指出（2026-12-02 20:52）FOCIL 存在选择性审查空间，builder 可以用自有填充交易只留下比目标交易所需略少的 gas，rjl493456442 回复（2026-12-03 20:54）称连续这样做会推高 base fee，成本越来越高。会议摘要还提到 FOCIL 被移除也因其复杂度和尚存的设计问题。",
+      "url": "https://github.com/ethereum/pm/issues/2316",
+      "date": "2026-12-02",
+      "title_en": "yperbasis argued on the agenda",
+      "note_en": "Pushback before the call: yperbasis argued on the agenda (2026-12-02 20:52) that FOCIL leaves room for selective censorship, since a builder can use its own filler transactions to leave just under the gas a target transaction needs. rjl493456442 replied (2026-12-03 20:54) that doing this block after block pushes up the base fee and gets more and more expensive. The meeting summary also cites FOCIL's complexity and open design questions as reasons to drop it.",
+      "topic_en": "Hegotá makes way for PQ: FOCIL is out, Glamsterdam mainnet gets a date"
+    },
+    {
+      "topic": "Hegotá 让位于 PQ：FOCIL 撤出，Glamsterdam 主网定档",
+      "title": "rjl493456442 回复",
+      "note": "会前反对意见：yperbasis 在议程里指出（2026-12-02 20:52）FOCIL 存在选择性审查空间，builder 可以用自有填充交易只留下比目标交易所需略少的 gas，rjl493456442 回复（2026-12-03 20:54）称连续这样做会推高 base fee，成本越来越高。会议摘要还提到 FOCIL 被移除也因其复杂度和尚存的设计问题。",
+      "url": "https://github.com/ethereum/pm/issues/2316",
+      "date": "2026-12-03",
+      "title_en": "rjl493456442 replied",
+      "note_en": "Pushback before the call: yperbasis argued on the agenda (2026-12-02 20:52) that FOCIL leaves room for selective censorship, since a builder can use its own filler transactions to leave just under the gas a target transaction needs. rjl493456442 replied (2026-12-03 20:54) that doing this block after block pushes up the base fee and gets more and more expensive. The meeting summary also cites FOCIL's complexity and open design questions as reasons to drop it.",
+      "topic_en": "Hegotá makes way for PQ: FOCIL is out, Glamsterdam mainnet gets a date"
+    },
+    {
+      "topic": "Hegotá 让位于 PQ：FOCIL 撤出，Glamsterdam 主网定档",
+      "title": "EIPsInsight 纪要",
+      "note": "（2026-12-04 00:21）：三项提案获 Hegotá PFI：EIP-8456（CALLSTATUS）、reservoir 自省 opcode、EIP-1930（STRICTCALL）；EIP-8151（限制 ecRecover）仍有争议，因为可能锁住依赖它的合约里的资金；EIP-7851（SETSELFDELEGATE）被提出作为 SETCODEFROM 的替代。",
+      "url": "https://ethereum-magicians.org/t/30463/4",
+      "date": "2026-12-04",
+      "title_en": "EIPsInsight notes",
+      "note_en": "(2026-12-04 00:21): three proposals were PFI'd for Hegotá: EIP-8456 (CALLSTATUS), a reservoir introspection opcode, and EIP-1930 (STRICTCALL). EIP-8151 (restricting ecRecover) is still contentious because it could lock funds in contracts that depend on it, and EIP-7851 (SETSELFDELEGATE) was raised as an alternative to SETCODEFROM.",
+      "topic_en": "Hegotá makes way for PQ: FOCIL is out, Glamsterdam mainnet gets a date"
+    },
+    {
+      "topic": "Hegotá 让位于 PQ：FOCIL 撤出，Glamsterdam 主网定档",
+      "title": "Trent Van Epps",
+      "note": "Glamsterdam：Jochem 提议主网 2027 年 1 月 26 日（Epoch 505600），以 12 月 15 日 Hoodi 分叉成功为前提；Trent Van Epps（2026-12-03 21:07）称客户端版本应在年底前发布。Nethermind 2.3.0（2026-12-03 13:46）是支持 Hoodi 分叉的版本，升级后不能退回 2.2.2。",
+      "url": "https://x.com/trent_vanepps/status/2128491376153371135",
+      "date": "2026-12-03",
+      "title_en": "Trent Van Epps",
+      "note_en": "Glamsterdam: Jochem proposed a mainnet date of January 26, 2027 (epoch 505600), contingent on a successful Hoodi fork on December 15. Trent Van Epps (2026-12-03 21:07) said client releases should land before the end of the year. Nethermind 2.3.0 (2026-12-03 13:46) is the release that takes nodes through the Hoodi fork, and once you upgrade you cannot go back to 2.2.2.",
+      "topic_en": "Hegotá makes way for PQ: FOCIL is out, Glamsterdam mainnet gets a date"
+    },
+    {
+      "topic": "Hegotá 让位于 PQ：FOCIL 撤出，Glamsterdam 主网定档",
+      "title": "Nethermind 2.3.0",
+      "note": "Glamsterdam：Jochem 提议主网 2027 年 1 月 26 日（Epoch 505600），以 12 月 15 日 Hoodi 分叉成功为前提；Trent Van Epps（2026-12-03 21:07）称客户端版本应在年底前发布。Nethermind 2.3.0（2026-12-03 13:46）是支持 Hoodi 分叉的版本，升级后不能退回 2.2.2。",
+      "url": "https://x.com/Nethermind/status/2128380225209672189",
+      "date": "2026-12-03",
+      "title_en": "Nethermind 2.3.0",
+      "note_en": "Glamsterdam: Jochem proposed a mainnet date of January 26, 2027 (epoch 505600), contingent on a successful Hoodi fork on December 15. Trent Van Epps (2026-12-03 21:07) said client releases should land before the end of the year. Nethermind 2.3.0 (2026-12-03 13:46) is the release that takes nodes through the Hoodi fork, and once you upgrade you cannot go back to 2.2.2.",
+      "topic_en": "Hegotá makes way for PQ: FOCIL is out, Glamsterdam mainnet gets a date"
+    },
+    {
+      "topic": "Hegotá 让位于 PQ：FOCIL 撤出，Glamsterdam 主网定档",
+      "title": "ACDC #193",
+      "note": "12 月 10 日 21:00 的 ACDC #193 对 FOCIL 的 DFI 确认和 CL 范围；两周后的 Hegotá 范围决定；Hoodi 12 月 16 日 02:12（UTC 12 月 15 日 19:12:24）分叉。",
+      "url": "https://github.com/ethereum/pm/issues/2322",
+      "date": "2026-12-04",
+      "title_en": "ACDC #193",
+      "note_en": "On December 10 at 21:00 for the FOCIL DFI and CL scope; the Hegotá scope decision in two weeks; the Hoodi fork at 02:12 on December 16 (19:12:24 UTC on December 15).",
+      "topic_en": "Hegotá makes way for PQ: FOCIL is out, Glamsterdam mainnet gets a date"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "EIP-8141 PR #12803",
+      "note": "（nerolation，2026-12-04 02:35 创建）：给 Frame 交易的默认代码加一个 set-key 操作。没有代码的账户给自己发一个 SENDER frame（SET_KEY_SELECTOR、地址、新密钥），默认代码把账户代码设为 `0xef0101 || address`，并把新密钥存到 KEY_SLOT。这个指示符像 7702 委托一样执行，但不能再次委托；之后其他交易类型对该账户无效，只有被委托的代码能用存储里的密钥批准交易，密钥可再用 SSTORE 轮换。只写 23 字节代码和一个存储槽，没有授权元组和重放问题；作者强调委托永久有效，必须指向常规代码，因为停用 ECDSA 后出错无法修复。",
+      "url": "https://github.com/ethereum/EIPs/pull/12803",
+      "date": "2026-12-04",
+      "title_en": "EIP-8141 PR #12803",
+      "note_en": "(nerolation, opened 2026-12-04 02:35): adds a set-key operation to the frame transaction default code. An account with no code sends itself a SENDER frame (SET_KEY_SELECTOR, an address and a new key). The default code sets the account's code to `0xef0101 || address` and stores the new key at KEY_SLOT. The indicator runs like a 7702 delegation but cannot be re-delegated. After that, other transaction types become invalid for the account, only the delegated code can approve transactions using the stored key, and the key can later be rotated with SSTORE. It writes just 23 bytes of code and one storage slot, with no authorization tuple and no replay. The author stresses that the delegation is permanent and must point to regular code, because mistakes cannot be fixed once ECDSA is off.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "EIP-8298 PR #12794",
+      "note": "（nerolation，2026-12-03 12:19 创建）：SETCODEFROM 不再复制代码哈希，而是把 7702 委托指示符换成锁定版本 `0xef0101 || source || key_hash`（55 字节），按现有 3607/7702 规则让 ECDSA 密钥退役，同时绑定新密钥，避免初始化时被抢跑。只对有 7702 委托的账户有效，取消在合约创建时采用代码，收取 55 × CPSB 的 state gas；BAL 不再需要哈希形式，snap/2 也不必按哈希取字节码。",
+      "url": "https://github.com/ethereum/EIPs/pull/12794",
+      "date": "2026-12-03",
+      "title_en": "EIP-8298 PR #12794",
+      "note_en": "(nerolation, opened 2026-12-03 12:19): SETCODEFROM stops copying code hashes and instead replaces the 7702 delegation indicator with a locked one, `0xef0101 || source || key_hash` (55 bytes). That retires the ECDSA key under the existing 3607/7702 rules and binds the new key in the same step, so initialization cannot be front-run. It only works on accounts with a 7702 delegation, drops adoption during contract creation, and charges 55 × CPSB state gas. BALs no longer need a hash form, and snap/2 no longer has to fetch bytecode by hash.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "EIP-7851 PR #12797",
+      "note": "（nerolation，2026-12-03 13:25 创建，12-04 06:31 更新）：ECDSA 停用的委托指示符改为 55 字节并带 key hash，SETSELFDELEGATE 接收两个参数，委托和 key hash 之后都可更新，钱包可用 EXTCODECOPY 在偏移 23 读出 key hash；新增“错误的哈希会锁死账户”的警告。jochem-brouwer 评论更倾向 SETCODEFROM 路线。",
+      "url": "https://github.com/ethereum/EIPs/pull/12797",
+      "date": "2026-12-03",
+      "title_en": "EIP-7851 PR #12797",
+      "note_en": "(nerolation, opened 2026-12-03 13:25, updated 12-04 06:31): the ECDSA-disabled delegation indicator grows to 55 bytes with a key hash, SETSELFDELEGATE takes two arguments, both the delegate and the key hash can be updated later, and wallets can read the key hash with EXTCODECOPY at offset 23. It adds a warning that a wrong hash can lock the account. jochem-brouwer commented that he prefers the SETCODEFROM route.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "qu0b 的 ethPandaOps 更新",
+      "note": "devnet 安排：qu0b 的 ethPandaOps 更新（2026-12-03 20:19）称 bogota-devnet-3 目标 12 月 7 日（周一）启动，建议 devnet-3 合并 #12716（SETCODEFROM 当前版本，2026-12-04 00:16 更新，仍开放），把 #12794 和 #12797 留到 devnet-4 评估；PROOF frame（#12714）规范只差三个验证器地址（SECP256K1、P256、LEANSPHINCS）。EIP-8298 的 snap/2 说明 #12793（2026-12-03 12:23）和 代码可用性说明 #12798（13:51）已合并。",
+      "url": "https://github.com/ethereum/pm/issues/2316#issuecomment-7379651606",
+      "date": "2026-12-03",
+      "title_en": "qu0b's ethPandaOps update",
+      "note_en": "Devnet plan: qu0b's ethPandaOps update (2026-12-03 20:19) says bogota-devnet-3 is targeting Monday, December 7. It proposes merging #12716 (the current SETCODEFROM design, updated 2026-12-04 00:16, still open) for devnet-3 and evaluating #12794 and #12797 for devnet-4. The PROOF frame spec (#12714) is complete apart from three verifier addresses (SECP256K1, P256, LEANSPHINCS). The EIP-8298 snap/2 clarification #12793 (2026-12-03 12:23) and code availability clarification #12798 (13:51) are merged.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "#12716",
+      "note": "devnet 安排：qu0b 的 ethPandaOps 更新（2026-12-03 20:19）称 bogota-devnet-3 目标 12 月 7 日（周一）启动，建议 devnet-3 合并 #12716（SETCODEFROM 当前版本，2026-12-04 00:16 更新，仍开放），把 #12794 和 #12797 留到 devnet-4 评估；PROOF frame（#12714）规范只差三个验证器地址（SECP256K1、P256、LEANSPHINCS）。EIP-8298 的 snap/2 说明 #12793（2026-12-03 12:23）和 代码可用性说明 #12798（13:51）已合并。",
+      "url": "https://github.com/ethereum/EIPs/pull/12716",
+      "date": "2026-12-03",
+      "title_en": "#12716",
+      "note_en": "Devnet plan: qu0b's ethPandaOps update (2026-12-03 20:19) says bogota-devnet-3 is targeting Monday, December 7. It proposes merging #12716 (the current SETCODEFROM design, updated 2026-12-04 00:16, still open) for devnet-3 and evaluating #12794 and #12797 for devnet-4. The PROOF frame spec (#12714) is complete apart from three verifier addresses (SECP256K1, P256, LEANSPHINCS). The EIP-8298 snap/2 clarification #12793 (2026-12-03 12:23) and code availability clarification #12798 (13:51) are merged.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "#12714",
+      "note": "devnet 安排：qu0b 的 ethPandaOps 更新（2026-12-03 20:19）称 bogota-devnet-3 目标 12 月 7 日（周一）启动，建议 devnet-3 合并 #12716（SETCODEFROM 当前版本，2026-12-04 00:16 更新，仍开放），把 #12794 和 #12797 留到 devnet-4 评估；PROOF frame（#12714）规范只差三个验证器地址（SECP256K1、P256、LEANSPHINCS）。EIP-8298 的 snap/2 说明 #12793（2026-12-03 12:23）和 代码可用性说明 #12798（13:51）已合并。",
+      "url": "https://github.com/ethereum/EIPs/pull/12714",
+      "date": "2026-12-03",
+      "title_en": "#12714",
+      "note_en": "Devnet plan: qu0b's ethPandaOps update (2026-12-03 20:19) says bogota-devnet-3 is targeting Monday, December 7. It proposes merging #12716 (the current SETCODEFROM design, updated 2026-12-04 00:16, still open) for devnet-3 and evaluating #12794 and #12797 for devnet-4. The PROOF frame spec (#12714) is complete apart from three verifier addresses (SECP256K1, P256, LEANSPHINCS). The EIP-8298 snap/2 clarification #12793 (2026-12-03 12:23) and code availability clarification #12798 (13:51) are merged.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "snap/2 说明 #12793",
+      "note": "devnet 安排：qu0b 的 ethPandaOps 更新（2026-12-03 20:19）称 bogota-devnet-3 目标 12 月 7 日（周一）启动，建议 devnet-3 合并 #12716（SETCODEFROM 当前版本，2026-12-04 00:16 更新，仍开放），把 #12794 和 #12797 留到 devnet-4 评估；PROOF frame（#12714）规范只差三个验证器地址（SECP256K1、P256、LEANSPHINCS）。EIP-8298 的 snap/2 说明 #12793（2026-12-03 12:23）和 代码可用性说明 #12798（13:51）已合并。",
+      "url": "https://github.com/ethereum/EIPs/pull/12793",
+      "date": "2026-12-03",
+      "title_en": "snap/2 clarification #12793",
+      "note_en": "Devnet plan: qu0b's ethPandaOps update (2026-12-03 20:19) says bogota-devnet-3 is targeting Monday, December 7. It proposes merging #12716 (the current SETCODEFROM design, updated 2026-12-04 00:16, still open) for devnet-3 and evaluating #12794 and #12797 for devnet-4. The PROOF frame spec (#12714) is complete apart from three verifier addresses (SECP256K1, P256, LEANSPHINCS). The EIP-8298 snap/2 clarification #12793 (2026-12-03 12:23) and code availability clarification #12798 (13:51) are merged.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "代码可用性说明 #12798",
+      "note": "devnet 安排：qu0b 的 ethPandaOps 更新（2026-12-03 20:19）称 bogota-devnet-3 目标 12 月 7 日（周一）启动，建议 devnet-3 合并 #12716（SETCODEFROM 当前版本，2026-12-04 00:16 更新，仍开放），把 #12794 和 #12797 留到 devnet-4 评估；PROOF frame（#12714）规范只差三个验证器地址（SECP256K1、P256、LEANSPHINCS）。EIP-8298 的 snap/2 说明 #12793（2026-12-03 12:23）和 代码可用性说明 #12798（13:51）已合并。",
+      "url": "https://github.com/ethereum/EIPs/pull/12798",
+      "date": "2026-12-03",
+      "title_en": "code availability clarification #12798",
+      "note_en": "Devnet plan: qu0b's ethPandaOps update (2026-12-03 20:19) says bogota-devnet-3 is targeting Monday, December 7. It proposes merging #12716 (the current SETCODEFROM design, updated 2026-12-04 00:16, still open) for devnet-3 and evaluating #12794 and #12797 for devnet-4. The PROOF frame spec (#12714) is complete apart from three verifier addresses (SECP256K1, P256, LEANSPHINCS). The EIP-8298 snap/2 clarification #12793 (2026-12-03 12:23) and code availability clarification #12798 (13:51) are merged.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "EIP-8141 PR #12644",
+      "note": "签名验证 gas：EIP-8141 PR #12644（2026-12-04 02:18 更新）提议把 MAX_VERIFY_GAS 从 100,000 提到 300,000。理由是 Groth16 隐私池的验证前缀约 233,000 到 235,800 gas，EVM 写的哈希签名验证器在 VERIFY frame 里要 101k 到 223k；作者在 7 个 EL 上测得最坏情况的 300k 失败交易中位拒绝时间为 3.1 到 5.3 ms，nerolation 表示只要各客户端都没问题就支持 300k。",
+      "url": "https://github.com/ethereum/EIPs/pull/12644",
+      "date": "2026-12-04",
+      "title_en": "EIP-8141 PR #12644",
+      "note_en": "Gas for signature checks: EIP-8141 PR #12644 (updated 2026-12-04 02:18) proposes raising MAX_VERIFY_GAS from 100,000 to 300,000. The reasoning: a Groth16 privacy pool's validation prefix needs about 233,000 to 235,800 gas, and hash-based signature verifiers written in EVM need 101k to 223k in a VERIFY frame. The author measured a worst-case failing 300k transaction on all seven ELs at a median reject time of 3.1 to 5.3 ms, and nerolation said he supports 300k as long as every client is fine with it.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "ERC-8373 PR #2291",
+      "note": "迁移证据：ERC-8373 PR #2291（2026-12-04 01:39 创建）补充与 EIP-8298 的关系：SETCODEFROM 只终止 ECDSA 密钥发起交易的权限，链下签名仍可能被按 key recovery 接受，需要 ERC-8373 的截止点告诉验证方停止接受。",
+      "url": "https://github.com/ethereum/ERCs/pull/2291",
+      "date": "2026-12-04",
+      "title_en": "ERC-8373 PR #2291",
+      "note_en": "Migration evidence: ERC-8373 PR #2291 (opened 2026-12-04 01:39) explains how it relates to EIP-8298. SETCODEFROM only ends the ECDSA key's power to originate transactions; offchain signatures may still be accepted through key recovery, so verifiers need the ERC-8373 cutoff to know when to stop.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "账户：三种“退役 ECDSA 密钥”的设计同时出现",
+      "title": "Justin Drake 的建议",
+      "note": "在协议迁移完成前，Justin Drake 的建议（2026-12-04 00:43）是大额持有者把冷钱包放进“地堡模式”：每次花费都换新地址，不让 ECDSA 公钥公开，并把公钥当作敏感信息；安全委员会和跨链桥运营方也应每次签名轮换公钥，未来几个月合约和钱包对哈希签名的支持会达到生产级别。",
+      "url": "https://x.com/drakefjustin/status/2128545577956782355",
+      "date": "2026-12-04",
+      "title_en": "Justin Drake's advice",
+      "note_en": "Until the protocol migration is done, Justin Drake's advice (2026-12-04 00:43) to large holders is to put cold storage in \"bunker mode\": use a fresh address for every spend so the ECDSA public key never becomes public, and treat the public key as sensitive. Security councils and bridge operators should also rotate public keys with every signature, and he expects hash-based signature support in contracts and wallets to reach production grade over the coming months.",
+      "topic_en": "Accounts: three ways to retire an ECDSA key appear at once"
+    },
+    {
+      "topic": "共识层 PQ：XMSS 规范、预注册和 pq-devnet-2",
+      "title": "EIP-8530 PR #12801",
+      "note": "（jtraglia 等，2026-12-03 23:08 合并为 Draft）：用哈希签名 XMSS 替换共识层 BLS。XMSS 不能原生聚合，改由 STARK 证明替代聚合签名；每个 attestation 委员会配 4 人的聚合委员会；最小 attestation 包含延迟从 1 个 slot 增至 2 个；attestation 委员会和子网数从 64 减到 16。分叉时，通过 EIP-8483 注册过的验证者切换到 XMSS 密钥，未注册的会被退出，且要等很长时间才能提款。Magicians 讨论帖（2026-12-03 创建）已有回复。",
+      "url": "https://github.com/ethereum/EIPs/pull/12801",
+      "date": "2026-12-03",
+      "title_en": "EIP-8530 PR #12801",
+      "note_en": "(jtraglia and others, merged as Draft 2026-12-03 23:08): replaces consensus BLS with the hash-based XMSS scheme. XMSS has no native aggregation, so STARK proofs stand in for aggregate signatures. Each attestation committee gets a four-validator aggregation committee, the minimum attestation inclusion delay goes from one slot to two, and attestation committees and subnets drop from 64 to 16. At the fork, validators that registered through EIP-8483 switch to their XMSS keys, while unregistered ones are exited and face a long wait before they can withdraw. The Magicians thread (opened 2026-12-03) already has replies.",
+      "topic_en": "Consensus-layer PQ: the XMSS spec, preregistration and pq-devnet-2"
+    },
+    {
+      "topic": "共识层 PQ：XMSS 规范、预注册和 pq-devnet-2",
+      "title": "Magicians 讨论帖",
+      "note": "EIP-8530 PR #12801（jtraglia 等，2026-12-03 23:08 合并为 Draft）：用哈希签名 XMSS 替换共识层 BLS。XMSS 不能原生聚合，改由 STARK 证明替代聚合签名；每个 attestation 委员会配 4 人的聚合委员会；最小 attestation 包含延迟从 1 个 slot 增至 2 个；attestation 委员会和子网数从 64 减到 16。分叉时，通过 EIP-8483 注册过的验证者切换到 XMSS 密钥，未注册的会被退出，且要等很长时间才能提款。Magicians 讨论帖（2026-12-03 创建）已有回复。",
+      "url": "https://ethereum-magicians.org/t/eip-8530-post-quantum-consensus-signatures/30592",
+      "date": "2026-12-03",
+      "title_en": "Magicians thread",
+      "note_en": "EIP-8530 PR #12801 (jtraglia and others, merged as Draft 2026-12-03 23:08): replaces consensus BLS with the hash-based XMSS scheme. XMSS has no native aggregation, so STARK proofs stand in for aggregate signatures. Each attestation committee gets a four-validator aggregation committee, the minimum attestation inclusion delay goes from one slot to two, and attestation committees and subnets drop from 64 to 16. At the fork, validators that registered through EIP-8483 switch to their XMSS keys, while unregistered ones are exited and face a long wait before they can withdraw. The Magicians thread (opened 2026-12-03) already has replies.",
+      "topic_en": "Consensus-layer PQ: the XMSS spec, preregistration and pq-devnet-2"
+    },
+    {
+      "topic": "共识层 PQ：XMSS 规范、预注册和 pq-devnet-2",
+      "title": "EIP-8483 PR #12609",
+      "note": "（potuz，2026-12-03 22:46 合并为 Draft）：新增 EIP-7685 请求类型和预部署合约，由验证者提款凭证中的执行地址提交 PQ 材料，存在 beacon state 里供将来的迁移分叉使用；这条渠道不依赖 BLS，因此 BLS 被认为失效前就能完成承诺。PR #12802（23:48 合并）整理了常量命名。",
+      "url": "https://github.com/ethereum/EIPs/pull/12609",
+      "date": "2026-12-03",
+      "title_en": "EIP-8483 PR #12609",
+      "note_en": "(potuz, merged as Draft 2026-12-03 22:46): adds an EIP-7685 request type and a predeploy contract that let the execution address in a validator's withdrawal credentials submit PQ material, stored in the beacon state for a later migration fork. Because this channel does not depend on BLS, validators can commit before BLS is considered broken. PR #12802 (merged 23:48) tidies up the constant names.",
+      "topic_en": "Consensus-layer PQ: the XMSS spec, preregistration and pq-devnet-2"
+    },
+    {
+      "topic": "共识层 PQ：XMSS 规范、预注册和 pq-devnet-2",
+      "title": "PR #12802",
+      "note": "EIP-8483 PR #12609（potuz，2026-12-03 22:46 合并为 Draft）：新增 EIP-7685 请求类型和预部署合约，由验证者提款凭证中的执行地址提交 PQ 材料，存在 beacon state 里供将来的迁移分叉使用；这条渠道不依赖 BLS，因此 BLS 被认为失效前就能完成承诺。PR #12802（23:48 合并）整理了常量命名。",
+      "url": "https://github.com/ethereum/EIPs/pull/12802",
+      "date": "2026-12-03",
+      "title_en": "PR #12802",
+      "note_en": "EIP-8483 PR #12609 (potuz, merged as Draft 2026-12-03 22:46): adds an EIP-7685 request type and a predeploy contract that let the execution address in a validator's withdrawal credentials submit PQ material, stored in the beacon state for a later migration fork. Because this channel does not depend on BLS, validators can commit before BLS is considered broken. PR #12802 (merged 23:48) tidies up the constant names.",
+      "topic_en": "Consensus-layer PQ: the XMSS spec, preregistration and pq-devnet-2"
+    },
+    {
+      "topic": "共识层 PQ：XMSS 规范、预注册和 pq-devnet-2",
+      "title": "pq-devnet-2 规范",
+      "note": "目标 12 月 8 日启动，从创世起就是 PQ，65,536 个验证者跑在 182 个节点上，PQ 密钥按 ERC-8517 从助记词派生，keystore 用 ERC-8519。Terence（2026-12-04 04:27）说目标是拿到“最小” PQ 分叉的真实性能数据；EthDreamer（2026-12-03 22:24）称这是在主网规模验证共识层应急方案（pq-gasper），初步基准结果乐观。",
+      "url": "https://notes.ethereum.org/@ethpandaops/pq-devnet-2",
+      "date": "2026-12-04",
+      "title_en": "pq-devnet-2 spec",
+      "note_en": "Targeting December 8, PQ from genesis, 65,536 validators on 182 nodes, PQ keys derived from the mnemonic under ERC-8517, and ERC-8519 keystores. Terence (2026-12-04 04:27) said the aim is real performance numbers for a \"minimal\" PQ fork; EthDreamer (2026-12-03 22:24) said it will test the emergency plan for the consensus layer (pq-gasper) at mainnet scale, and early benchmarks look promising.",
+      "topic_en": "Consensus-layer PQ: the XMSS spec, preregistration and pq-devnet-2"
+    },
+    {
+      "topic": "共识层 PQ：XMSS 规范、预注册和 pq-devnet-2",
+      "title": "Terence",
+      "note": "pq-devnet-2 规范：目标 12 月 8 日启动，从创世起就是 PQ，65,536 个验证者跑在 182 个节点上，PQ 密钥按 ERC-8517 从助记词派生，keystore 用 ERC-8519。Terence（2026-12-04 04:27）说目标是拿到“最小” PQ 分叉的真实性能数据；EthDreamer（2026-12-03 22:24）称这是在主网规模验证共识层应急方案（pq-gasper），初步基准结果乐观。",
+      "url": "https://x.com/terencechain/status/2128602170014789885",
+      "date": "2026-12-04",
+      "title_en": "Terence",
+      "note_en": "Pq-devnet-2 spec: targeting December 8, PQ from genesis, 65,536 validators on 182 nodes, PQ keys derived from the mnemonic under ERC-8517, and ERC-8519 keystores. Terence (2026-12-04 04:27) said the aim is real performance numbers for a \"minimal\" PQ fork; EthDreamer (2026-12-03 22:24) said it will test the emergency plan for the consensus layer (pq-gasper) at mainnet scale, and early benchmarks look promising.",
+      "topic_en": "Consensus-layer PQ: the XMSS spec, preregistration and pq-devnet-2"
+    },
+    {
+      "topic": "共识层 PQ：XMSS 规范、预注册和 pq-devnet-2",
+      "title": "EthDreamer",
+      "note": "pq-devnet-2 规范：目标 12 月 8 日启动，从创世起就是 PQ，65,536 个验证者跑在 182 个节点上，PQ 密钥按 ERC-8517 从助记词派生，keystore 用 ERC-8519。Terence（2026-12-04 04:27）说目标是拿到“最小” PQ 分叉的真实性能数据；EthDreamer（2026-12-03 22:24）称这是在主网规模验证共识层应急方案（pq-gasper），初步基准结果乐观。",
+      "url": "https://x.com/EthDreamer/status/2128510750880637162",
+      "date": "2026-12-04",
+      "title_en": "EthDreamer",
+      "note_en": "Pq-devnet-2 spec: targeting December 8, PQ from genesis, 65,536 validators on 182 nodes, PQ keys derived from the mnemonic under ERC-8517, and ERC-8519 keystores. Terence (2026-12-04 04:27) said the aim is real performance numbers for a \"minimal\" PQ fork; EthDreamer (2026-12-03 22:24) said it will test the emergency plan for the consensus layer (pq-gasper) at mainnet scale, and early benchmarks look promising.",
+      "topic_en": "Consensus-layer PQ: the XMSS spec, preregistration and pq-devnet-2"
+    },
+    {
+      "topic": "共识层 PQ：XMSS 规范、预注册和 pq-devnet-2",
+      "title": "Ladislaus",
+      "note": "质押者能做的事：Ladislaus（2026-12-04 02:39）呼吁合并验证者，因为 PQ 签名约大 25 倍，聚合更耗算力，验证者越少，协议改动越小，时间线越快；Francesco（fradamt）（2026-12-04 04:19）补充约一半质押已在约 2.6 万个 0x02 验证者里，剩下一半仍分布在约 75 万个验证者中，希望减少 10 倍。",
+      "url": "https://x.com/ladislaus0x/status/2128574776558092673",
+      "date": "2026-12-04",
+      "title_en": "Ladislaus",
+      "note_en": "What stakers can do: Ladislaus (2026-12-04 02:39) urged validator consolidation. PQ signatures are about 25 times larger and costlier to aggregate, so fewer validators means smaller protocol changes and faster timelines. Francesco (fradamt) (2026-12-04 04:19) added that roughly half of all stake already sits in about 26k 0x02 validators, while the other half is still spread across about 750k, and he wants that cut by 10x.",
+      "topic_en": "Consensus-layer PQ: the XMSS spec, preregistration and pq-devnet-2"
+    },
+    {
+      "topic": "共识层 PQ：XMSS 规范、预注册和 pq-devnet-2",
+      "title": "Francesco（fradamt）",
+      "note": "质押者能做的事：Ladislaus（2026-12-04 02:39）呼吁合并验证者，因为 PQ 签名约大 25 倍，聚合更耗算力，验证者越少，协议改动越小，时间线越快；Francesco（fradamt）（2026-12-04 04:19）补充约一半质押已在约 2.6 万个 0x02 验证者里，剩下一半仍分布在约 75 万个验证者中，希望减少 10 倍。",
+      "url": "https://x.com/fradamt/status/2128600152805896672",
+      "date": "2026-12-04",
+      "title_en": "Francesco (fradamt)",
+      "note_en": "What stakers can do: Ladislaus (2026-12-04 02:39) urged validator consolidation. PQ signatures are about 25 times larger and costlier to aggregate, so fewer validators means smaller protocol changes and faster timelines. Francesco (fradamt) (2026-12-04 04:19) added that roughly half of all stake already sits in about 26k 0x02 validators, while the other half is still spread across about 750k, and he wants that cut by 10x.",
+      "topic_en": "Consensus-layer PQ: the XMSS spec, preregistration and pq-devnet-2"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ethresear.ch 文章",
+      "note": "隐私池的量子风险量化：ethresear.ch 文章（Pierre 与 keewoolee、donnoh，2026-12-03）称能在 Baby Jubjub 上求离散对数的攻击者，可以测试 Tornado Cash 的承诺和 nullifier hash 是否对应，按他们的模拟，匿名集缩小约 7 倍；rdubois-crypto 回复说 11 月 5 日已对 Kohaku 相关协议（Privacy Pools、Railgun）做过同样分析并提出修复。影响：依赖 BN254 或 Baby Jubjub 的隐私工具存在“现在收集、以后解密”的风险。",
+      "url": "https://ethresear.ch/t/a-quantum-adversary-shrinks-tornado-cash-anonymity-set-by-7x",
+      "date": "2026-12-03",
+      "title_en": "ethresear.ch post",
+      "note_en": "Putting a number on the quantum risk to privacy pools: an ethresear.ch post (Pierre with keewoolee and donnoh, 2026-12-03) says an attacker who can take discrete logs on Baby Jubjub can test whether a Tornado Cash commitment and nullifier hash belong together, and in their simulation that shrinks the anonymity set by about 7x. rdubois-crypto replied that the same analysis for Kohaku-related protocols (Privacy Pools, Railgun), along with fixes, was published on November 5. The upshot: privacy tools built on BN254 or Baby Jubjub face a harvest-now, decrypt-later risk.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "以太坊基金会直播介绍 Railgun 生态钱包",
+      "note": "隐私钱包：以太坊基金会直播介绍 Railgun 生态钱包（2026-12-04 07:09）；Auryn Macmillan 批评 ZKPassport（2026-12-04 05:08）依赖 Google Play Integrity，让使用 GrapheneOS 的注重隐私的用户无法使用。",
+      "url": "https://x.com/ethereumfndn/status/2128642848505692319",
+      "date": "2026-12-04",
+      "title_en": "Ethereum Foundation ran a livestream on wallets using Railgun",
+      "note_en": "Privacy wallets: the Ethereum Foundation ran a livestream on wallets using Railgun (2026-12-04 07:09). Auryn Macmillan criticized ZKPassport (2026-12-04 05:08) for relying on Google Play Integrity, which locks out privacy-minded users on GrapheneOS.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Auryn Macmillan 批评 ZKPassport",
+      "note": "隐私钱包：以太坊基金会直播介绍 Railgun 生态钱包（2026-12-04 07:09）；Auryn Macmillan 批评 ZKPassport（2026-12-04 05:08）依赖 Google Play Integrity，让使用 GrapheneOS 的注重隐私的用户无法使用。",
+      "url": "https://x.com/auryn_macmillan/status/2128612333132095834",
+      "date": "2026-12-04",
+      "title_en": "Auryn Macmillan criticized ZKPassport",
+      "note_en": "Privacy wallets: the Ethereum Foundation ran a livestream on wallets using Railgun (2026-12-04 07:09). Auryn Macmillan criticized ZKPassport (2026-12-04 05:08) for relying on Google Play Integrity, which locks out privacy-minded users on GrapheneOS.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Aztec 目标 2027 年底实现后量子安全",
+      "note": "其他链表态：Aztec 目标 2027 年底实现后量子安全（2026-12-04 02:01，博客）；Tempo 称 2027 年第一季度实现后量子安全（2026-12-04 07:14）；StarkWare 宣布 Starknet L1（2026-12-03 23:41），全部用哈希签名，主网目标 2027 年第一季度。",
+      "url": "https://x.com/aztecnetwork/status/2128565322903060524",
+      "date": "2026-12-04",
+      "title_en": "Aztec aims to be post-quantum by the end of 2027",
+      "note_en": "Other chains: Aztec aims to be post-quantum by the end of 2027 (2026-12-04 02:01, blog); Tempo says it will be post-quantum secure in Q1 2027 (2026-12-04 07:14); StarkWare announced Starknet L1 (2026-12-03 23:41), with all signatures hash-based and mainnet targeted for Q1 2027.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "博客",
+      "note": "其他链表态：Aztec 目标 2027 年底实现后量子安全（2026-12-04 02:01，博客）；Tempo 称 2027 年第一季度实现后量子安全（2026-12-04 07:14）；StarkWare 宣布 Starknet L1（2026-12-03 23:41），全部用哈希签名，主网目标 2027 年第一季度。",
+      "url": "https://aztec.network/blog/accelerating-post-quantum-aztec",
+      "date": "2026-12-04",
+      "title_en": "blog",
+      "note_en": "Other chains: Aztec aims to be post-quantum by the end of 2027 (2026-12-04 02:01, blog); Tempo says it will be post-quantum secure in Q1 2027 (2026-12-04 07:14); StarkWare announced Starknet L1 (2026-12-03 23:41), with all signatures hash-based and mainnet targeted for Q1 2027.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Tempo 称 2027 年第一季度实现后量子安全",
+      "note": "其他链表态：Aztec 目标 2027 年底实现后量子安全（2026-12-04 02:01，博客）；Tempo 称 2027 年第一季度实现后量子安全（2026-12-04 07:14）；StarkWare 宣布 Starknet L1（2026-12-03 23:41），全部用哈希签名，主网目标 2027 年第一季度。",
+      "url": "https://x.com/tempo/status/2128644104443789496",
+      "date": "2026-12-04",
+      "title_en": "Tempo says it will be post-quantum secure in Q1 2027",
+      "note_en": "Other chains: Aztec aims to be post-quantum by the end of 2027 (2026-12-04 02:01, blog); Tempo says it will be post-quantum secure in Q1 2027 (2026-12-04 07:14); StarkWare announced Starknet L1 (2026-12-03 23:41), with all signatures hash-based and mainnet targeted for Q1 2027.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "StarkWare 宣布 Starknet L1",
+      "note": "其他链表态：Aztec 目标 2027 年底实现后量子安全（2026-12-04 02:01，博客）；Tempo 称 2027 年第一季度实现后量子安全（2026-12-04 07:14）；StarkWare 宣布 Starknet L1（2026-12-03 23:41），全部用哈希签名，主网目标 2027 年第一季度。",
+      "url": "https://x.com/StarkWareLtd/status/2128530105634832413",
+      "date": "2026-12-04",
+      "title_en": "StarkWare announced Starknet L1",
+      "note_en": "Other chains: Aztec aims to be post-quantum by the end of 2027 (2026-12-04 02:01, blog); Tempo says it will be post-quantum secure in Q1 2027 (2026-12-04 07:14); StarkWare announced Starknet L1 (2026-12-03 23:41), with all signatures hash-based and mainnet targeted for Q1 2027.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "gakonst 发布 EVM2",
+      "note": "执行客户端：gakonst 发布 EVM2（2026-12-04 01:52），这是重写后的 Revm，reth v2.9.0 可用；用法是 `cargo add evm2`。",
+      "url": "https://x.com/gakonst/status/2128562964890575026",
+      "date": "2026-12-04",
+      "title_en": "gakonst launched EVM2",
+      "note_en": "Execution clients: gakonst launched EVM2 (2026-12-04 01:52), a rebuilt Revm that ships with reth v2.9.0. To try it: `cargo add evm2`.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EEZ 演示在 rollup 上验证 Falcon 签名并在同一笔交易里触发以太坊上的 Safe 付款",
+      "note": "原型：EEZ 演示在 rollup 上验证 Falcon 签名并在同一笔交易里触发以太坊上的 Safe 付款（2026-12-03 22:07），绕开 L1 原生支持 PQ 签名前的高成本。",
+      "url": "https://x.com/etheconomiczone/status/2128506529863401492",
+      "date": "2026-12-03",
+      "title_en": "EEZ showed a Falcon signature verified on a rollup triggering a Safe payment on Ethereum in the same transaction",
+      "note_en": "Prototype: EEZ showed a Falcon signature verified on a rollup triggering a Safe payment on Ethereum in the same transaction (2026-12-03 22:07), a way around the high cost of PQ signatures before L1 supports them natively.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "ETHBEAT 新增 Liquid Staking 页面",
+      "note": "质押与 DeFi：ETHBEAT 新增 Liquid Staking 页面（2026-12-03 21:37），列出六个已审查协议里你需要信任哪些中间方；Lido Lend 上线主网（2026-12-03 21:01），面向隔离市场的借贷；_vshapovalov（2026-12-03 17:16）称 Lido 准备好配合加速 PQAI 变更。",
+      "url": "https://x.com/ethbeat_org/status/2128498873517658341",
+      "date": "2026-12-03",
+      "title_en": "ETHBEAT added a Liquid Staking page",
+      "note_en": "Staking and DeFi: ETHBEAT added a Liquid Staking page (2026-12-03 21:37) showing which intermediaries you trust in each of the six protocols it has reviewed. Lido Lend is live on mainnet (2026-12-03 21:01) for isolated lending markets, and _vshapovalov (2026-12-03 17:16) said Lido is ready to help speed up PQAI changes.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Lido Lend 上线主网",
+      "note": "质押与 DeFi：ETHBEAT 新增 Liquid Staking 页面（2026-12-03 21:37），列出六个已审查协议里你需要信任哪些中间方；Lido Lend 上线主网（2026-12-03 21:01），面向隔离市场的借贷；_vshapovalov（2026-12-03 17:16）称 Lido 准备好配合加速 PQAI 变更。",
+      "url": "https://x.com/LidoFinance/status/2128489773425680555",
+      "date": "2026-12-03",
+      "title_en": "Lido Lend is live on mainnet",
+      "note_en": "Staking and DeFi: ETHBEAT added a Liquid Staking page (2026-12-03 21:37) showing which intermediaries you trust in each of the six protocols it has reviewed. Lido Lend is live on mainnet (2026-12-03 21:01) for isolated lending markets, and _vshapovalov (2026-12-03 17:16) said Lido is ready to help speed up PQAI changes.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "_vshapovalov",
+      "note": "质押与 DeFi：ETHBEAT 新增 Liquid Staking 页面（2026-12-03 21:37），列出六个已审查协议里你需要信任哪些中间方；Lido Lend 上线主网（2026-12-03 21:01），面向隔离市场的借贷；_vshapovalov（2026-12-03 17:16）称 Lido 准备好配合加速 PQAI 变更。",
+      "url": "https://x.com/_vshapovalov/status/2128433270018691168",
+      "date": "2026-12-03",
+      "title_en": "_vshapovalov",
+      "note_en": "Staking and DeFi: ETHBEAT added a Liquid Staking page (2026-12-03 21:37) showing which intermediaries you trust in each of the six protocols it has reviewed. Lido Lend is live on mainnet (2026-12-03 21:01) for isolated lending markets, and _vshapovalov (2026-12-03 17:16) said Lido is ready to help speed up PQAI changes.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Ethereal news 编辑 abcoathup 宣布停更",
+      "note": "信息源变化：Ethereal news 编辑 abcoathup 宣布停更（2026-12-04 03:21），共 48 期周刊和 3 期 mini；Evan Van Ness 称 Substack 没有发送（2026-12-04 04:21）他给 Week in Ethereum News 邮件列表的一篇文章。",
+      "url": "https://x.com/abcoathup/status/2128585322888126670",
+      "date": "2026-12-04",
+      "title_en": "Ethereal news editor abcoathup signed off",
+      "note_en": "News sources: Ethereal news editor abcoathup signed off (2026-12-04 03:21) after 48 weekly issues and 3 minis. Evan Van Ness said Substack did not send (2026-12-04 04:21) one of his posts to the Week in Ethereum News mailing list.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "Evan Van Ness 称 Substack 没有发送",
+      "note": "信息源变化：Ethereal news 编辑 abcoathup 宣布停更（2026-12-04 03:21），共 48 期周刊和 3 期 mini；Evan Van Ness 称 Substack 没有发送（2026-12-04 04:21）他给 Week in Ethereum News 邮件列表的一篇文章。",
+      "url": "https://x.com/evan_van_ness/status/2128600497640911211",
+      "date": "2026-12-04",
+      "title_en": "Evan Van Ness said Substack did not send",
+      "note_en": "News sources: Ethereal news editor abcoathup signed off (2026-12-04 03:21) after 48 weekly issues and 3 minis. Evan Van Ness said Substack did not send (2026-12-04 04:21) one of his posts to the Week in Ethereum News mailing list.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIPsInsight 介绍新的 EIP Coordinator 角色",
+      "note": "EIP 流程：EIPsInsight 介绍新的 EIP Coordinator 角色（2026-12-03 19:53）。",
+      "url": "https://x.com/EIPsInsight/status/2128472754337038432",
+      "date": "2026-12-03",
+      "title_en": "EIPsInsight explained the new EIP Coordinator role",
+      "note_en": "EIP process: EIPsInsight explained the new EIP Coordinator role (2026-12-03 19:53).",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "其他动态",
+      "title": "EIP-7778 PR #12800",
+      "note": "Gas 细节：EIP-7778 PR #12800（2026-12-03 14:47 创建，EIP 处于 Last Call）在用户 gas 公式里补上 EIP-3529 的退款上限（tx_gas_used // 5），只改文字，与 execution-specs 一致。",
+      "url": "https://github.com/ethereum/EIPs/pull/12800",
+      "date": "2026-12-03",
+      "title_en": "EIP-7778 PR #12800",
+      "note_en": "Gas detail: EIP-7778 PR #12800 (opened 2026-12-03 14:47, EIP in Last Call) adds the EIP-3529 refund cap (tx_gas_used // 5) to the user gas formula. Text only, matching execution-specs.",
+      "topic_en": "Other updates"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Vitalik",
+      "note": "（2026-12-03 15:28）讽刺目前的状况是“有人告诉我们应该害怕，却什么都不说”；他在 2026-12-04 08:14 转发了 Justin Drake 和 soispoke 的两条长文。",
+      "url": "https://x.com/VitalikButerin/status/2128406079818416300",
+      "date": "2026-12-03",
+      "title_en": "Vitalik",
+      "note_en": "(2026-12-03 15:28) mocked the situation as people telling us we should feel afraid and saying nothing more. At 2026-12-04 08:14 he reposted the long posts from Justin Drake and soispoke.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Caspar Schwarz-Schilling",
+      "note": "（2026-12-04 02:26）称 PQAI 是以太坊“新的 Merge 时刻”，目标 2027 年完成。",
+      "url": "https://x.com/casparschwa/status/2128571503243305207",
+      "date": "2026-12-04",
+      "title_en": "Caspar Schwarz-Schilling",
+      "note_en": "(2026-12-04 02:26) called PQAI Ethereum's \"new Merge moment\", with 2027 as the target.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Georgios Konstantopoulos",
+      "note": "（2026-12-04 00:15）对“吓唬所有人尽快迁移”的策略表示非常失望；Guillaume Ballet（2026-12-03 17:21）称这看起来像市场操纵，负责任的做法是先修再说，同时也不妨把 ML-DSA 和 ECDSA 一起上。",
+      "url": "https://x.com/gakonst/status/2128538663093162054",
+      "date": "2026-12-04",
+      "title_en": "Georgios Konstantopoulos",
+      "note_en": "(2026-12-04 00:15) said he is extremely disappointed by the strategy of scaring everyone into migrating ASAP. Guillaume Ballet (2026-12-03 17:21) said it looks like market manipulation and that the responsible move is to fix first and talk later, though shipping ML-DSA alongside ECDSA never hurts.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Guillaume Ballet",
+      "note": "Georgios Konstantopoulos（2026-12-04 00:15）对“吓唬所有人尽快迁移”的策略表示非常失望；Guillaume Ballet（2026-12-03 17:21）称这看起来像市场操纵，负责任的做法是先修再说，同时也不妨把 ML-DSA 和 ECDSA 一起上。",
+      "url": "https://x.com/gballet/status/2128434484462702836",
+      "date": "2026-12-04",
+      "title_en": "Guillaume Ballet",
+      "note_en": "Georgios Konstantopoulos (2026-12-04 00:15) said he is extremely disappointed by the strategy of scaring everyone into migrating ASAP. Guillaume Ballet (2026-12-03 17:21) said it looks like market manipulation and that the responsible move is to fix first and talk later, though shipping ML-DSA alongside ECDSA never hurts.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Dankrad Feist",
+      "note": "（2026-12-03 18:10）指出硬件钱包、安全密钥和主流平台的 WebAuthn 都还不支持 PQ 密钥，如果只能把密钥存在电脑上会很不安全；他还认为（15:25）这种级别的漏洞几乎无法“负责任地”披露，最好公开受影响的密码系统和严重程度。",
+      "url": "https://x.com/dankrad/status/2128446814999208233",
+      "date": "2026-12-03",
+      "title_en": "Dankrad Feist",
+      "note_en": "(2026-12-03 18:10) pointed out that hardware wallets, security keys and WebAuthn on popular platforms still lack PQ key support, and storing keys on computers would be very bad for security. He also argued (15:25) that a break this big can hardly be disclosed \"responsibly\", so the best option is to publish which cryptosystem is affected and how badly.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "认为",
+      "note": "Dankrad Feist（2026-12-03 18:10）指出硬件钱包、安全密钥和主流平台的 WebAuthn 都还不支持 PQ 密钥，如果只能把密钥存在电脑上会很不安全；他还认为（15:25）这种级别的漏洞几乎无法“负责任地”披露，最好公开受影响的密码系统和严重程度。",
+      "url": "https://x.com/dankrad/status/2128405334758690918",
+      "date": "2026-12-03",
+      "title_en": "argued",
+      "note_en": "Dankrad Feist (2026-12-03 18:10) pointed out that hardware wallets, security keys and WebAuthn on popular platforms still lack PQ key support, and storing keys on computers would be very bad for security. He also argued (15:25) that a break this big can hardly be disclosed \"responsibly\", so the best option is to publish which cryptosystem is affected and how badly.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "pcaversaccio",
+      "note": "（2026-12-03 17:12）提出反向担忧：仓促的 PQ 迁移可能成为密码学标准和信任根被机构集中控制的通道。",
+      "url": "https://x.com/pcaversaccio/status/2128432266175193098",
+      "date": "2026-12-03",
+      "title_en": "pcaversaccio",
+      "note_en": "(2026-12-03 17:12) raised the opposite worry: a rushed PQ transition could become a vehicle for institutions to capture cryptographic standards and roots of trust.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Toni Wahrstätter",
+      "note": "（2026-12-03 15:39）提醒“不要忽视，不要低估”，先升级 Hoodi 节点并留意主网版本；parithosh（2026-12-04 01:23）提醒多数情况下操作失误丢币的概率比 AI 攻破钱包高。",
+      "url": "https://x.com/nero_eth/status/2128408759416291656",
+      "date": "2026-12-03",
+      "title_en": "Toni Wahrstätter",
+      "note_en": "(2026-12-03 15:39) warned people not to ignore or underestimate this, to upgrade Hoodi nodes and to watch for mainnet releases. parithosh (2026-12-04 01:23) reminded everyone that in most cases you are more likely to lose funds to your own mistakes than to AI hacking your wallet.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "parithosh",
+      "note": "Toni Wahrstätter（2026-12-03 15:39）提醒“不要忽视，不要低估”，先升级 Hoodi 节点并留意主网版本；parithosh（2026-12-04 01:23）提醒多数情况下操作失误丢币的概率比 AI 攻破钱包高。",
+      "url": "https://x.com/parithosh_j/status/2128555705212997651",
+      "date": "2026-12-03",
+      "title_en": "parithosh",
+      "note_en": "Toni Wahrstätter (2026-12-03 15:39) warned people not to ignore or underestimate this, to upgrade Hoodi nodes and to watch for mainnet releases. parithosh (2026-12-04 01:23) reminded everyone that in most cases you are more likely to lose funds to your own mistakes than to AI hacking your wallet.",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Ansgar Dietrichs",
+      "note": "（2026-12-04 03:58）认为比特币的彻底僵化在这种时候是挑战；Lefteris（2026-12-04 03:46）预测会有资产管理方因传统黑客攻击丢币，却归咎于“超级智能”。",
+      "url": "https://x.com/adietrichs/status/2128594798118404477",
+      "date": "2026-12-04",
+      "title_en": "Ansgar Dietrichs",
+      "note_en": "(2026-12-04 03:58) said Bitcoin's total ossification is a real challenge at a time like this. Lefteris (2026-12-04 03:46) predicted that some asset manager will lose funds to an ordinary hack and blame \"superintelligence\".",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "Lefteris",
+      "note": "Ansgar Dietrichs（2026-12-04 03:58）认为比特币的彻底僵化在这种时候是挑战；Lefteris（2026-12-04 03:46）预测会有资产管理方因传统黑客攻击丢币，却归咎于“超级智能”。",
+      "url": "https://x.com/LefterisJP/status/2128591624603099492",
+      "date": "2026-12-04",
+      "title_en": "Lefteris",
+      "note_en": "Ansgar Dietrichs (2026-12-04 03:58) said Bitcoin's total ossification is a real challenge at a time like this. Lefteris (2026-12-04 03:46) predicted that some asset manager will lose funds to an ordinary hack and blame \"superintelligence\".",
+      "topic_en": "Community"
+    },
+    {
+      "topic": "社区讨论汇总",
+      "title": "fradamt",
+      "note": "整体氛围：讨论从“是否真的被破”转向“以太坊怎么在几个月内完成 PQ 迁移”，fradamt（2026-12-04 01:00）称这种全员同向“多年未见”，但对信息不透明的不满仍然很多。",
+      "url": "https://x.com/fradamt/status/2128549926728810770",
+      "date": "2026-12-04",
+      "title_en": "fradamt",
+      "note_en": "Overall mood: the conversation has moved from \"is it really broken?\" to \"how does Ethereum finish its PQ migration in months?\". fradamt (2026-12-04 01:00) said everyone moving in the same direction like this \"hasn't happened in years\", but frustration over the lack of transparency is still widespread.",
+      "topic_en": "Community"
+    }
+  ],
+  "image": {
+    "source_url": "https://aztec.network/blog/accelerating-post-quantum-aztec",
+    "credit": "Aztec Network",
+    "local_path": "assets/2026-12-04.jpg",
+    "credit_en": "Aztec Network"
+  },
+  "keywords_en": [
+    "Hegotá pivots to PQ",
+    "FOCIL out of Hegotá",
+    "Glamsterdam mainnet Jan 26",
+    "retiring ECDSA keys",
+    "EIP-8530 XMSS"
+  ],
+  "summary_en": "At ACDE #250 on December 3, the FOCIL authors withdrew their support for FOCIL as a Hegotá headliner, and all six EL client teams on the call agreed to drop it. Hegotá is now leaning toward a minimal, PQ-focused fork, with scope to be settled within two weeks, and Glamsterdam mainnet is pencilled in for January 26, 2027. Justin Drake said frontier AI has found a faster classical attack on elliptic curve discrete log (the actual runtime has not been published) and urged custodians to migrate within 8 to 12 weeks. On the account side, three different designs for retiring ECDSA keys appeared at once, and EIP-8530, which swaps BLS for XMSS in consensus, was merged as a Draft."
+}
