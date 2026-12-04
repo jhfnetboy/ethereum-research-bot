@@ -1,33 +1,24 @@
 #!/usr/bin/env bash
-# Build, commit and push to GitHub, then deploy that same commit to Cloudflare Pages.
-# Deploy only runs after the push succeeds.
+# 以太坊日报发布：在 git clone 里构建、密钥扫描、commit、push，再把同一个 commit 部署到 Cloudflare Pages。
+# 只有 push 成功后才部署。
 #
-# The source of truth is the directory this script lives in (the store copy).
-# Building directly on the store mount can stall, so every run first mirrors the
-# published sources (.gitignore, site/ without dist/docs/workers, reports/) one way
-# into a local build directory, then builds, scans, commits, pushes and deploys
-# from there. Nothing is ever written back to the source directory.
+# GitHub jhfnetboy/ethereum-research-bot 是唯一可信来源。本脚本直接在它所在的 git clone 里工作，
+# 不再从任何 store 镜像，也不再使用单独的 git 目录或构建目录。
+# 工作副本：/workspace/ethereum-research-bot
 #
-# Usage (from anywhere):
-#   bash site/publish.sh "日报 2026-11-12"        # mirror + build + commit + push + deploy
-#   bash site/publish.sh --no-deploy "message"    # mirror + build + commit + push only
+# 用法（在仓库内或任意目录）：
+#   bash site/publish.sh "日报 2026-12-05"        # pull --rebase + build + commit + push + deploy
+#   bash site/publish.sh --no-deploy "message"    # 同上，但不部署
 #
 # Env:
-#   GIT_DIR                 git directory (default: /home/box/git/ethereum-research-bot.git,
-#                           kept outside the store because the mount does not allow .git)
-#   BUILD_ROOT              local build directory (default: /home/box/build/ethereum-research-bot);
-#                           wiped and refilled from the source on every run
-#   COPY_TIMEOUT            seconds allowed for the mirror copy (default: 300)
-#   CLOUDFLARE_API_TOKEN    needed for deploy; read from the environment only, never stored
+#   CLOUDFLARE_API_TOKEN    部署必需；只从环境读取，绝不写入文件。缺失时：已推送、未部署，退出码 3
 #   PAGES_PROJECT           default: ethereum-research-bot
 #   PAGES_BRANCH            default: main
 set -euo pipefail
 
-SITE_DIR_SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SRC_ROOT="$(dirname "$SITE_DIR_SRC")"
-BUILD_ROOT="${BUILD_ROOT:-/home/box/build/ethereum-research-bot}"
-COPY_TIMEOUT="${COPY_TIMEOUT:-300}"
-export GIT_DIR="${GIT_DIR:-/home/box/git/ethereum-research-bot.git}"
+unset GIT_DIR GIT_WORK_TREE   # 避免外部环境变量把 git 指到旧的分离 git 目录
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
 PAGES_PROJECT="${PAGES_PROJECT:-ethereum-research-bot}"
 PAGES_BRANCH="${PAGES_BRANCH:-main}"
 
@@ -35,43 +26,37 @@ DEPLOY=1
 if [[ "${1:-}" == "--no-deploy" ]]; then DEPLOY=0; shift; fi
 MSG="${1:-update $(TZ=Asia/Bangkok date +%F)}"
 
-# Mirror only paths that exist in the source, so optional dirs (briefing/, docs/) do not break tar.
-MIRROR_PATHS=()
-for p in .gitignore site reports briefing docs; do
-  [[ -e "$SRC_ROOT/$p" ]] && MIRROR_PATHS+=("$p")
-done
-
-if [[ ! -d "$GIT_DIR" ]]; then
-  echo "git dir not found: $GIT_DIR" >&2; exit 1
+if [[ ! -d "$ROOT/.git" ]]; then
+  echo "not a normal git clone (no .git directory): $ROOT" >&2; exit 1
 fi
-case "$BUILD_ROOT" in
-  ""|"/"|"$SRC_ROOT"|"$SRC_ROOT"/*) echo "BUILD_ROOT must be a separate local directory: $BUILD_ROOT" >&2; exit 1 ;;
-esac
 
-echo "==> mirror $SRC_ROOT -> $BUILD_ROOT"
-rm -rf "$BUILD_ROOT"
-mkdir -p "$BUILD_ROOT"
-timeout "$COPY_TIMEOUT" tar -C "$SRC_ROOT" \
-    --exclude='site/dist' --exclude='site/docs' --exclude='site/workers' \
-    --exclude='__pycache__' --exclude='.wrangler' --exclude='node_modules' \
-    -cf - "${MIRROR_PATHS[@]}" \
-  | tar -C "$BUILD_ROOT" -xf -
-export GIT_WORK_TREE="$BUILD_ROOT"
-SITE_DIR="$BUILD_ROOT/site"
+echo "==> pull --rebase origin main"
+if [[ -n "$(git status --porcelain)" ]]; then
+  git stash push -q -u -m "publish.sh autostash" && STASHED=1 || STASHED=0
+else
+  STASHED=0
+fi
+git pull -q --rebase origin main
+if [[ "$STASHED" == "1" ]]; then git stash pop -q; fi
 
-echo "==> build in $SITE_DIR"
-( cd "$SITE_DIR" && python3 build.py )
+echo "==> build"
+( cd "$ROOT/site" && python3 build.py )
 
-echo "==> secret scan of staged content"
-cd "$BUILD_ROOT"
+echo "==> secret scan"
 git add -A
-if git diff --cached --name-only | grep -E '(^|/)\.env|\.pem$|\.key$|site/docs/|site/workers/|site/dist/' ; then
-  echo "refusing: sensitive or excluded path staged" >&2; git reset -q; exit 1
+if git diff --cached --name-only | grep -E '(^|/)\.env|\.pem$|\.key$|(^|/)secrets|(^|/)site/dist/' ; then
+  echo "refusing: sensitive or build-output path staged" >&2; git reset -q; exit 1
 fi
 if git diff --cached -U0 -- ':(top)' ':(top,exclude)site/publish.sh' | grep -E '^\+' | grep -Eiq \
-   'CLOUDFLARE_API_TOKEN=|account_id|ghp_[A-Za-z0-9]{20,}|github_pat_|xox[bap]-|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|[0-9a-f]{32}\.workers'; then
+   'CLOUDFLARE_API_TOKEN=|account_id\s*[:=]|ghp_[A-Za-z0-9]{20,}|github_pat_|xox[bap]-|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|[0-9a-f]{32}\.workers'; then
   echo "refusing: possible secret in staged diff" >&2; git reset -q; exit 1
 fi
+for v in CLOUDFLARE_API_TOKEN GH_TOKEN GITHUB_TOKEN; do
+  val="${!v:-}"
+  if [[ -n "$val" ]] && git diff --cached -U0 | grep -F -- "$val" >/dev/null; then
+    echo "refusing: staged diff contains the value of $v" >&2; git reset -q; exit 1
+  fi
+done
 
 if git diff --cached --quiet; then
   echo "==> nothing new to commit"
@@ -80,14 +65,8 @@ else
 fi
 SHA="$(git rev-parse HEAD)"
 
-# The mirror was copied from the source in this run, so HEAD equals the source's
-# published files. A clean status here confirms nothing was left unstaged.
-if [[ -n "$(git status --porcelain)" ]]; then
-  echo "work tree not clean after commit; aborting before push" >&2; git status --short >&2; exit 1
-fi
-
 echo "==> push $SHA"
-git push origin "HEAD:main"
+git push -q origin HEAD:main
 REMOTE_SHA="$(git ls-remote origin refs/heads/main | cut -f1)"
 if [[ "$REMOTE_SHA" != "$SHA" ]]; then
   echo "push check failed: remote main is $REMOTE_SHA, local is $SHA" >&2; exit 1
@@ -95,15 +74,13 @@ fi
 
 if [[ "$DEPLOY" == "1" ]]; then
   if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
-    echo "CLOUDFLARE_API_TOKEN not set; pushed but not deployed" >&2; exit 1
+    echo "CLOUDFLARE_API_TOKEN not set; pushed but not deployed (exit 3)" >&2; exit 3
   fi
-  # wrangler writes its cache to the nearest node_modules/.cache. A root-owned
-  # /node_modules on the box makes that unwritable, so give it a local one
-  # (created after the commit, so it never enters git).
-  mkdir -p "$SITE_DIR/node_modules"
+  # wrangler 缓存写到最近的 node_modules/.cache；盒子上 /node_modules 属于 root，所以用本地目录（已被 .gitignore 忽略）。
+  mkdir -p "$ROOT/site/node_modules"
   echo "==> deploy $SHA to Pages project $PAGES_PROJECT"
-  ( cd "$SITE_DIR" && npx --yes wrangler pages deploy dist \
+  ( cd "$ROOT/site" && npx --yes wrangler pages deploy dist \
       --project-name "$PAGES_PROJECT" --branch "$PAGES_BRANCH" \
-      --commit-hash "$SHA" --commit-message "$(git log -1 --format=%s "$SHA")" --commit-dirty=false )
+      --commit-hash "$SHA" --commit-message "$(git log -1 --format=%s "$SHA")" --commit-dirty=true )
 fi
 echo "==> done: $SHA"

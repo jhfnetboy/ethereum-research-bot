@@ -1,0 +1,150 @@
+VitalikButerin|核心人物|10|10|以太坊联合创始人，研究议程与路线图风向标
+drakefjustin|核心研究者|10|9|长期以太坊研究员，Lean Ethereum 路线主要倡导者（当前 bio 写作 Bitcoin security researcher）
+dankrad|核心研究者|8|9|Danksharding 提出者，现为 Tempo 研究员，仍常评论以太坊扩容
+barnabemonnot|核心研究者|10|9|Ethlabs，前 EF Protocol 联合负责人，机制设计与慢/快 slot 讨论核心
+nero_eth|核心研究者|10|9|EF 研究员，数据驱动的协议分析，常解释 Glamsterdam/EIP 进展
+adietrichs|核心研究者|10|9|Ethlabs 执行主任，EIP 作者与 ACD 常客
+TimBeiko|ACD/协调|10|9|ACD 协调人，升级排期与会议纪要一手来源
+ralexstokes|核心开发者|10|9|EF 共识层，ACDC 主持人
+fradamt|核心研究者|10|9|Ethlabs 研究员，共识/fork choice/FOCIL 等协议设计
+_julianma|核心研究者|9|8|Ethlabs，机制设计与 ETH 经济研究
+casparschwa|核心研究者|9|8|Ethlabs，协议与 ETH 价值研究
+soispoke|核心研究者|10|9|以太坊协议架构研究（FOCIL、ePBS 等）
+mikeneuder|核心研究者|9|8|Princeton 博士生，激励设计，前 EF 研究员
+asanso|密码学/后量子|9|9|EF 密码学研究员，后量子与签名研究
+tcoratger|核心研究者|9|8|EF 研究，Lean/后量子签名方向
+ladislaus0x|核心研究者|9|8|以太坊研发，协议研究
+kassandraETH|核心研究者|8|7|以太坊协议研究者
+kevaundray|核心研究者|9|8|以太坊应用研究，前 Aztec Noir 负责人
+benjaminion_xyz|核心研究者|9|9|Upgrading Ethereum 作者，现做快速最终性
+protolambda|核心开发者|8|8|OP Stack/共识规范长期贡献者
+ChihChengLiang|核心研究者|7|8|独立研究员，前 EF 研究
+dannyryan|核心研究者|8|8|前 EF 共识负责人（近期发帖少）
+yoavw|账户抽象|8|8|ERC-4337/账户抽象核心作者（近期发帖少）
+StatelessEth|核心研究者|8|7|Stateless 共识研究账号
+AndyGuzmanEth|隐私|9|8|EF 隐私方向负责人
+PrivacyEthereum|隐私|8|8|EF PSE（隐私与扩展探索）官方账号
+leanEthereum|核心研究者|10|8|Lean Ethereum 官方账号，长期协议重构路线
+ethereumfndn|官方/基金会|10|8|以太坊基金会官方
+ethereum|官方/基金会|9|7|以太坊官方账号
+ethdotorg|官方/基金会|8|6|ethereum.org 社区账号
+EFDevcon|官方/基金会|7|6|Devcon 官方
+ethlabs_org|研究机构|9|8|以太坊与 ETH 非营利研发实验室
+EthMagicians|EIP/治理|9|6|Ethereum Magicians 论坛官方（X 上不活跃，以论坛为主）
+ProtocolGuild|社区/公共物品|8|7|核心开发者资助组织
+trent_vanepps|社区/公共物品|8|7|Protocol Guild 组织者
+ECHInstitute|ACD/协调|8|7|ECH Institute，ACD 会议总结与 EIP 教育
+poojaranjan19|ACD/协调|8|7|ECH，EIP 编辑相关与会议总结
+nixorokish|ACD/协调|8|7|核心开发者关系，去中心化/隐私
+_SamWilsn_|EIP/治理|8|7|EIP 编辑（近期不活跃）
+EtherealnewsHQ|媒体/资讯|9|8|面向开发者的以太坊新闻（abcoathup 编辑）
+abcoathup|媒体/资讯|9|8|Ethereal news 编辑，前 Week in Ethereum 编辑
+WeekInEthNews|媒体/资讯|8|7|Week in Ethereum News
+evan_van_ness|媒体/资讯|7|6|Week in Ethereum News 创始人
+sassal0x|媒体/资讯|7|6|以太坊教育者，The Daily Gwei
+zeroknowledgefm|媒体/资讯|6|7|Zero Knowledge 播客
+growthepie_eth|数据与追踪|8|7|以太坊与 L2 数据分析
+ethbeat_org|数据与追踪|9|9|ETHBEAT（原 L2BEAT），L2/隐私/互操作风险追踪
+donnoh_eth|数据与追踪|9|9|ETHBEAT 研究负责人，native rollups
+bkiepuszewski|数据与追踪|8|8|L2BEAT 联合创始人
+ultrasoundmoney|数据与追踪|7|6|ultrasound.money（X 上近期不活跃）
+notnotstorm|数据与追踪|7|8|Paradigm 数据研究
+ethPandaOps|核心开发者|9|8|EF DevOps，测试网与 devnet 一手数据
+parithosh_j|核心开发者|9|8|ethPandaOps，测试网/分叉状态
+vdWijden|核心开发者|9|8|Geth 核心开发者
+lightclients|核心开发者|9|8|Geth 核心开发者，EIP 作者
+gballet|核心开发者|9|8|Geth 核心开发者，Verkle/无状态
+go_ethereum|客户端|8|7|Geth 官方
+peter_szilagyi|核心开发者|7|7|前 Geth 负责人（2015 至 2025）
+terencechain|核心开发者|9|8|Prysm 核心开发者
+potuz_eth|核心开发者|9|8|Prysm 核心开发者，ePBS
+preston_vanloon|核心开发者|8|7|Prysm 核心开发者
+prylabs|客户端|7|6|Prysm 官方
+dapplion|核心开发者|9|8|Lighthouse 核心开发者
+sproulM_|核心开发者|8|8|Lighthouse 核心开发者
+EthDreamer|核心开发者|8|7|Lighthouse 共识层开发者
+sigp_io|客户端|8|7|Sigma Prime（Lighthouse）
+paulhauner|核心开发者|7|7|Sigma Prime 联合创始人
+ethrex_client|客户端|8|7|ethrex Rust 执行客户端
+class_lambda|客户端|7|7|LambdaClass，ethrex 开发方
+fede_intern|核心开发者|8|6|LambdaClass/ethrex 负责人，发帖量大
+zeamETH|客户端|8|7|Zig 实现的 Lean Ethereum 客户端
+Nethermind|客户端|7|6|Nethermind 客户端与研究
+lodestar_eth|客户端|7|6|Lodestar 共识客户端
+ethnimbus|客户端|7|6|Nimbus 客户端
+ErigonEth|客户端|7|6|Erigon 客户端
+EFJavaScript|客户端|6|6|EthereumJS
+ethStaker|质押|8|7|独立质押者社区
+superphiz|质押|7|6|独立质押与去中心化倡导者
+pcaversaccio|安全|8|9|安全研究员，snekmate 作者
+chain_security|安全|7|8|ChainSecurity，发现 EIP-8037 相关问题
+samczsun|安全|7|9|SEAL 创始人
+_SEAL_Org|安全|6|7|Security Alliance
+zksecurityXYZ|安全|7|8|ZK/PQC 安全审计与研究
+trailofbits|安全|6|7|Trail of Bits 安全研究
+OpenZeppelin|安全|6|6|合约安全与标准
+tayvano_|安全|6|7|MetaMask 安全/诈骗追踪
+EliBenSasson|密码学/后量子|7|7|StarkWare CEO，STARK 发明者之一
+StarkWareLtd|密码学/后量子|7|7|STARK 与后量子安全
+recmo|密码学/后量子|7|8|数学与工程，ZK/密码学
+zooko|隐私|6|7|Zcash 联合创始人，隐私密码学
+colludingnode|密码学/后量子|6|7|密码工程师（Tachyon/Zcash）
+pirapira|安全|7|8|形式化验证研究者
+Tim_Roughgarden|经济/机制|8|9|a16z 研究负责人，交易费机制/EIP-1559 分析
+hasufl|经济/机制|7|8|Flashbots，MEV 与以太坊产品
+gakonst|客户端|7|8|Paradigm CTO，Reth/Foundry
+phildaian|经济/机制|6|7|Flash Boys 2.0 作者，MEV 研究
+bertcmiller|经济/机制|6|5|前 Flashbots，MEV；2026-11-30 复核：原创帖很少且近期以 AI/科幻话题为主，信号质量下调
+thegostep|经济/机制|6|6|Flashbots 联合创始人
+titanbuilderxyz|经济/机制|6|6|主要区块构建者
+tarunchitra|经济/机制|6|7|Gauntlet，加密经济研究
+etheconomiczone|L2/扩容|8|7|Ethereum Economic Zone，L2 协同框架
+mteamisloading|L2/扩容|6|6|Spire Labs，based rollup/预确认
+jessepollak|L2/扩容|6|6|Base 负责人
+base|L2/扩容|6|5|Base 官方
+Optimism|L2/扩容|6|5|Optimism 官方
+arbitrum|L2/扩容|6|5|Arbitrum 官方
+zksync|L2/扩容|6|5|ZKsync 官方
+aztecnetwork|隐私|7|6|Aztec 隐私 L2
+Starknet|L2/扩容|6|5|Starknet 官方
+taikoxyz|L2/扩容|6|6|Taiko，based rollup
+Brechtpd|L2/扩容|7|7|Taiko 研究，based rollup
+megaeth|L2/扩容|5|5|MegaETH 官方
+kelvinfichter|L2/扩容|6|7|Optimism 创始工程师
+norswap|L2/扩容|6|7|L2/协议工程评论
+jon_charb|L2/扩容|6|7|DBA，扩容与 MEV 长文
+koeppelmann|生态|7|7|Gnosis 联合创始人
+decentrek|研究机构|7|7|Ethlabs，账户/系统
+binji_x|研究机构|7|6|Ethlabs
+hwwonx|官方/基金会|8|7|EF 联合执行董事，前研究员（近期发帖少）
+AyaMiyagotchi|官方/基金会|6|6|EF President
+tkstanczak|核心开发者|6|7|Nethermind 创始人，前 EF 联合执行董事
+nicksdjohnson|生态|6|7|ENS 首席开发者
+eth_limo|生态|6|6|ENS 网关 eth.limo
+solidity_lang|开发工具|7|7|Solidity 官方
+vyperlang|开发工具|6|7|Vyper 官方
+MicahZoltu|EIP/治理|7|7|EIP 作者，长期协议评论
+raulvk|核心开发者|6|7|分布式系统，前 libp2p
+ameensol|隐私|6|6|Privacy Pools（0xbow）
+rstormsf|隐私|5|6|Tornado Cash 开发者
+lex_node|生态|5|6|加密法律
+zengjiajun_eth|生态|6|6|Elytro 钱包，中文社区
+brucexu_eth|生态|6|6|AI x Ethereum，中文社区
+austingriffith|开发工具|6|6|EF，开发者教育
+LefterisJP|生态|6|6|rotki 创始人
+hudsonjameson|社区/公共物品|6|6|前 EF，SEAL
+Kleros_io|生态|5|5|去中心化仲裁
+DCinvestor|媒体/资讯|5|4|以太坊评论者
+dcbuilder|密码学/后量子|6|6|World，ZK/Rust
+jbaylina|L2/扩容|6|7|Polygon zkEVM 创始人
+auryn_macmillan|生态|6|6|Gnosis Guild/Interfold
+liamihorne|L2/扩容|5|6|前 Optimism
+0xkydo|经济/机制|5|6|Eigen Labs
+sreeramkannan|L2/扩容|5|5|EigenLayer 创始人
+DefiLlama|数据与追踪|5|6|DeFi 数据
+ETHGlobal|社区/公共物品|5|5|黑客松
+Bankless|媒体/资讯|5|4|Bankless 媒体
+danceratopz|核心开发|8|8|EF 协议测试（STEEL）成员，组织 Glamsterdam gas 重新定价的应用开发者与审计方沟通会，2026-11-15 被 Vitalik 转推
+EIPsInsight|EIP/标准|7|6|追踪 EIP/ERC 状态、ACD 决策与升级进展（Avarch 团队），与账户和 gas 相关 EIP 跟踪直接相关
+eth_systems|隐私/机构|7|7|EthSystems，前 EF 机构隐私工作组（Institutional Privacy Task Force），做面向机构的保密系统；本周日报引用 1 次
+CPerezz19|核心开发者|8|6|EF 密码学/ZK 工程师，推动 SETCODEFROM（后量子账户迁移相关 opcode）加固与 PQ 工作，2026-11-27 被 Vitalik 转推；个人账号夹杂较多非以太坊闲聊

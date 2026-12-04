@@ -1,0 +1,101 @@
+﻿rank,handle,名字,类别,相关度,活跃度,信号质量,总分,入选理由
+1,@VitalikButerin,vitalik.eth,核心人物,10,10,10,100.0,以太坊联合创始人，研究议程与路线图风向标；最近发帖 2026-11-30
+2,@TimBeiko,timbeiko.eth,ACD/协调,10,10,9,97.0,ACD 协调人，升级排期与会议纪要一手来源；最近发帖 2026-11-30
+3,@barnabemonnot,Barnabé Monnot | barnabé.eth,核心研究者,10,9,9,94.5,Ethlabs，前 EF Protocol 联合负责人，机制设计与慢/快 slot 讨论核心；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-29
+4,@nero_eth,Toni Wahrstätter ⟠,核心研究者,10,9,9,94.5,EF 研究员，数据驱动的协议分析，常解释 Glamsterdam/EIP 进展；Vitalik 2026 年推文抽样中提及/回复/转推 3 次；最近发帖 2026-11-26
+5,@adietrichs,ansgar.eth,核心研究者,10,9,9,94.5,Ethlabs 执行主任，EIP 作者与 ACD 常客；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+6,@fradamt,Francesco,核心研究者,10,9,9,94.5,Ethlabs 研究员，共识/fork choice/FOCIL 等协议设计；最近发帖 2026-11-29
+7,@donnoh_eth,donnoh.gwei 💗,数据与追踪,9,10,9,92.5,ETHBEAT 研究负责人，native rollups；最近发帖 2026-11-29
+8,@ralexstokes,stokes,核心开发者,10,8,9,92.0,EF 共识层，ACDC 主持人；最近发帖 2026-11-24
+9,@soispoke,soispoke.eth,核心研究者,10,8,9,92.0,以太坊协议架构研究（FOCIL、ePBS 等）；最近发帖 2026-11-28
+10,@benjaminion_xyz,Ben Edgington,核心研究者,9,9,9,90.0,Upgrading Ethereum 作者，现做快速最终性；最近发帖 2026-11-29
+11,@ethbeat_org,ETHBEAT 💗 (prev L2BEAT),数据与追踪,9,9,9,90.0,ETHBEAT（原 L2BEAT），L2/隐私/互操作风险追踪；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-27
+12,@lightclients,ً,核心开发者,9,9,8,90.0,Geth 核心开发者，EIP 作者；最近发帖 2026-11-28；重点话题（账户/gas/隐私）加权 +3
+13,@abcoathup,Andrew B Coathup (abcoathup.eth),媒体/资讯,9,10,8,89.5,Ethereal news 编辑，前 Week in Ethereum 编辑；最近发帖 2026-11-29
+14,@asanso,asanso,密码学/后量子,9,8,9,87.5,EF 密码学研究员，后量子与签名研究；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-26
+15,@casparschwa,Caspar Schwarz-Schilling,核心研究者,9,9,8,87.0,Ethlabs，协议与 ETH 价值研究；最近发帖 2026-11-30
+16,@ethlabs_org,Ethlabs,研究机构,9,9,8,87.0,以太坊与 ETH 非营利研发实验室；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+17,@potuz_eth,Potuz,核心开发者,9,9,8,87.0,Prysm 核心开发者，ePBS；最近发帖 2026-11-29
+18,@ethereumfndn,Ethereum Foundation,官方/基金会,10,7,8,86.5,以太坊基金会官方；Vitalik 2026 年推文抽样中提及/回复/转推 4 次；最近发帖 2026-11-25
+19,@pcaversaccio,sudo rm -rf --no-preserve-root /,安全,8,9,9,85.5,安全研究员，snekmate 作者；Vitalik 2026 年推文抽样中提及/回复/转推 4 次；最近发帖 2026-11-28
+20,@AndyGuzmanEth,andyguzman.eth | privacy/acc,隐私,9,7,8,85.0,EF 隐私方向负责人；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-18；重点话题（账户/gas/隐私）加权 +3
+21,@drakefjustin,Justin Drake,核心研究者,10,5,9,84.5,长期以太坊研究员，Lean Ethereum 路线主要倡导者（当前 bio 写作 Bitcoin security researcher）；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-01
+22,@_julianma,Julian,核心研究者,9,8,8,84.5,Ethlabs，机制设计与 ETH 经济研究；最近发帖 2026-11-27
+23,@mikeneuder,mikeneuder.eth ⟠,核心研究者,9,8,8,84.5,Princeton 博士生，激励设计，前 EF 研究员；最近发帖 2026-11-28
+24,@tcoratger,Thomas Coratger,核心研究者,9,8,8,84.5,EF 研究，Lean/后量子签名方向；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-27
+25,@parithosh_j,parithosh | 🐼👉👈🐼,核心开发者,9,8,8,84.5,ethPandaOps，测试网/分叉状态；最近发帖 2026-11-27
+26,@terencechain,terence,核心开发者,9,8,8,84.5,Prysm 核心开发者；最近发帖 2026-11-27
+27,@dapplion,Lion ⟠ dapplion .eth,核心开发者,9,8,8,84.5,Lighthouse 核心开发者；最近发帖 2026-11-28
+28,@dankrad,Dankrad Feist,核心研究者,8,8,9,83.0,Danksharding 提出者，现为 Tempo 研究员，仍常评论以太坊扩容；最近发帖 2026-11-26
+29,@Tim_Roughgarden,Tim Roughgarden,经济/机制,8,8,9,83.0,a16z 研究负责人，交易费机制/EIP-1559 分析；最近发帖 2026-11-29
+30,@danceratopz,danceratopz 🦄,核心开发,8,8,8,83.0,EF 协议测试（STEEL）成员，组织 Glamsterdam gas 重新定价的应用开发者与审计方沟通会，2026-11-15 被 Vitalik 转推；最近发帖 2026-11-28；重点话题（账户/gas/隐私）加权 +3
+31,@protolambda,proto,核心开发者,8,9,8,82.5,OP Stack/共识规范长期贡献者；最近发帖 2026-11-30
+32,@ladislaus0x,ladislaus.eth,核心研究者,9,7,8,82.0,以太坊研发，协议研究；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-25
+33,@kevaundray,Kev,核心研究者,9,7,8,82.0,以太坊应用研究，前 Aztec Noir 负责人；最近发帖 2026-11-25
+34,@trent_vanepps,trent.eth,社区/公共物品,8,10,7,82.0,Protocol Guild 组织者；最近发帖 2026-11-29
+35,@EtherealnewsHQ,Ethereal news,媒体/资讯,9,7,8,82.0,面向开发者的以太坊新闻（abcoathup 编辑）；最近发帖 2026-11-16
+36,@growthepie_eth,growthepie 🥧📏,数据与追踪,8,10,7,82.0,以太坊与 L2 数据分析；最近发帖 2026-11-28
+37,@vdWijden,MariusVanDerWijden,核心开发者,9,7,8,82.0,Geth 核心开发者；最近发帖 2026-11-25
+38,@gballet,Guillaume Ballet,核心开发者,9,7,8,82.0,Geth 核心开发者，Verkle/无状态；最近发帖 2026-11-25
+39,@ethereum,Ethereum,官方/基金会,9,8,7,81.5,以太坊官方账号；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-25
+40,@hasufl,Hasu⚡️🤖,经济/机制,7,10,8,80.5,Flashbots，MEV 与以太坊产品；最近发帖 2026-11-29
+41,@gakonst,Georgios Konstantopoulos,客户端,7,10,8,80.5,Paradigm CTO，Reth/Foundry；最近发帖 2026-11-30
+42,@kassandraETH,kassandra.gwei,核心研究者,8,9,7,79.5,以太坊协议研究者；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+43,@ECHInstitute,ECH Institute Inc.,ACD/协调,8,9,7,79.5,ECH Institute，ACD 会议总结与 EIP 教育；最近发帖 2026-11-27
+44,@poojaranjan19,Pooja Ranjan | ranjan.eth,ACD/协调,8,9,7,79.5,ECH，EIP 编辑相关与会议总结；最近发帖 2026-11-28
+45,@nixorokish,nixo.eth,ACD/协调,8,9,7,79.5,核心开发者关系，去中心化/隐私；最近发帖 2026-11-27
+46,@WeekInEthNews,Week in Ethereum News,媒体/资讯,8,9,7,79.5,Week in Ethereum News；最近发帖 2026-11-30
+47,@ethPandaOps,ethPandaOps,核心开发者,9,6,8,79.5,EF DevOps，测试网与 devnet 一手数据；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-19
+48,@fede_intern,Fede’s intern,核心开发者,8,10,6,79.0,LambdaClass/ethrex 负责人，发帖量大；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+49,@notnotstorm,storm,数据与追踪,7,9,8,78.0,Paradigm 数据研究；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-29
+50,@recmo,Remco,密码学/后量子,7,9,8,78.0,数学与工程，ZK/密码学；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-29
+51,@bkiepuszewski,bartek.eth,数据与追踪,8,7,8,77.5,L2BEAT 联合创始人；最近发帖 2026-11-21
+52,@sproulM_,sproul,核心开发者,8,7,8,77.5,Lighthouse 核心开发者；最近发帖 2026-11-26
+53,@EliBenSasson,Eli Ben-Sasson | Starknet.io,密码学/后量子,7,10,7,77.5,StarkWare CEO，STARK 发明者之一；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+54,@StarkWareLtd,StarkWare,密码学/后量子,7,10,7,77.5,STARK 与后量子安全；最近发帖 2026-11-30
+55,@ProtocolGuild,Protocol Guild,社区/公共物品,8,8,7,77.0,核心开发者资助组织；最近发帖 2026-11-24
+56,@ethrex_client,ethrex,客户端,8,8,7,77.0,ethrex Rust 执行客户端；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-26
+57,@leanEthereum,lean Ethereum,核心研究者,10,3,8,76.5,Lean Ethereum 官方账号，长期协议重构路线；最近发帖 2026-10-29
+58,@zooko,zooko🛡🦓🦓🦓 ⓩ,隐私,6,10,7,76.0,Zcash 联合创始人，隐私密码学；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-30；重点话题（账户/gas/隐私）加权 +3
+59,@ChihChengLiang,Chih Cheng Liang,核心研究者,7,8,8,75.5,独立研究员，前 EF 研究；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-29
+60,@zksecurityXYZ,zkSecurity,安全,7,8,8,75.5,ZK/PQC 安全审计与研究；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-27
+61,@decentrek,Derek Chiang | Ethlabs,研究机构,7,8,7,75.5,Ethlabs，账户/系统；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-29；重点话题（账户/gas/隐私）加权 +3
+62,@CPerezz19,CPerezz.(gwei/eth) ⟠ 🦀,核心开发者,8,9,6,79.5,EF 密码学/ZK 工程师，推动 SETCODEFROM（后量子账户迁移相关 opcode）加固与 PQ 工作，2026-11-27 被 Vitalik 转推；个人账号夹杂较多非以太坊闲聊；最近发帖 2026-11-30；重点话题（账户/gas/隐私）加权 +3
+63,@peter_szilagyi,Péter Szilágyi,核心开发者,7,9,7,75.0,前 Geth 负责人（2015 至 2025）；最近发帖 2026-11-29
+64,@class_lambda,LambdaClass,客户端,7,9,7,75.0,LambdaClass，ethrex 开发方；最近发帖 2026-11-28
+65,@aztecnetwork,Aztec,隐私,7,9,6,75.0,Aztec 隐私 L2；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-28；重点话题（账户/gas/隐私）加权 +3
+66,@koeppelmann,koeppelmann,生态,7,9,7,75.0,Gnosis 联合创始人；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-27
+67,@EIPsInsight,EIPsInsight,EIP/标准,7,9,6,75.0,追踪 EIP/ERC 状态、ACD 决策与升级进展（Avarch 团队），与账户和 gas 相关 EIP 跟踪直接相关；最近发帖 2026-11-28；重点话题（账户/gas/隐私）加权 +3
+68,@evan_van_ness,Evan Van Ness 🧉,媒体/资讯,7,10,6,74.5,Week in Ethereum News 创始人；最近发帖 2026-11-30
+69,@preston_vanloon,prestonvanloon.eth,核心开发者,8,7,7,74.5,Prysm 核心开发者；最近发帖 2026-11-20
+70,@EthDreamer,Mark (ethDreamer.eth),核心开发者,8,7,7,74.5,Lighthouse 共识层开发者；最近发帖 2026-11-20
+71,@sigp_io,Sigma Prime,客户端,8,7,7,74.5,Sigma Prime（Lighthouse）；最近发帖 2026-11-24
+72,@etheconomiczone,The Ethereum Economic Zone,L2/扩容,8,7,7,74.5,Ethereum Economic Zone，L2 协同框架；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-26
+73,@binji_x,binji,研究机构,7,10,6,74.5,Ethlabs；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+74,@ethdotorg,ethereum.org Community,官方/基金会,8,8,6,74.0,ethereum.org 社区账号；最近发帖 2026-11-28
+75,@chain_security,ChainSecurity,安全,7,7,8,73.0,ChainSecurity，发现 EIP-8037 相关问题；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-25
+76,@tayvano_,Tay 💖,安全,6,10,7,73.0,MetaMask 安全/诈骗追踪；最近发帖 2026-11-29
+77,@colludingnode,c-node,密码学/后量子,6,10,7,73.0,密码工程师（Tachyon/Zcash）；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+78,@tarunchitra,Tarun Chitra,经济/机制,6,10,7,73.0,Gauntlet，加密经济研究；最近发帖 2026-11-29
+79,@nicksdjohnson,nick.eth,生态,6,10,7,73.0,ENS 首席开发者；最近发帖 2026-11-30
+80,@ameensol,Ameen Soleimani,隐私,6,10,6,73.0,Privacy Pools（0xbow）；Vitalik 2026 年推文抽样中提及/回复/转推 3 次；最近发帖 2026-11-29；重点话题（账户/gas/隐私）加权 +3
+81,@eth_systems,EthSystems,隐私/机构,7,7,7,73.0,EthSystems，前 EF 机构隐私工作组（Institutional Privacy Task Force），做面向机构的保密系统；本周日报引用 1 次；最近发帖 2026-11-25；重点话题（账户/gas/隐私）加权 +3
+82,@solidity_lang,Solidity,开发工具,7,8,7,72.5,Solidity 官方；最近发帖 2026-11-26
+83,@EFDevcon,Devcon 9 | Lisbon,官方/基金会,7,9,6,72.0,Devcon 官方；Vitalik 2026 年推文抽样中提及/回复/转推 3 次；最近发帖 2026-11-26
+84,@sassal0x,sassal.eth/acc 🦇🔊,媒体/资讯,7,9,6,72.0,以太坊教育者，The Daily Gwei；最近发帖 2026-11-28
+85,@Nethermind,Nethermind,客户端,7,9,6,72.0,Nethermind 客户端与研究；最近发帖 2026-11-26
+86,@ethStaker,EthStaker 🦇🔊,质押,8,6,7,72.0,独立质押者社区；最近发帖 2026-11-07
+87,@samczsun,samczsun,安全,7,5,9,71.0,SEAL 创始人；最近发帖 2026-11-05
+88,@pirapira,Yoichi Hirai,安全,7,6,8,70.5,形式化验证研究者；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-23
+89,@raulvk,raulk,核心开发者,6,9,7,70.5,分布式系统，前 libp2p；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+90,@mteamisloading,mteam.gwei,L2/扩容,6,10,6,70.0,Spire Labs，based rollup/预确认；最近发帖 2026-11-29
+91,@jessepollak,jesse.base.eth,L2/扩容,6,10,6,70.0,Base 负责人；最近发帖 2026-11-30
+92,@zengjiajun_eth,Zeng Jiajun 曾嘉俊,生态,6,10,6,70.0,Elytro 钱包，中文社区；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+93,@brucexu_eth,brucexu.eth,生态,6,10,6,70.0,AI x Ethereum，中文社区；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+94,@LefterisJP,Lefteris Karapetsas,生态,6,10,6,70.0,rotki 创始人；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-30
+95,@dcbuilder,Dominik Clemente (dcbuilder),密码学/后量子,6,10,6,70.0,World，ZK/Rust；最近发帖 2026-11-30
+96,@auryn_macmillan,Auryn,生态,6,10,6,70.0,Gnosis Guild/Interfold；Vitalik 2026 年推文抽样中提及/回复/转推 3 次；最近发帖 2026-11-30
+97,@zeamETH,zeamETH,客户端,8,5,7,69.5,Zig 实现的 Lean Ethereum 客户端；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-10
+98,@_SEAL_Org,Security Alliance,安全,6,8,7,68.0,Security Alliance；最近发帖 2026-11-27
+99,@trailofbits,Trail of Bits,安全,6,8,7,68.0,Trail of Bits 安全研究；最近发帖 2026-11-27
+100,@jon_charb,Jon Charbonneau 🇺🇸,L2/扩容,6,8,7,68.0,DBA，扩容与 MEV 长文；最近发帖 2026-11-19

@@ -1,21 +1,18 @@
-# Whitelist: only the site source, the daily reports, the briefing JSON and docs are published.
-/*
-!/.gitignore
-!/site/
-!/reports/
-!/briefing/
-!/docs/
+# 公开仓库：除构建产物、缓存和密钥外，所有文件都提交（GitHub 是唯一可信来源）。
 
-# Never commit build output, secrets, or private notes.
+# 构建产物
 /site/dist/
-/site/docs/
-/site/workers/
-/site/__pycache__/
-/site/preview.png
+
+# 缓存与依赖
 **/__pycache__/
-.env
-.env.*
-*.pem
-*.key
+*.pyc
 .wrangler/
 node_modules/
+
+# 绝不提交密钥
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+secrets*

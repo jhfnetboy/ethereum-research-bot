@@ -1,0 +1,51 @@
+﻿handle,名字,类别,相关度,活跃度,信号质量,总分,入选理由
+@tkstanczak,Tomasz K. Stańczak,核心开发者,6,8,7,68.0,Nethermind 创始人，前 EF 联合执行董事；最近发帖 2026-11-26
+@zeroknowledgefm,Zero Knowledge Podcast,媒体/资讯,6,9,7,70.5,Zero Knowledge 播客；最近发帖 2026-11-29
+@phildaian,🤖,经济/机制,6,9,7,70.5,Flash Boys 2.0 作者，MEV 研究；最近发帖 2026-11-27
+@norswap,Norswap 🏴‍☠️✨,L2/扩容,6,9,7,70.5,L2/协议工程评论；最近发帖 2026-11-29
+@hudsonjameson,Hudson Jameson,社区/公共物品,6,10,6,70.0,前 EF，SEAL；最近发帖 2026-11-28
+@lodestar_eth,Lodestar,客户端,7,8,6,69.5,Lodestar 共识客户端；最近发帖 2026-11-27
+@jbaylina,Jordi Baylina - baylina.eth,L2/扩容,6,8,7,68.0,Polygon zkEVM 创始人；最近发帖 2026-11-26
+@OpenZeppelin,OpenZeppelin,安全,6,9,6,67.5,合约安全与标准；最近发帖 2026-11-27
+@taikoxyz,Taiko.eth 🥁,L2/扩容,6,9,6,67.5,Taiko，based rollup；最近发帖 2026-11-25
+@eth_limo,ETH.LIMO 🦇🔊,生态,6,9,6,67.5,ENS 网关 eth.limo；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-28
+@austingriffith,Austin Griffith,开发工具,6,9,6,67.5,EF，开发者教育；最近发帖 2026-11-29
+@ErigonEth,erigon.eth,客户端,7,7,6,67.0,Erigon 客户端；最近发帖 2026-11-25
+@bertcmiller,Robert Miller,经济/机制,6,10,5,67.0,前 Flashbots，MEV；2026-11-30 复核：原创帖很少且近期以 AI/科幻话题为主，信号质量下调；最近发帖 2026-11-30
+@base,Base,L2/扩容,6,10,5,67.0,Base 官方；最近发帖 2026-11-29
+@arbitrum,Arbitrum,L2/扩容,6,10,5,67.0,Arbitrum 官方；最近发帖 2026-11-30
+@Starknet,Starknet,L2/扩容,6,10,5,67.0,Starknet 官方；最近发帖 2026-11-30
+@lex_node,gabriel shapiro,生态,5,10,6,65.5,加密法律；Vitalik 2026 年推文抽样中提及/回复/转推 5 次；最近发帖 2026-11-30
+@0xkydo,Kydo,经济/机制,5,10,6,65.5,Eigen Labs；最近发帖 2026-11-28
+@DefiLlama,DefiLlama.com,数据与追踪,5,10,6,65.5,DeFi 数据；最近发帖 2026-11-30
+@go_ethereum,Go Ethereum,客户端,8,3,7,64.5,Geth 官方；最近发帖 2026-10-24
+@Optimism,Optimism,L2/扩容,6,9,5,64.5,Optimism 官方；最近发帖 2026-11-28
+@zksync,ZKsync,L2/扩容,6,9,5,64.5,ZKsync 官方；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-29
+@rstormsf,Roman Storm 🇺🇸 🌪️,隐私,5,9,6,63.0,Tornado Cash 开发者；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-30
+@liamihorne,Liam Horne,L2/扩容,5,9,6,63.0,前 Optimism；最近发帖 2026-11-29
+@thegostep,Stephane,经济/机制,6,7,6,62.5,Flashbots 联合创始人；最近发帖 2026-11-18
+@AyaMiyagotchi,Aya Miyaguchi,官方/基金会,6,7,6,62.5,EF President；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-25
+@ETHGlobal,ETHGlobal,社区/公共物品,5,10,5,62.5,黑客松；最近发帖 2026-11-30
+@ethnimbus,Nimbus,客户端,7,5,6,62.0,Nimbus 客户端；最近发帖 2026-11-03
+@superphiz,superphiz.eth,质押,7,5,6,62.0,独立质押与去中心化倡导者；最近发帖 2026-10-17
+@vyperlang,Vyper,开发工具,6,5,7,60.5,Vyper 官方；最近发帖 2026-11-06
+@paulhauner,Paul Hauner,核心开发者,7,3,7,60.0,Sigma Prime 联合创始人；最近发帖 2026-10-28
+@Kleros_io,Kleros,生态,5,9,5,60.0,去中心化仲裁；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-11-28
+@sreeramkannan,Sreeram Kannan,L2/扩容,5,9,5,60.0,EigenLayer 创始人；最近发帖 2026-11-30
+@DCinvestor,DCinvestor,媒体/资讯,5,10,4,59.5,以太坊评论者；最近发帖 2026-11-30
+@Bankless,Bankless,媒体/资讯,5,10,4,59.5,Bankless 媒体；最近发帖 2026-11-29
+@titanbuilderxyz,Titan Builder 🌕👷‍♂️,经济/机制,6,5,6,57.5,主要区块构建者；最近发帖 2026-11-12
+@megaeth,MegaETH,L2/扩容,5,8,5,57.5,MegaETH 官方；Vitalik 2026 年推文抽样中提及/回复/转推 2 次；最近发帖 2026-11-24
+@prylabs,Prysm Ethereum Client,客户端,7,3,6,57.0,Prysm 官方；最近发帖 2026-10-17
+@EFJavaScript,EthereumJS,客户端,6,3,6,52.5,EthereumJS；最近发帖 2026-10-12
+@yoavw,yoav.eth,账户抽象,8,3,8,70.5,ERC-4337/账户抽象核心作者（近期发帖少）；最近发帖 2026-09-15；重点话题（账户/gas/隐私）加权 +3
+@PrivacyEthereum,PSE,隐私,8,2,8,68.0,EF PSE（隐私与扩展探索）官方账号；最近发帖 2026-07-01；重点话题（账户/gas/隐私）加权 +3
+@dannyryan,dannyryan,核心研究者,8,3,8,67.5,前 EF 共识负责人（近期发帖少）；最近发帖 2026-09-26
+@hwwonx,hww.eth | Hsiao-Wei Wang,官方/基金会,8,4,7,67.0,EF 联合执行董事，前研究员（近期发帖少）；Vitalik 2026 年推文抽样中提及/回复/转推 1 次；最近发帖 2026-09-17
+@_SamWilsn_,Sam Wilson · samwilsn.eth,EIP/治理,8,3,7,64.5,EIP 编辑（近期不活跃）；最近发帖 2025-05-08
+@EthMagicians,Fellowship of Ethereum Magicians,EIP/治理,9,2,6,63.5,Ethereum Magicians 论坛官方（X 上不活跃，以论坛为主）；最近发帖 2025-11-05
+@StatelessEth,Stateless Consensus,核心研究者,8,2,7,62.0,Stateless 共识研究账号；最近发帖 2026-07-27
+@Brechtpd,Brecht Devos,L2/扩容,7,3,7,60.0,Taiko 研究，based rollup；最近发帖 2026-09-30
+@MicahZoltu,Micah Zoltu,EIP/治理,7,3,7,60.0,EIP 作者，长期协议评论；最近发帖 2026-08-28
+@kelvinfichter,Kelvin Fichter,L2/扩容,6,3,7,55.5,Optimism 创始工程师；最近发帖 2026-07-29
+@ultrasoundmoney,ultra sound money 🦇🔊,数据与追踪,7,2,6,54.5,ultrasound.money（X 上近期不活跃）；最近发帖 2026-04-21
