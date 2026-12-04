@@ -1,0 +1,5 @@
+- 段1 2026-01-11..02-09 已发布 commit 41f5c49（18:45 UTC+7），线上 305 天 / 44 页核对通过
+- 段2 2025-12-12..2026-01-10 已发布 commit d7a4a0e（19:06 UTC+7），线上 335 天 / 48 页核对通过
+- 段3 2025-11-12..2025-12-11 已发布 commit 9981199（19:34 UTC+7），同时修正 15 个已发布日的提交日期写法；线上 365 天 / 53 页核对通过。三段全部完成。
+- 专题文章 /ideal-account/ 与 /en/ideal-account/ 发布 commit 6fee5cf（20:12 UTC+7），关于本页改为关于本站；同时修正段3 引入的 15 个英文日期错误（如 April 1, 20257）。源文件 site/articles/ideal-account.{zh,en}.html
+- 2026-11-11 20:40 UTC+7 ideal-account revision published 8d5f3aa: Path A split A1/A2, statuses refreshed to 2026-11-11, citations fixed, r-macro for checked sources, SVG 7730/5564/6538 solid, desc added
